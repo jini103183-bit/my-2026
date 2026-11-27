@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나의 2026 와이어프레임</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: 위쪽 탭 바 + 가운데 폰 크기(390px) 화면 하나. 와이어프레임이라 무채색 중심, 디자인 분위기는 미정 */
+:root{
+  --bg:#f4f4f5; --card:#ffffff; --fg:#18181b; --muted:#71717a; --border:#e4e4e7;
+  --soft:#f4f4f5; --primary:#18181b; --primary-fg:#fafafa; --ring:#a1a1aa;
+  --hl:#fef9c3; --hl-border:#eab308; --fbadge:#2563eb; --fbadge-bg:#eff6ff; --danger:#dc2626;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#09090b; --card:#18181b; --fg:#fafafa; --muted:#a1a1aa; --border:#27272a;
+  --soft:#27272a; --primary:#fafafa; --primary-fg:#18181b; --ring:#52525b;
+  --hl:#3f3a12; --hl-border:#ca8a04; --fbadge:#93c5fd; --fbadge-bg:#172554; --danger:#f87171; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#09090b; --card:#18181b; --fg:#fafafa; --muted:#a1a1aa; --border:#27272a;
+  --soft:#27272a; --primary:#fafafa; --primary-fg:#18181b; --ring:#52525b;
+  --hl:#3f3a12; --hl-border:#ca8a04; --fbadge:#93c5fd; --fbadge-bg:#172554; --danger:#f87171; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.5}
+*{box-sizing:border-box}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header h1{font-size:18px;margin:0;text-wrap:balance}
+header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:4px}
+.tab{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:6px 10px;border-radius:7px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+.tab:focus-visible,.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.stage{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.phone{width:100%;max-width:390px;min-height:700px;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:20px 18px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.side{flex:1 1 260px;min-width:0;max-width:420px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.side .box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.side h3{margin:0 0 6px;font-size:13px}
+.side ul{margin:0;padding-left:18px;color:var(--muted)}
+.label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.f{display:inline-block;font-family:var(--mono);font-size:10px;line-height:1;padding:3px 5px;border-radius:4px;background:var(--fbadge-bg);color:var(--fbadge);vertical-align:middle;white-space:nowrap}
+.row{display:flex;align-items:center;gap:8px}
+.row.end{justify-content:flex-end}
+.btn{flex:1;border:1px solid var(--border);background:var(--card);color:var(--fg);font:inherit;font-weight:600;padding:11px 14px;border-radius:10px;cursor:pointer}
+.btn.primary{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted);flex:0 0 auto}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.title{font-size:22px;font-weight:700;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:13px}
+input[type=text]{width:100%;border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:8px;padding:10px 12px;font:inherit}
+.hint{font-size:12px;color:var(--muted);min-height:18px}
+.hint.err{color:var(--danger)}
+.notice{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px}
+.progress{display:flex;flex-direction:column;gap:6px}
+.bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--primary);border-radius:99px}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1px solid var(--border);background:var(--card);color:var(--fg);font:inherit;padding:11px 12px;border-radius:10px;cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);font-weight:600}
+.grow{flex:1}
+.card{border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.card h4{margin:0;font-size:12px;color:var(--muted);font-weight:500}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:12px;margin:2px 2px 0 0}
+.ans{font-weight:600}
+.quote{color:var(--muted);font-size:13px}
+.talk{background:var(--soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.talk ul{margin:0;padding-left:18px}
+.cmp{background:var(--hl);border:2px dashed var(--hl-border);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.cmp b{font-size:14px}
+.empty{border:1px dashed var(--border);border-radius:14px;padding:14px;color:var(--muted);font-size:13px;text-align:center}
+.scroll{display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:560px;padding-right:2px}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;padding:12px}
+.sheet{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;width:100%}
+.toast{position:absolute;left:18px;right:18px;bottom:18px;background:var(--primary);color:var(--primary-fg);padding:10px 12px;border-radius:10px;font-size:13px;text-align:center}
+.mark{font-size:11px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.opt,.chip,.tab{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>나의 2026 · 와이어프레임</h1>
+    <p>위쪽 탭으로 화면을 오가거나, 화면 안의 버튼을 눌러 흐름대로 이동해 보세요. 파란 작은 표시(F-01 등)는 기능 명세서 번호예요. 모든 이름과 답은 가짜 데이터예요.</p>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <div class="stage">
+    <section class="phone" id="phone" aria-live="polite"></section>
+    <aside class="side" id="side"></aside>
+  </div>
+</div>
+
+<script>
+const WORDS=["용기","쉼","배움","관계","꾸준함","도전","회복","감사","성장","버팀","설렘","정리","여유","건강","사랑","독립","몰입","변화","위로","기록","균형","호기심","단단함","용서"];
+const QS=[
+ {type:"word",key:"wThis",title:"올해 나를 채운 단어",desc:"올해의 나와 가장 가까운 단어를 골라 주세요.",need:5},
+ {type:"opt",title:"올해 마음에 남은 순간은?",opts:["혼자 걷던 시간","함께 먹은 밥 한 끼","예상 못 한 위로","무언가를 끝낸 날","그냥 평범했던 하루"],talk:o=>`'${o}', 언제였는지 들려줄래?`},
+ {type:"opt",title:"올해 나를 가장 많이 채운 것은?",opts:["일","사람","취미","쉼","고민"],talk:o=>`'${o}' 중에 가장 기억나는 건 뭐야?`},
+ {type:"opt",title:"힘이 빠졌을 때 나를 다시 일으킨 것은?",opts:["잠과 휴식","좋아하는 음식","누군가와의 대화","혼자만의 산책","그냥 버티기"],talk:o=>`'${o}'가 통했던 날 얘기해 줄래?`},
+ {type:"opt",title:"올해 그만두기로 한 것은?",opts:["남과 비교하기","무리한 약속","미루기","늦게 자기","아직 없어요"],talk:o=>o==="아직 없어요"?"내년엔 뭘 내려놓고 싶어?":`'${o}'를 그만두게 된 계기가 있었어?`},
+ {type:"opt",title:"올해 새로 알게 된 나는?",opts:["생각보다 단단하다","혼자 있는 걸 좋아한다","사람을 좋아한다","쉬는 법을 모른다","아직 찾는 중"],talk:o=>`'${o}'는 걸 언제 느꼈어?`},
+ {type:"opt",title:"올해 고마웠던 배려는?",opts:["말없이 기다려 준 것","먼저 연락해 준 것","챙겨 준 밥 한 끼","솔직한 조언","곁에 있어 준 것"],talk:o=>`'${o}', 누구에게서 받았어?`},
+ {type:"opt",title:"내년에 꼭 해보고 싶은 것은?",opts:["새로운 배움","긴 여행","몸 돌보기","관계 넓히기","지금을 지키기"],talk:o=>`'${o}', 구체적으로 뭘 생각하고 있어?`},
+ {type:"opt",title:"내년에도 함께할 사람에게 하고 싶은 말은?",opts:["고마워","미안해","더 자주 보자","늘 응원해","그대로 있어 줘"],talk:o=>`'${o}'라고 말하고 싶은 사람은 누구야?`},
+ {type:"word",key:"wNext",title:"내년에 갖고 싶은 단어",desc:"내년의 나에게 주고 싶은 단어를 골라 주세요.",need:3},
+];
+const OPT_IDX=QS.map((q,i)=>q.type==="opt"?i:-1).filter(i=>i>=0);
+
+// 가짜 데이터
+const SAMPLE_ME={nick:"하늘",wThis:["용기","쉼","배움","관계","꾸준함"],wNext:["여유","건강","도전"],
+  a:{1:2,2:1,3:2,4:0,5:0,6:1,7:2,8:0},note:{1:"회사 앞에서 받은 문자 한 통",4:"인스타 끊은 지 석 달째"}};
+const STAR={nick:"별",wThis:["쉼","여행","관계","회복","감사"].map(w=>WORDS.includes(w)?w:"설렘"),wNext:["여유","몰입","사랑"],
+  a:{1:2,2:1,3:0,4:2,5:1,6:4,7:1,8:2},note:{7:"제주 한 달 살기!",6:"엄마"}};
+
+const S={screen:"start",startMode:"default",me:null,draft:null,qi:0,invitedBy:null,partners:[],aMode:"none",modal:false,toast:"",nickErr:"",
+  warn:""};
+
+function freshDraft(nick){return{nick:nick||"",wThis:[],wNext:[],a:{},note:{}}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const F=n=>`<span class="f">F-${String(n).padStart(2,"0")}</span>`;
+
+const TABS=[["start","① 시작"],["q","② 질문"],["ra","③-가 내 결과"],["rb","③-나 상대 결과 + 비교"],["rc","③-다 상대 결과만"],["share","공유 안내 창"],["del","지우기 확인 창"]];
+
+function renderTabs(){
+  const active=S.modal==="del"?"del":S.modal?"share":S.screen;
+  document.getElementById("tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" id="tab-${k}" aria-selected="${k===active}" onclick="goTab('${k}')">${l}</button>`).join("");
+}
+function goTab(k){
+  S.toast="";S.warn="";S.modal=false;
+  if(k==="share"){ensureMe();S.screen="ra";S.modal=true;}
+  else if(k==="del"){ensureMe();S.screen="ra";S.modal="del";}
+  else if(k==="q"){if(!S.draft)S.draft=freshDraft(S.me?S.me.nick:"하늘");S.screen="q";}
+  else if(k==="ra"){ensureMe();S.screen="ra";}
+  else if(k==="rb"){ensureMe();S.screen="rb";}
+  else if(k==="rc"){S.screen="rc";}
+  else S.screen=k;
+  render();
+}
+function ensureMe(){if(!S.me)S.me=JSON.parse(JSON.stringify(SAMPLE_ME));}
+
+/* ---------- 화면 ---------- */
+function vStart(){
+  const m=S.startMode, invited=m==="invited"||S.invitedBy, hasMe=m==="hasMe"||(S.me&&m==="default"&&S._finished);
+  const nick=S.draft?S.draft.nick:"";
+  return `
+  <div class="grow" style="display:flex;flex-direction:column;gap:18px;justify-content:center">
+    ${invited?`<div class="notice"><b>별</b>이 보낸 질문이에요. 끝까지 하면 별과 답을 나란히 볼 수 있어요.${F(12)}</div>`:""}
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span class="label">연말 질문 · 약 10분</span>
+      <h2 class="title">나의 2026</h2>
+      <p class="sub">올해를 돌아보고 내년을 그려 보는 질문 10개. 고르기만 하면 돼요. 끝나면 가까운 사람과 답을 나눠 보세요.</p>
+    </div>
+    ${m==="resume"?`<div class="notice" style="display:flex;flex-direction:column;gap:8px">하던 질문이 있어요. (4 / 10) ${F(6)}
+      <div class="row"><button class="btn" id="b-restart" onclick="restart()">처음부터 쓰기</button><button class="btn primary" id="b-resume" onclick="resume()">이어서 쓰기</button></div></div>`:""}
+    <div class="field">
+      <label for="nick">부를 이름 ${F(1)}</label>
+      <input type="text" id="nick" maxlength="11" placeholder="예: 하늘" value="${esc(nick)}" oninput="onNick(this)">
+      <div class="hint ${S.nickErr?"err":""}" id="nickHint">${S.nickErr||"결과 카드 제목에 쓰여요. 10자까지."}</div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="row"><button class="btn primary" id="b-start" onclick="start()" ${nick.trim()?"":"disabled"}>편지 쓰기 시작</button>${F(1)}</div>
+    ${hasMe?`<div class="row"><button class="btn" id="b-mine" onclick="toMine()">내 편지 보기</button>${F(2)}</div>`:""}
+  </div>`;
+}
+function onNick(el){
+  if(!S.draft)S.draft=freshDraft("");
+  let v=el.value; S.nickErr="";
+  if(v.length>10){v=v.slice(0,10);el.value=v;S.nickErr="10자까지 적을 수 있어요";}
+  S.draft.nick=v;
+  document.getElementById("b-start").disabled=!v.trim();
+  const h=document.getElementById("nickHint");h.textContent=S.nickErr||(v.trim()||!v?"결과 카드 제목에 쓰여요. 10자까지.":"부를 이름을 적어 주세요");h.className="hint"+(S.nickErr||(v&&!v.trim())?" err":"");
+}
+function start(){if(!S.draft||!S.draft.nick.trim())return;S.draft.nick=S.draft.nick.trim();S.qi=0;S.screen="q";S.warn="";render();}
+function restart(){S.draft=freshDraft(S.draft?S.draft.nick:"하늘");S.startMode="default";S.qi=0;render();}
+function resume(){S.draft=JSON.parse(JSON.stringify(SAMPLE_ME));S.draft.a={1:2,2:1};S.draft.wNext=[];S.qi=3;S.startMode="default";S.screen="q";render();}
+function toMine(){ensureMe();S.screen="ra";render();}
+
+function vQ(){
+  const d=S.draft,q=QS[S.qi],n=QS.length,last=S.qi===n-1;
+  let body="",ok=false,need="";
+  if(q.type==="word"){
+    const sel=d[q.key];ok=sel.length===q.need;
+    need=ok?"":`단어를 ${q.need-sel.length}개 더 골라 주세요`;
+    body=`<div class="row" style="justify-content:space-between"><span class="sub">${esc(q.desc)}</span></div>
+      <div class="row"><b>선택 ${sel.length} / ${q.need}</b>${F(3)}</div>
+      <div class="words">${WORDS.map((w,i)=>`<button class="chip" id="w-${q.key}-${i}" aria-pressed="${sel.includes(w)}" onclick="pickWord('${q.key}','${w}',${q.need})">${w}</button>`).join("")}</div>`;
+  }else{
+    const cur=d.a[S.qi];ok=cur!==undefined;need=ok?"":"마음에 가까운 것 하나를 골라 주세요";
+    body=`<div class="row"><span class="sub">하나를 골라 주세요.</span>${F(4)}</div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="o-${S.qi}-${i}" aria-pressed="${cur===i}" onclick="pickOpt(${i})">${esc(o)}</button>`).join("")}</div>
+      <div class="field"><label for="note">한마디 덧붙이기 <span class="mark">(선택)</span> ${F(5)}</label>
+        <input type="text" id="note" maxlength="41" placeholder="결과 링크를 받은 사람이 볼 수 있어요" value="${esc(d.note[S.qi]||"")}" oninput="onNote(this)">
+        <div class="hint" id="noteHint">${(d.note[S.qi]||"").length} / 40</div></div>`;
+  }
+  return `
+  <div class="progress"><div class="row" style="justify-content:space-between"><span class="label">${S.qi+1} / ${n}</span>${F(6)}</div>
+    <div class="bar"><i style="width:${(S.qi+1)/n*100}%"></i></div></div>
+  <h2 class="title" style="font-size:20px">${esc(q.title)}</h2>
+  <div class="scroll" style="max-height:440px">${body}</div>
+  <div class="grow"></div>
+  ${S.warn?`<div class="hint err">${S.warn}</div>`:`<div class="hint">${ok?"":need}</div>`}
+  <div class="row">
+    ${S.qi>0?`<button class="btn ghost" id="b-prev" onclick="prevQ()">이전</button>`:""}
+    <button class="btn primary" id="b-next" onclick="${last?"finish()":"nextQ()"}" ${ok?"":"disabled"}>${last?"편지 완성하기":"다음"}</button>${F(last?7:6)}
+  </div>`;
+}
+function pickWord(key,w,need){
+  const a=S.draft[key];S.warn="";
+  if(a.includes(w))a.splice(a.indexOf(w),1);
+  else if(a.length>=need){S.warn=`${need}개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요`;}
+  else a.push(w);
+  render();
+}
+function pickOpt(i){S.draft.a[S.qi]=i;S.warn="";render();}
+function onNote(el){let v=el.value;const h=document.getElementById("noteHint");
+  if(v.length>40){v=v.slice(0,40);el.value=v;h.textContent="한 줄(40자)까지 적을 수 있어요";h.className="hint err";}
+  else{h.textContent=v.length+" / 40";h.className="hint";}
+  if(v)S.draft.note[S.qi]=v;else delete S.draft.note[S.qi];}
+function nextQ(){S.warn="";S.qi++;render();}
+function prevQ(){S.warn="";S.qi--;render();}
+function finish(){
+  S.me=JSON.parse(JSON.stringify(S.draft));S._finished=true;
+  if(S.invitedBy&&!S.partners.includes("별"))S.partners.push("별");
+  S.invitedBy=null;S.startMode="default";S.screen="ra";S.aMode=S.partners.length?"cmp":"none";
+  S.toast="결과를 만들었어요 (와이어프레임: 저장 시늉만 해요)";render();
+}
+
+/* ---------- 결과 ---------- */
+function recordCard(r){
+  const items=OPT_IDX.map(i=>{const q=QS[i],o=r.a[i];if(o===undefined)return"";
+    return `<div><h4>${esc(q.title)}</h4><div class="ans">${esc(q.opts[o])}</div>${r.note[i]?`<div class="quote">“${esc(r.note[i])}”</div>`:""}</div>`}).join("");
+  return `<div class="card">
+    <div class="row" style="justify-content:space-between"><b style="font-size:18px">${esc(r.nick)}의 2026</b>${F(9)}</div>
+    <div><h4>올해 나를 채운 단어</h4>${r.wThis.map(w=>`<span class="tag">#${esc(w)}</span>`).join("")}</div>
+    ${items}
+    <div><h4>내년에 갖고 싶은 단어</h4>${r.wNext.map(w=>`<span class="tag">#${esc(w)}</span>`).join("")}</div>
+  </div>`;
+}
+function talkQs(r){
+  const withNote=OPT_IDX.filter(i=>r.note[i]&&r.a[i]!==undefined);
+  const rest=OPT_IDX.filter(i=>!r.note[i]&&r.a[i]!==undefined);
+  return withNote.concat(rest).slice(0,3).map(i=>QS[i].talk(QS[i].opts[r.a[i]]));
+}
+function talkBox(r,mine){
+  return `<div class="talk"><div class="row" style="justify-content:space-between"><b>💬 ${mine?"이런 질문을 받을 수 있어요":esc(r.nick)+"에게 물어봐 주세요"}</b>${F(10)}</div>
+    <ul>${talkQs(r).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
+}
+function compare(a,b){
+  const sameW=a.wThis.filter(w=>b.wThis.includes(w)).concat(a.wNext.filter(w=>b.wNext.includes(w)));
+  const sameA=OPT_IDX.filter(i=>a.a[i]!==undefined&&a.a[i]===b.a[i]);
+  const diff=OPT_IDX.filter(i=>a.a[i]!==undefined&&b.a[i]!==undefined&&a.a[i]!==b.a[i]).slice(0,3);
+  const none=!sameW.length&&!sameA.length;
+  return `<div class="cmp">
+    <div class="row" style="justify-content:space-between"><b>${esc(a.nick)} &amp; ${esc(b.nick)}</b>${F(13)}</div>
+    <div><div class="mark">🤝 둘 다 고른 것</div>
+      ${none?`<div class="quote">이번엔 겹치는 답이 없었어요. 서로 다른 한 해를 보냈네요.</div>`:
+       [...new Set(sameW)].map(w=>`<span class="tag">#${esc(w)}</span>`).join("")+sameA.map(i=>`<div class="ans" style="font-size:13px">${esc(QS[i].opts[a.a[i]])} <span class="mark">· ${esc(QS[i].title)}</span></div>`).join("")}</div>
+    <div><div class="mark">↔ 서로 다른 것</div>
+      ${diff.map(i=>`<div style="font-size:13px"><span class="mark">${esc(QS[i].title)}</span><br>${esc(a.nick)}: ${esc(QS[i].opts[a.a[i]])} / ${esc(b.nick)}: ${esc(QS[i].opts[b.a[i]])}</div>`).join("")}</div>
+  </div>`;
+}
+function vRA(){
+  const me=S.me, partners=S.aMode==="cmp"?(S.partners.length?S.partners:["별"]):[];
+  return `
+  <div class="row" style="justify-content:space-between"><span class="label">③-가 · 내 폰에서 본 내 결과</span>${F(8)}</div>
+  <div class="scroll">
+    ${recordCard(me)}
+    ${talkBox(me,true)}
+    ${partners.length?partners.map(()=>compare(me,STAR)).join(""):`<div class="empty">링크를 보내서 같이 해보면 여기에 비교가 생겨요 ${F(13)}</div>`}
+  </div>
+  <div class="grow"></div>
+  <p class="mark" style="margin:0;text-align:center">결과는 만든 날로부터 6개월 뒤 자동으로 지워져요 ${F(14)}</p>
+  <div class="row"><button class="btn primary" id="b-share" onclick="openShare()">편지 부치기</button>${F(11)}</div>
+  <div class="row"><button class="btn ghost" id="b-delete" style="flex:1;color:var(--danger)" onclick="openDel()">내 편지 지우기</button>${F(14)}</div>`;
+}
+function openDel(){S.modal="del";render();}
+function delSheet(){
+  return `<div class="overlay" onclick="if(event.target===this)closeShare()"><div class="sheet" role="dialog" aria-label="지우기 확인">
+    <div class="row" style="justify-content:space-between"><b style="font-size:16px">내 결과를 지울까요?</b>${F(14)}</div>
+    <p class="sub">지우면 링크와 비교가 모두 사라지고 되살릴 수 없어요.</p>
+    <div class="row"><button class="btn" id="b-delcancel" onclick="closeShare()">취소</button><button class="btn primary" id="b-delok" style="background:var(--danger);border-color:var(--danger)" onclick="doDelete()">지우기</button></div>
+  </div></div>`;
+}
+function doDelete(){S.modal=false;S.me=null;S._finished=false;S.partners=[];S.aMode="none";S.startMode="default";S.invitedBy=null;S.draft=freshDraft("");S.screen="start";S.toast="편지를 지웠어요";render();}
+function vRB(){
+  return `
+  <div class="row" style="justify-content:space-between"><span class="label">③-나 · 내 결과가 있는 폰에서 본 별의 결과</span>${F(8)}</div>
+  <div class="scroll">
+    ${recordCard(STAR)}
+    ${talkBox(STAR,false)}
+    ${compare(S.me,STAR)}
+  </div>
+  <div class="grow"></div>
+  <div class="row"><button class="btn" id="b-mine2" onclick="toMine()">내 편지 보기</button>${F(2)}</div>`;
+}
+function vRC(){
+  return `
+  <div class="row" style="justify-content:space-between"><span class="label">③-다 · 내 결과가 없는 폰에서 본 별의 결과</span>${F(8)}</div>
+  <div class="scroll">
+    ${recordCard(STAR)}
+    ${talkBox(STAR,false)}
+  </div>
+  <div class="grow"></div>
+  <div class="row"><button class="btn primary" id="b-join" onclick="joinToo()">나도 답장 쓰기</button>${F(12)}</div>`;
+}
+function joinToo(){S.invitedBy="별";S.startMode="invited";S.draft=freshDraft("");S.screen="start";render();}
+function openShare(){S.modal=true;render();}
+function shareSheet(){
+  return `<div class="overlay" onclick="if(event.target===this)closeShare()"><div class="sheet" role="dialog" aria-label="공유 안내">
+    <div class="row" style="justify-content:space-between"><b style="font-size:16px">결과 링크 공유</b>${F(11)}</div>
+    <p class="sub">이 링크를 받은 사람은 내 답을 볼 수 있어요.</p>
+    <div class="notice" style="font-family:var(--mono);font-size:12px;word-break:break-all">https://나의2026.site/r/k3x9q7m2vt8p</div>
+    <p class="mark">공유 문구: "${esc(S.me.nick)}의 2026 편지가 도착했어요. 나도 답장 쓰고 같이 이야기해요."</p>
+    <p class="mark">결과는 만든 날로부터 6개월 뒤 자동으로 지워져요.</p>
+    <div class="row"><button class="btn" id="b-cancel" onclick="closeShare()">취소</button><button class="btn primary" id="b-doshare" onclick="doShare()">부치기</button></div>
+  </div></div>`;
+}
+function closeShare(){S.modal=false;render();}
+function doShare(){S.modal=false;S.toast="링크를 복사했어요. 카톡에 붙여넣어 보내 주세요";render();}
+
+/* ---------- 옆 설명 ---------- */
+const NOTES={
+ start:{t:"① 시작 화면",flow:["[편지 쓰기 시작] → ② 질문 첫 화면 (닉네임을 적어야 눌림)","[내 편지 보기] → ③-가 (이 폰에 내 결과가 있을 때만)","초대받음: 상대 링크에서 [나도 답장 쓰기]로 왔을 때","이어하기: 답하다 창을 닫았다 다시 열었을 때"],
+   chips:[["default","기본"],["hasMe","내 결과 있음"],["invited","초대받음"],["resume","이어하기 있음"]]},
+ q:{t:"② 질문 화면",flow:["단어 고르기 2번(5개, 3개) + 보기 질문 8개 = 10단계","[다음]: 답을 골라야 눌림","[이전]: 고른 답은 그대로 두고 앞으로","마지막 질문의 [편지 완성하기] → ③-가","질문 문구는 아직 정하지 않은 가짜 예시예요"]},
+ ra:{t:"③-가 내 결과",flow:["기록 카드 + 대화 질문 3개 + 비교 상자","[편지 부치기] → 공유 안내 창","[내 편지 지우기] → 지우기 확인 창","비교한 사람이 없으면 빈 안내가 보여요"],
+   chips:[["none","비교한 사람 없음"],["cmp","별과 비교 있음"]]},
+ rb:{t:"③-나 상대 결과 + 비교",flow:["내 결과가 있는 폰에서 별의 링크를 열었을 때","이때 하늘과 별이 비교 짝으로 연결돼요","[내 편지 보기] → ③-가"]},
+ rc:{t:"③-다 상대 결과만",flow:["내 결과가 없는 폰(폰을 바꿔 보는 경우 포함)","[나도 답장 쓰기] → ① 시작 (\"별이 보낸 질문이에요\")","끝까지 하면 ③-가에 별과의 비교가 바로 보여요"]},
+};
+function renderSide(){
+  const k=S.modal?"ra":S.screen,n=NOTES[k];
+  const cur=k==="start"?S.startMode:k==="ra"?S.aMode:null;
+  document.getElementById("side").innerHTML=`
+   <div class="box"><h3>${n.t}${S.modal==="del"?" · 지우기 확인 창":S.modal?" · 공유 안내 창":""}</h3><ul>${(S.modal==="del"?["[지우기] → 결과와 비교를 모두 지우고 ① 시작으로 (\"편지를 지웠어요\")","[취소] → ③-가로 돌아감","지운 링크는 \"이 링크를 찾을 수 없어요\"가 돼요"]:S.modal?["[부치기] → 폰 공유 기능, 안 되면 링크 복사","[취소] → ③-가로 돌아감","바깥을 눌러도 닫혀요"]:n.flow).map(x=>`<li>${x}</li>`).join("")}</ul></div>
+   ${n.chips&&!S.modal?`<div class="box"><h3>상태 바꿔 보기</h3><div class="chips">${n.chips.map(([v,l])=>`<button class="chip" id="st-${v}" aria-pressed="${cur===v}" onclick="setState('${k}','${v}')">${l}</button>`).join("")}</div></div>`:""}
+   <div class="box"><h3>표시 읽는 법</h3><ul><li>${F(1)} 같은 파란 표시는 기능 명세서 번호예요.</li><li>노란 점선 상자는 두 사람 비교(F-13)예요.</li><li>와이어프레임이라 색과 글꼴은 정하지 않았어요.</li></ul></div>`;
+}
+function setState(k,v){
+  if(k==="start"){S.startMode=v;if(v==="hasMe"){ensureMe();}if(v==="invited")S.invitedBy="별";else S.invitedBy=null;if(!S.draft)S.draft=freshDraft("");}
+  if(k==="ra"){S.aMode=v;if(v==="cmp"&&!S.partners.length)S.partners=["별"];if(v==="none")S.partners=[];}
+  render();
+}
+
+function render(){
+  renderTabs();
+  const p=document.getElementById("phone");
+  const v={start:vStart,q:vQ,ra:vRA,rb:vRB,rc:vRC}[S.screen];
+  p.innerHTML=v()+(S.modal==="del"?delSheet():S.modal?shareSheet():"")+(S.toast?`<div class="toast" id="toast">${esc(S.toast)}</div>`:"");
+  renderSide();
+  if(S.toast){const t=S.toast;setTimeout(()=>{if(S.toast===t){S.toast="";const el=document.getElementById("toast");if(el)el.remove();}},2600);}
+}
+S.draft=freshDraft("");
+render();
+</script>
+</body>
+</html>
