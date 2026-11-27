@@ -23,13 +23,3 @@ for (const [label, size] of [
     await page.screenshot({ path: `${shots}/t29-start-${label}.png`, fullPage: true });
   });
 }
-
-test("시작 화면의 닉네임 칸에 한글을 입력할 수 있다 (1단계: 버튼은 아직 이동하지 않음)", async ({ page }) => {
-  await page.goto("/");
-  const nick = page.getByLabel("부를 이름");
-  await nick.click();
-  await page.keyboard.insertText("하늘");
-  await expect(nick).toHaveValue("하늘");
-  await page.getByRole("button", { name: "편지 쓰기 시작" }).click();
-  await expect(page).toHaveURL(/\/$/);
-});

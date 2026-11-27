@@ -1,7 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { StartForm } from "@/components/start-form";
 
-// ① 시작 화면 (docs/디자인.md 4항). 1단계: 화면만 보여주고 버튼은 아직 이동하지 않는다.
+// ① 시작 화면 (docs/디자인.md 4항, 기능명세서 F-01)
 const STATS = [
   { value: "10", label: "질문" },
   { value: "10분", label: "정도" },
@@ -41,25 +40,7 @@ export default function StartPage() {
         </dl>
       </div>
 
-      <form className="mt-10 flex w-full flex-col gap-3 text-left" action="#">
-        <label htmlFor="nickname" className="text-sm font-semibold">
-          부를 이름
-        </label>
-        <Input
-          id="nickname"
-          name="nickname"
-          placeholder="예: 하늘"
-          autoComplete="off"
-          className="h-12 rounded-2xl bg-white px-4 text-base"
-        />
-        <p className="text-xs text-muted-foreground">편지 제목에 쓰여요. 10자까지.</p>
-        <Button
-          type="button"
-          className="mt-2 h-13 w-full rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
-        >
-          편지 쓰기 시작
-        </Button>
-      </form>
+      <StartForm />
     </main>
   );
 }
