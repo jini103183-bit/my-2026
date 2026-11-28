@@ -1,7 +1,9 @@
 import { QUESTIONS, questionByKey, type Part } from "@/content/questions";
+import { limitLength } from "@/lib/text";
 
 // 답하는 중인 상태 (docs/plan.md Task 4 Interfaces)
 export const MAX_CHOICES = 3;
+export const NOTE_MAX = 40;
 
 export type Answer = { choiceKeys: string[]; note: string };
 
@@ -48,6 +50,17 @@ export function toggleChoice(
     choiceKeys = [...prev.choiceKeys, choiceKey];
   }
   return { draft: { ...d, answers: { ...d.answers, [questionKey]: { ...prev, choiceKeys } } }, error: null };
+}
+
+/** 한마디를 적는다 (F-05). 40자를 넘으면 40자로 자르고 TOO_LONG. 고른 답은 그대로 둔다. */
+export function setNote(d: Draft, questionKey: string, note: string): { draft: Draft; error: null | "TOO_LONG" } {
+  if (!questionByKey(questionKey)) return { draft: d, error: null };
+  const { value, cut } = limitLength(note, NOTE_MAX);
+  const prev = d.answers[questionKey] ?? { choiceKeys: [], note: "" };
+  return {
+    draft: { ...d, answers: { ...d.answers, [questionKey]: { ...prev, note: value } } },
+    error: cut ? "TOO_LONG" : null,
+  };
 }
 
 /** 지금 칸에서 [다음]/[펼치기]를 눌러도 되는지 */

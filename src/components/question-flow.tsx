@@ -2,12 +2,23 @@
 
 import { useState } from "react";
 import { ChoicePicker } from "@/components/choice-picker";
+import { NoteInput } from "@/components/note-input";
 import { Button } from "@/components/ui/button";
 import { questionByKey } from "@/content/questions";
-import { MAX_CHOICES, STEPS, canGoNext, choicesOf, emptyDraft, stepLabel, toggleChoice, type Draft } from "@/lib/draft";
+import {
+  MAX_CHOICES,
+  STEPS,
+  canGoNext,
+  choicesOf,
+  emptyDraft,
+  setNote,
+  stepLabel,
+  toggleChoice,
+  type Draft,
+} from "@/lib/draft";
 
 // ② 질문 화면. 4단계: 질문 20개와 1~3개 고르기.
-// 장 넘김 카드·[이전]·진행 막대·이어하기는 7단계, 한마디는 6단계에서 붙는다.
+// 장 넘김 카드·[이전]·진행 막대·이어하기는 7단계에서 붙는다.
 const PART_LABEL = { year: "올해", next: "내년" } as const;
 const MSG_NEED = "마음에 가까운 걸 하나 이상 골라 주세요";
 const MSG_FULL = `${MAX_CHOICES}개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요`;
@@ -48,6 +59,15 @@ export function QuestionFlow() {
           const r = toggleChoice(draft, q.key, key);
           setDraft(r.draft);
           setFull(r.error === "FULL");
+        }}
+      />
+      <NoteInput
+        key={q.key}
+        initial={draft.answers[q.key]?.note ?? ""}
+        onCommit={(raw) => {
+          const r = setNote(draft, q.key, raw);
+          setDraft(r.draft);
+          return { value: r.draft.answers[q.key].note, tooLong: r.error === "TOO_LONG" };
         }}
       />
       <div className="flex-1" />

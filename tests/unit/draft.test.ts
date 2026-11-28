@@ -1,6 +1,16 @@
 import { describe, expect, test } from "vitest";
 import { QUESTIONS } from "@/content/questions";
-import { MAX_CHOICES, STEPS, canGoNext, emptyDraft, stepLabel, toggleChoice, type Draft } from "@/lib/draft";
+import {
+  MAX_CHOICES,
+  NOTE_MAX,
+  STEPS,
+  canGoNext,
+  emptyDraft,
+  setNote,
+  stepLabel,
+  toggleChoice,
+  type Draft,
+} from "@/lib/draft";
 
 const q1 = QUESTIONS[0];
 const keys = q1.choices.map((c) => c.key);
@@ -94,5 +104,43 @@ describe("stepLabel", () => {
     expect(stepLabel(21)).toEqual({ part: "next", index: 10, total: 10 });
     expect(stepLabel(0)).toBeNull();
     expect(stepLabel(11)).toBeNull();
+  });
+});
+
+describe("setNote (F-05)", () => {
+  test("최대 40자", () => {
+    expect(NOTE_MAX).toBe(40);
+  });
+
+  test("한마디를 저장하고 고른 답은 그대로 둔다", () => {
+    const d = pick(emptyDraft("별"), q1.key, [keys[0]]);
+    const r = setNote(d, q1.key, "제주 한 달 살기!");
+    expect(r.error).toBeNull();
+    expect(r.draft.answers[q1.key]).toEqual({ choiceKeys: [keys[0]], note: "제주 한 달 살기!" });
+  });
+
+  test("41자면 40자로 자르고 TOO_LONG", () => {
+    const r = setNote(emptyDraft("별"), q1.key, "가".repeat(41));
+    expect(r.error).toBe("TOO_LONG");
+    expect(r.draft.answers[q1.key].note).toBe("가".repeat(40));
+  });
+
+  test("이모지도 한 글자로 센다", () => {
+    expect(setNote(emptyDraft("별"), q1.key, "❄".repeat(40)).error).toBeNull();
+  });
+
+  test("빈 문자열도 된다", () => {
+    expect(setNote(emptyDraft("별"), q1.key, "").draft.answers[q1.key]).toEqual({ choiceKeys: [], note: "" });
+  });
+
+  test("아직 고르지 않은 질문에도 한마디를 먼저 적을 수 있다", () => {
+    const r = setNote(emptyDraft("별"), q1.key, "먼저 적기");
+    expect(r.draft.answers[q1.key]).toEqual({ choiceKeys: [], note: "먼저 적기" });
+    expect(canGoNext({ ...r.draft, step: 1 })).toBe(false);
+  });
+
+  test("없는 질문은 무시한다", () => {
+    const d = emptyDraft("별");
+    expect(setNote(d, "zz99_none", "x").draft).toBe(d);
   });
 });

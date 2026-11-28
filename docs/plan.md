@@ -217,7 +217,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 
 ### Task 6: 한마디 덧붙이기 (F-05)
 
-**완료 조건:** T-05(입력 부분: "9 / 40" 표시), T-06, T-37 + Review Focus 1(한마디 부분)
+**완료 조건:** T-05(입력 부분: "10 / 40"(띄어쓰기 포함) 표시), T-06, T-37 + Review Focus 1(한마디 부분)
 
 **Files:**
 - Create: `src/components/note-input.tsx`
