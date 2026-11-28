@@ -72,7 +72,7 @@ export function ShareDialog({ shareCode, nickname }: { shareCode: string; nickna
             ) : (
               <p className="rounded-xl bg-[var(--ice)] px-3 py-2 font-mono text-xs break-all">{url}</p>
             )}
-            <p className="text-xs text-muted-foreground">결과는 만든 날로부터 6개월 뒤 자동으로 지워져요</p>
+            <p className="text-xs text-muted-foreground">결과는 만든 날로부터 30일 뒤 자동으로 지워져요</p>
             <div className="mt-1 flex gap-2">
               <DialogClose render={<Button variant="outline" className="h-11 flex-1 rounded-full bg-white font-bold" />}>
                 취소

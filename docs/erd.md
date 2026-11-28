@@ -19,7 +19,7 @@ erDiagram
         string nickname "부를 이름, 1~10자"
         uuid invited_by_result_id FK "누구 링크로 '나도 답장 쓰기' 했는지 (없으면 비움)"
         timestamp created_at "결과 만든 때"
-        timestamp expires_at "자동 삭제할 때 = 만든 때 + 6개월"
+        timestamp expires_at "자동 삭제할 때 = 만든 때 + 30일"
     }
 
     result_answers {
@@ -70,9 +70,9 @@ erDiagram
 
 ## 결과 지우기 (2026-11-27 확정)
 
-[권한정책.md](권한정책.md) 기준: 주인이 직접 지우거나(F-14, A-05), 만든 날로부터 6개월 뒤 자동으로 지운다.
+[권한정책.md](권한정책.md) 기준: 주인이 직접 지우거나(F-14, A-05), 만든 날로부터 30일 뒤 자동으로 지운다.
 
 - **완전히 지운다**: "지운 표시"(`deleted_at`)를 남기지 않고 줄 자체를 없앤다. 그래서 `deleted_at` 칸은 뺐다.
 - **함께 지워진다**: `results` 한 줄을 지우면 그 결과의 `result_answers`, 그 결과가 들어간 `result_pairs`가 자동으로 함께 지워진다(연쇄 삭제).
 - **초대한 사람이 지워지면**: 그 사람 링크로 들어온 결과는 남기고 `invited_by_result_id`만 비운다.
-- **자동 삭제**: 하루 한 번 `expires_at`이 지난 결과를 찾아 지운다. `expires_at`은 결과를 만들 때 `created_at + 6개월`로 넣는다.
+- **자동 삭제**: 하루 한 번 `expires_at`이 지난 결과를 찾아 지운다. `expires_at`은 결과를 만들 때 `created_at + 30일`로 넣는다.

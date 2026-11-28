@@ -50,9 +50,9 @@ test("남이 볼 때는 '💬 하늘에게 물어봐 주세요'", async ({ page 
   await expect(page.getByRole("region", { name: "💬 하늘에게 물어봐 주세요" })).toBeVisible();
 });
 
-test("6개월 자동 삭제 안내가 보인다", async ({ page }) => {
+test("30일 자동 삭제 안내가 보인다", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  await expect(page.getByText("결과는 만든 날로부터 6개월 뒤 자동으로 지워져요")).toBeVisible();
+  await expect(page.getByText("결과는 만든 날로부터 30일 뒤 자동으로 지워져요")).toBeVisible();
 });
 
 test("<별> 같은 닉네임도 글자 그대로 보인다", async ({ page }) => {

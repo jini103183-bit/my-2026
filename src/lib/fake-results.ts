@@ -4,7 +4,7 @@ import type { ResultView } from "@/lib/result-view";
 // 가짜 데이터 (실제 사람 아님). 8~10단계 화면 확인용, 13단계부터는 테스트 전용.
 // 하늘의 답은 docs/질문_초안.md 편지 예시와 같다.
 
-const DATES = { createdAt: "2026-12-20T21:14:00+09:00", expiresAt: "2027-06-20T21:14:00+09:00" };
+const DATES = { createdAt: "2026-12-20T21:14:00+09:00", expiresAt: "2027-01-19T21:14:00+09:00" };
 
 const a = (questionKey: string, choiceKeys: string[], note = "") => ({ questionKey, choiceKeys, note });
 

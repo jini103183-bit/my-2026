@@ -18,9 +18,9 @@ test("T-16 [편지 부치기] → 안내 창: '이 링크를 받은 사람은 �
   await page.screenshot({ path: `${shots}/t16-share-dialog-390.png` });
 });
 
-test("T-70 안내 창에 6개월 자동 삭제 안내", async ({ page }) => {
+test("T-70 안내 창에 30일 자동 삭제 안내", async ({ page }) => {
   const dialog = await openDialog(page);
-  await expect(dialog.getByText("결과는 만든 날로부터 6개월 뒤 자동으로 지워져요")).toBeVisible();
+  await expect(dialog.getByText("결과는 만든 날로부터 30일 뒤 자동으로 지워져요")).toBeVisible();
 });
 
 test("T-18 [취소]를 누르면 창이 닫히고 결과 화면에 그대로", async ({ page }) => {

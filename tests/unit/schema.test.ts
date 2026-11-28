@@ -18,7 +18,7 @@ async function addResult(nickname: string, invitedByResultId: string | null = nu
       ownerTokenHash: "h".repeat(64),
       nickname,
       invitedByResultId,
-      expiresAt: new Date("2027-06-20T00:00:00Z"),
+      expiresAt: new Date("2027-01-19T00:00:00Z"),
     })
     .returning();
   await db.insert(resultAnswers).values([

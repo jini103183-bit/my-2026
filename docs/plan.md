@@ -36,7 +36,7 @@
 - 한마디: 선택, 최대 40자.
 - 대화 질문: 3개. 한마디를 적은 답을 먼저, 모자라면 질문 순서대로.
 - 비교 "서로 다른 것": 최대 3개.
-- 자동 삭제: 결과마다 만든 날로부터 6개월(`expires_at = created_at + 6개월`), 하루 한 번.
+- 자동 삭제: 결과마다 만든 때로부터 정확히 30일(`expires_at = created_at + 30×24시간`, `RETENTION_DAYS = 30`), 하루 한 번. (2026-11-28 사용자 결정: 6개월 → 30일)
 - 결과 링크 번호(`shareCode`): 추측할 수 없게, 영어 소문자+숫자 12자, 암호용 난수로 만든다.
 - 주인 확인 비밀값(`ownerToken`): 저장할 때 한 번만 돌려주고, 서버에는 SHA-256으로 바꾼 값만 저장한다. 머리말 이름은 `X-Owner-Token`.
 - 받는 개인정보는 닉네임뿐이다. 이름, 연락처, 이메일 칸을 만들지 않는다.
@@ -55,7 +55,7 @@
 2. **닉네임이나 한마디에 `<`, `>`, 이모지, 줄바꿈**: `<별>`이 글자 그대로 보여야 하고, 줄바꿈은 한 줄로 합쳐 저장해야 한다. → Task 3(닉네임), Task 8(결과 카드 표시), Task 12(저장 시 줄바꿈 정리)에 테스트.
 3. **질문 문구가 나중에 바뀌어 옛 결과의 보기 번호가 사라짐**: 질문 문구는 아직 정해지지 않았다. 결과 화면과 비교는 모르는 번호를 건너뛰어야 하고, 멈추면 안 된다. → Task 8, Task 9, Task 10b에 `알 수 없는 choiceKey는 건너뜀` 테스트.
 4. **두 사람이 거의 동시에 서로의 링크를 여는 경우**: 비교 짝이 두 번 만들어지려 한다. 데이터베이스의 "한 쌍에 한 줄" 규칙으로 하나만 남고, 둘 다 정상 응답을 받아야 한다. → Task 15에 `동시에 두 번 요청해도 짝은 1줄` 테스트.
-5. **달마다 날짜 수가 달라서 생기는 6개월 계산 문제**: 8월 31일에 만든 결과는 2월 31일이 없다. 그 달의 마지막 날(2월 28일)로 맞춰야 한다. → Task 11에 `2026-08-31 → 2027-02-28` 테스트.
+5. ~~달마다 날짜 수가 달라서 생기는 6개월 계산 문제~~ → **해소 (2026-11-28 보관 기간을 30일로 바꿈)**: 30일은 정확히 30×24시간이라 달 길이와 상관없다. → Task 11에 `2027-01-31 → 2027-03-02` 테스트.
 
 ---
 
@@ -285,7 +285,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - [ ] **Step 3:** 단위 테스트(`talk`): 한마디 2개 → 앞 2개가 그 질문의 `talk`(T-15), 한마디 없으면 질문 순서대로 3개.
 - [ ] **Step 4:** FAIL → 구현 → PASS.
 - [ ] **Step 5:** 브라우저 테스트 `/r/fake-haneul`: `T-13`(우표, "하늘에게", 세 문단, "From. 나의 2026", "답 모두 보기" 펼치면 20개), `T-14`, `T-05`(한마디 사진 메모), 닉네임 `<별>` 그대로 → FAIL.
-- [ ] **Step 6:** 편지 화면(디자인.md 4항: 형광펜, 사진 메모), 대화 질문, 접힌 "답 모두 보기", 아래쪽 "결과는 만든 날로부터 6개월 뒤 자동으로 지워져요". `fake-*` 주소일 때 가짜 데이터 → PASS.
+- [ ] **Step 6:** 편지 화면(디자인.md 4항: 형광펜, 사진 메모), 대화 질문, 접힌 "답 모두 보기", 아래쪽 "결과는 만든 날로부터 30일 뒤 자동으로 지워져요". `fake-*` 주소일 때 가짜 데이터 → PASS.
 - [ ] **Step 7:** 390px·PC 스크린샷 확인, 커밋 `feat: 코멘트 편지와 대화 질문 (F-09, F-10)`, push.
 
 ### Task 9: 비교 상자 (F-13, 가짜 데이터)
@@ -322,7 +322,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 
 - [ ] **Step 1:** 단위 테스트: `share`가 없을 때 `"copied"`, 복사가 거절될 때 `"manual"`, 공유 문구 정확히 일치.
 - [ ] **Step 2:** FAIL → 구현 → PASS.
-- [ ] **Step 3:** 브라우저 테스트 `T-16`, `T-18`(취소, 바깥 누르기), `T-43`(PC: "링크를 복사했어요. 카톡에 붙여넣어 보내 주세요"), `T-44`(복사 거절: 주소 표시 + "아래 주소를 길게 눌러 복사해 주세요"), `T-70`(창에 6개월 안내) → FAIL → shadcn `dialog`(폰에서는 `drawer`)로 구현 → PASS.
+- [ ] **Step 3:** 브라우저 테스트 `T-16`, `T-18`(취소, 바깥 누르기), `T-43`(PC: "링크를 복사했어요. 카톡에 붙여넣어 보내 주세요"), `T-44`(복사 거절: 주소 표시 + "아래 주소를 길게 눌러 복사해 주세요"), `T-70`(창에 30일 안내) → FAIL → shadcn `dialog`(폰에서는 `drawer`)로 구현 → PASS.
 - [ ] **Step 4:** 커밋 `feat: 링크 공유 안내 창 (F-11)`, push.
 
 ### Task 10b: 내 AI에게 더 물어보기 (F-15)
@@ -343,7 +343,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 
 ### Task 11: 데이터베이스 표 만들기 🔑 Neon
 
-**완료 조건:** Drizzle 표 4개가 PGlite(테스트)와 Neon(실제)에 모두 만들어진다. 6개월 계산 단위 테스트 통과(T-72의 계산 부분 + Review Focus 5).
+**완료 조건:** Drizzle 표 4개가 PGlite(테스트)와 Neon(실제)에 모두 만들어진다. 30일 계산 단위 테스트 통과(T-72의 계산 부분 + Review Focus 5).
 
 **Files:**
 - Create: `src/db/schema.ts`, `src/db/client.ts`, `drizzle.config.ts`, `src/server/tokens.ts`, `src/server/dates.ts`, `.env.example`
@@ -356,10 +356,10 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
   - `resultPairs`: `id uuid pk`, `resultAId`, `resultBId` (둘 다 `on delete cascade`), `madeBy text check in ('invite','link_open')`, `createdAt`, **unique(resultAId, resultBId)**, check `resultAId < resultBId`
 - Produces (`src/db/client.ts`): `getDb(): Db` — `DATABASE_URL`이 `pglite:`로 시작하면 PGlite, 아니면 Neon(serverless 드라이버).
 - Produces (`tests/helpers/test-db.ts`): `createTestDb(): Promise<Db>` — 메모리 PGlite에 마이그레이션 적용.
-- Produces (`src/server/dates.ts`): `addSixMonths(d: Date): Date` — 그 달에 같은 날이 없으면 그 달 마지막 날.
+- Produces (`src/server/dates.ts`): `expiresAtFrom(d: Date): Date` — 그 달에 같은 날이 없으면 그 달 마지막 날.
 - Produces (`src/server/tokens.ts`): `newShareCode(): string`(12자 `[a-z0-9]`), `newOwnerToken(): string`(32바이트 base64url), `hashToken(t: string): string`(SHA-256 hex).
 
-- [ ] **Step 1:** 단위 테스트: `addSixMonths(2026-12-20)` → `2027-06-20`, `addSixMonths(2026-08-31)` → `2027-02-28`; `newShareCode()`가 12자 정규식에 맞고 1000번 만들어도 겹치지 않음; `hashToken`은 같은 입력에 같은 값, 원문과 다름.
+- [ ] **Step 1:** 단위 테스트: `expiresAtFrom(2026-12-20)` → `2027-01-19`, `expiresAtFrom(2027-01-31)` → `2027-03-02`; `newShareCode()`가 12자 정규식에 맞고 1000번 만들어도 겹치지 않음; `hashToken`은 같은 입력에 같은 값, 원문과 다름.
 - [ ] **Step 2:** 표 테스트: `createTestDb()` 후 결과 1개와 단어·답을 넣고 결과를 지우면 단어·답·짝이 함께 사라짐; 같은 짝 두 번 넣으면 unique 오류; 초대한 결과를 지우면 초대받은 결과의 `invitedByResultId`가 `null`.
 - [ ] **Step 3:** FAIL → 구현 → `npx drizzle-kit generate` → PASS.
 - [ ] **Step 4:** ~~🔑 Neon 가입~~ → **Task 20으로 미룸(2026-11-28 사용자 결정).** 11~19단계는 PGlite(`DATABASE_URL=pglite:...`)로만 진행한다. ~~사용자에게 안내하고 멈춘다: Neon 가입, 프로젝트 `my-2026`(Asia Pacific) 만들기, 연결 주소를 `.env.local`의 `DATABASE_URL=`에 **사용자가 직접** 붙여넣기. 작업자는 연결 주소를 대화에 옮겨 적지 않는다.
@@ -376,7 +376,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - Test: `tests/unit/validate.test.ts`, `tests/unit/api-results-post.test.ts`, `tests/e2e/save.spec.ts`
 
 **Interfaces:**
-- Consumes: Task 11의 `getDb`, `newShareCode`, `newOwnerToken`, `hashToken`, `addSixMonths`; Task 7의 `saveMine`, `clearDraft`, `loadInvitedBy`.
+- Consumes: Task 11의 `getDb`, `newShareCode`, `newOwnerToken`, `hashToken`, `expiresAtFrom`; Task 7의 `saveMine`, `clearDraft`, `loadInvitedBy`.
 - Produces:
   ```ts
   const resultInputSchema: z.ZodType<ResultInput>; // api_명세서 A-01 "보내는 데이터" 규칙 그대로, 한마디의 줄바꿈은 공백으로 바꿈
@@ -387,7 +387,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
   `pairedWith`는 이 단계에서 항상 `[]`(초대 연결은 Task 14).
 
 - [ ] **Step 1:** 단위 테스트(`validate`): 닉네임 빈칸 → `INVALID_NICKNAME`, 19개 질문만·한 질문에 4개·0개·다른 질문의 번호·같은 번호 두 번·없는 질문 번호 → `INVALID_ANSWERS`, 한마디 41자 → `NOTE_TOO_LONG`, 줄바꿈 → 공백.
-- [ ] **Step 2:** API 테스트(`createTestDb`로 route handler 직접 호출): 정상 → 201, `shareCode` 12자, `ownerToken` 있음, DB에 `ownerTokenHash`만 있고 원문 없음, `2026-12-20` 저장 → `expiresAt 2027-06-20`(T-72). 잘못된 입력 4종 → 400과 정확한 `error`(T-47, T-48).
+- [ ] **Step 2:** API 테스트(`createTestDb`로 route handler 직접 호출): 정상 → 201, `shareCode` 12자, `ownerToken` 있음, DB에 `ownerTokenHash`만 있고 원문 없음, `2026-12-20` 저장 → `expiresAt 2027-01-19`(T-72). 잘못된 입력 4종 → 400과 정확한 `error`(T-47, T-48).
 - [ ] **Step 3:** FAIL → 구현 → PASS.
 - [ ] **Step 4:** 브라우저 테스트(`DATABASE_URL=pglite:./.data/e2e`로 dev 서버): `T-11`, `T-12`, `T-38`(Playwright `context.setOffline(true)` → 안내, 다시 켜고 [다시 시도] → 성공), `T-39`(두 번 클릭 → 요청 1번), `T-42`(저장소 막음 → 결과는 만들어지고 안내 문구), `T-51` → FAIL.
 - [ ] **Step 5:** [편지 완성하기]에 연결: 저장 중 "편지를 마무리하고 있어요…" + 비활성, 성공하면 `saveMine` → `clearDraft` → `/r/{shareCode}`로 이동. 실패하면 기능명세서 F-07 문구. 시작 화면의 [내 편지 보기]는 `loadMine()`이 있을 때만.
@@ -479,7 +479,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - [ ] **Step 4:** ③-가에 [내 편지 지우기](빨간 글씨, 보조 버튼)와 shadcn `alert-dialog` 확인 창. 성공하면 `clearMine` → `/`로 이동 → "편지를 지웠어요"(shadcn `sonner`).
 - [ ] **Step 5:** PASS 확인, 커밋 `feat: 내 편지 지우기 (A-05, F-14)`, push.
 
-### Task 18: 6개월 뒤 자동 삭제 (F-14)
+### Task 18: 30일 뒤 자동 삭제 (F-14)
 
 **완료 조건:** T-71
 
@@ -495,7 +495,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - [ ] **Step 1:** 테스트: 어제 기한 1개, 내일 기한 1개 → `deleteExpired` 결과 1, 기한 지난 것만 사라지고 단어·답·짝도 사라짐(T-71). 비밀값 없는 요청 → 401.
 - [ ] **Step 2:** FAIL → 구현 → PASS.
 - [ ] **Step 3:** `docs/api_명세서.md`의 "자동 삭제 (API 아님)" 절을 고친다: "Vercel이 하루 한 번 `/api/cron/expire`를 부른다. 서버만 아는 `CRON_SECRET`이 있어야 실행되므로 밖에서는 쓸 수 없다."
-- [ ] **Step 4:** 커밋 `feat: 6개월 자동 삭제 (F-14)`, push.
+- [ ] **Step 4:** 커밋 `feat: 30일 자동 삭제 (F-14)`, push.
 
 ### Task 19: 너무 많은 요청 막기 (429)
 

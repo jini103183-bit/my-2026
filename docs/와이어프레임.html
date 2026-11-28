@@ -276,7 +276,7 @@ function vRA(){
     ${partners.length?partners.map(()=>compare(me,STAR)).join(""):`<div class="empty">링크를 보내서 같이 해보면 여기에 비교가 생겨요 ${F(13)}</div>`}
   </div>
   <div class="grow"></div>
-  <p class="mark" style="margin:0;text-align:center">결과는 만든 날로부터 6개월 뒤 자동으로 지워져요 ${F(14)}</p>
+  <p class="mark" style="margin:0;text-align:center">결과는 만든 날로부터 30일 뒤 자동으로 지워져요 ${F(14)}</p>
   <div class="row"><button class="btn primary" id="b-share" onclick="openShare()">편지 부치기</button>${F(11)}</div>
   <div class="row"><button class="btn ghost" id="b-delete" style="flex:1;color:var(--danger)" onclick="openDel()">내 편지 지우기</button>${F(14)}</div>`;
 }
@@ -318,7 +318,7 @@ function shareSheet(){
     <p class="sub">이 링크를 받은 사람은 내 답을 볼 수 있어요.</p>
     <div class="notice" style="font-family:var(--mono);font-size:12px;word-break:break-all">https://나의2026.site/r/k3x9q7m2vt8p</div>
     <p class="mark">공유 문구: "${esc(S.me.nick)}의 2026 편지가 도착했어요. 나도 답장 쓰고 같이 이야기해요."</p>
-    <p class="mark">결과는 만든 날로부터 6개월 뒤 자동으로 지워져요.</p>
+    <p class="mark">결과는 만든 날로부터 30일 뒤 자동으로 지워져요.</p>
     <div class="row"><button class="btn" id="b-cancel" onclick="closeShare()">취소</button><button class="btn primary" id="b-doshare" onclick="doShare()">부치기</button></div>
   </div></div>`;
 }
