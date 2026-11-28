@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, or } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import { resultAnswers, resultPairs, results } from "@/db/schema";
 import type { ValidResultInput } from "@/lib/validate";
@@ -94,4 +94,22 @@ export async function createPair(
     .onConflictDoNothing({ target: [resultPairs.resultAId, resultPairs.resultBId] })
     .returning({ id: resultPairs.id });
   return { created: inserted.length > 0 };
+}
+
+/** A-03: 내 결과와 짝인 사람들의 결과, 짝이 생긴 순서대로 */
+export async function getComparisons(db: Db, resultId: string): Promise<Array<ResultView & { pairedAt: string }>> {
+  const pairs = await db
+    .select()
+    .from(resultPairs)
+    .where(or(eq(resultPairs.resultAId, resultId), eq(resultPairs.resultBId, resultId)))
+    .orderBy(asc(resultPairs.createdAt), asc(resultPairs.id));
+  const out: Array<ResultView & { pairedAt: string }> = [];
+  for (const p of pairs) {
+    const partnerId = p.resultAId === resultId ? p.resultBId : p.resultAId;
+    const [row] = await db.select({ shareCode: results.shareCode }).from(results).where(eq(results.id, partnerId));
+    if (!row) continue;
+    const view = await getResult(db, row.shareCode);
+    if (view) out.push({ ...view, pairedAt: p.createdAt.toISOString() });
+  }
+  return out;
 }

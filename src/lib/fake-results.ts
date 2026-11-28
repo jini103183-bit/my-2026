@@ -86,6 +86,8 @@ const FAKES: Record<string, ResultView> = {
   [FAKE_DAL.shareCode]: FAKE_DAL,
 };
 
+/** 화면 확인용 가짜 편지. 배포(production)에서는 꺼 둔다 (ENABLE_FAKE_RESULTS=1이면 켬). */
 export function fakeResult(shareCode: string): ResultView | null {
+  if (process.env.NODE_ENV === "production" && process.env.ENABLE_FAKE_RESULTS !== "1") return null;
   return FAKES[shareCode] ?? null;
 }

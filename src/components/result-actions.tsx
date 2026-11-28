@@ -7,7 +7,7 @@ import { CompareBox, CompareEmpty } from "@/components/compare-box";
 import { ShareDialog } from "@/components/share-dialog";
 import { TalkBox } from "@/components/talk-box";
 import { Button } from "@/components/ui/button";
-import { createPair, getResult } from "@/lib/api-client";
+import { createPair, getComparisons, getResult } from "@/lib/api-client";
 import type { ResultView } from "@/lib/result-view";
 import { loadMine, saveInvitedBy } from "@/lib/storage";
 import { decideView, type ResultViewKind } from "@/lib/view";
@@ -16,6 +16,8 @@ import { decideView, type ResultViewKind } from "@/lib/view";
  * 결과 화면에서 "누가 어느 폰으로 보느냐"에 따라 달라지는 부분 (기능명세서 F-08, 화면흐름도 ③-가/③-나/③-다).
  * 이 폰에 기억된 내 결과는 화면이 뜬 뒤에만 읽을 수 있어서, 그 전에는 이 부분을 그리지 않는다.
  */
+const REAL_CODE = /^[a-z0-9]{12}$/;
+
 export function ResultActions({
   result,
   shareCode,
@@ -42,14 +44,31 @@ export function ResultActions({
   // ③-나: 내 결과와 이 결과를 짝으로 만들고(A-04) 내 결과를 불러와 비교한다 (F-08, F-13)
   const [myResult, setMyResult] = useState<ResultView | null>(null);
   const [pairFailed, setPairFailed] = useState(false);
+  // ③-가: 내 비교 목록(A-03). null = 아직 불러오는 중
+  const [partners, setPartners] = useState<ResultView[] | null>(null);
 
   useEffect(() => {
     const mine = loadMine();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 화면이 뜬 뒤에만 읽을 수 있다
     setView(decideView(shareCode, mine));
     setMyCode(mine?.shareCode ?? null);
-    if (!mine || mine.shareCode === shareCode) return;
+    if (!mine) return;
     let alive = true;
+    if (mine.shareCode === shareCode) {
+      // 저장된 편지만 비교 목록이 있다 (fake-* 확인용 편지는 서버가 준 compare만 쓴다)
+      if (!REAL_CODE.test(shareCode)) {
+        setPartners([]);
+        return;
+      }
+      void getComparisons(mine).then((r) => {
+        if (!alive) return;
+        if (r.ok) setPartners(r.data.partners);
+        else setPairFailed(true);
+      });
+      return () => {
+        alive = false;
+      };
+    }
     void (async () => {
       const paired = await createPair(mine, shareCode);
       const me = paired.ok ? await getResult(mine.shareCode) : null;
@@ -69,9 +88,15 @@ export function ResultActions({
       {view && (
         <TalkBox title={view === "mine" ? "💬 이런 질문을 받을 수 있어요" : `💬 ${nickname}에게 물어봐 주세요`} questions={talk} />
       )}
-      {view === "mine" && (compare ?? <CompareEmpty />)}
+      {view === "mine" &&
+        (compare ??
+          (partners === null ? null : partners.length === 0 ? (
+            <CompareEmpty />
+          ) : (
+            partners.map((p) => <CompareBox key={p.shareCode} a={result} b={p} />)
+          )))}
       {view === "other-with-mine" && myResult && <CompareBox a={myResult} b={result} />}
-      {view === "other-with-mine" && pairFailed && (
+      {view !== "other-only" && view !== null && pairFailed && (
         <p className="rounded-2xl border border-dashed bg-white/80 p-5 text-center text-sm text-muted-foreground">
           비교를 불러오지 못했어요.
         </p>

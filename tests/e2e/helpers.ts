@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Browser, type Page } from "@playwright/test";
 
 /** 시작 화면에서 닉네임을 적고 장 넘김 카드 1을 펼쳐 1번 질문까지 간다 */
 export async function startLetter(page: Page, nickname = "별") {
@@ -10,22 +10,39 @@ export async function startLetter(page: Page, nickname = "별") {
   await expect(page.getByRole("heading", { name: "날씨로 말하면?" })).toBeVisible();
 }
 
-/** 지금 질문의 첫 번째 선택지를 고르고 [다음]을 누른다 */
-export async function answerAndNext(page: Page) {
-  await page.getByRole("group").getByRole("button").first().click();
+/** 지금 질문의 n번째 선택지(기본 첫 번째)를 고르고 [다음]을 누른다 */
+export async function answerAndNext(page: Page, pick = 0) {
+  await page.getByRole("group").getByRole("button").nth(pick).click();
   await page.getByRole("button", { name: "다음" }).click();
 }
 
 export const choice = (page: Page, label: string) => page.getByRole("button", { name: label, exact: true });
 
 /** 시작부터 20번까지 모두 답하고, 20번에서 [편지 완성하기]를 누르기 직전에서 멈춘다 */
-export async function answerAll(page: Page, nickname = "별") {
+export async function answerAll(page: Page, nickname = "별", pick = 0) {
   await startLetter(page, nickname);
-  for (let i = 0; i < 10; i++) await answerAndNext(page);
+  for (let i = 0; i < 10; i++) await answerAndNext(page, pick);
   await page.getByRole("button", { name: "펼치기" }).click();
-  for (let i = 0; i < 9; i++) await answerAndNext(page);
+  for (let i = 0; i < 9; i++) await answerAndNext(page, pick);
   await expect(page.getByText("내년 · 10 / 10")).toBeVisible();
-  await page.getByRole("group").getByRole("button").first().click();
+  await page.getByRole("group").getByRole("button").nth(pick).click();
+}
+
+/** 새 폰(브라우저)에서 편지를 끝까지 써서 저장한다. 그 폰과 편지 주소를 돌려준다. */
+export async function writeLetter(browser: Browser, nickname: string, pick = 0, invitedFrom?: string) {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  if (invitedFrom) {
+    await page.goto(invitedFrom);
+    await page.getByRole("button", { name: "나도 답장 쓰기" }).click();
+    await expect(page.getByText(/보낸 질문이에요/)).toBeVisible();
+  }
+  await answerAll(page, nickname, pick);
+  await page.getByRole("button", { name: "편지 완성하기" }).click();
+  await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
+  const url = page.url();
+  await page.close();
+  return { ctx, url };
 }
 
 /** 이 브라우저(폰)를 그 결과의 주인으로 만든다: 이 폰에 내 결과로 기억시킨다 (F-02) */

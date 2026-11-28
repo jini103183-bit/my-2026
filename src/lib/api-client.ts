@@ -42,3 +42,11 @@ export function createPair(mine: { shareCode: string; ownerToken: string }, othe
     body: JSON.stringify({ myShareCode: mine.shareCode, otherShareCode }),
   });
 }
+
+/** A-03 내 비교 목록 (주인 확인 비밀값을 머리말로) */
+export function getComparisons(mine: { shareCode: string; ownerToken: string }) {
+  return call<{ partners: Array<import("@/lib/result-view").ResultView & { pairedAt: string }> }>(
+    `/api/results/${encodeURIComponent(mine.shareCode)}/comparisons`,
+    { method: "GET", headers: { "x-owner-token": mine.ownerToken } },
+  );
+}
