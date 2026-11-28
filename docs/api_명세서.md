@@ -18,7 +18,7 @@
 | # | 주소 | 하는 일 | 누가 쓸 수 있나 | 관련 기능 |
 |---|---|---|---|---|
 | A-01 | `POST /api/results` | 결과를 저장하고 결과 링크를 만든다 | 누구나 | F-01, F-02, F-03, F-04, F-05, F-07, F-12 |
-| A-02 | `GET /api/results/{shareCode}` | 결과 하나를 불러온다 (기록 카드, 대화 질문용) | 링크 가진 사람 | F-08, F-09, F-10 |
+| A-02 | `GET /api/results/{shareCode}` | 결과 하나를 불러온다 (코멘트 편지, 대화 질문용) | 링크 가진 사람 | F-08, F-09, F-10 |
 | A-03 | `GET /api/results/{shareCode}/comparisons` | 내 결과와 비교 짝인 사람들의 결과를 불러온다 | 주인 | F-13 (③-가) |
 | A-04 | `POST /api/pairs` | 내 결과와 상대 결과를 비교 짝으로 연결한다 | 주인(내 결과) + 링크 가진 사람(상대 결과) | F-08 (③-나), F-13 |
 | A-05 | `DELETE /api/results/{shareCode}` | 내 결과와 연결된 비교를 모두 지운다 | 주인 | F-14 |
@@ -39,19 +39,15 @@
 | 이름 | 형식 | 필수 | 규칙 |
 |---|---|---|---|
 | `nickname` | 글자 | 예 | 앞뒤 공백 제거 후 1~10자 |
-| `wordsThisYear` | 단어 목록 | 예 | 정확히 5개, 서비스의 단어 목록에 있는 것만, 중복 없음 |
-| `wordsNextYear` | 단어 목록 | 예 | 정확히 3개, 같은 규칙 |
-| `answers` | 목록 | 예 | 보기 질문 8개 모두. 각 항목: `questionKey`, `optionKey`, `note`(선택, 최대 40자) |
+| `answers` | 목록 | 예 | 질문 20개 모두, 질문마다 한 항목. 각 항목: `questionKey`, `choiceKeys`(그 질문에 있는 번호 1~3개, 중복 없음, 고른 순서), `note`(선택, 최대 40자) |
 | `invitedByShareCode` | 글자 | 아니오 | [나도 답장 쓰기]로 왔을 때 상대 결과의 `shareCode` |
 
 ```json
 {
   "nickname": "별",
-  "wordsThisYear": ["쉼", "설렘", "관계", "회복", "감사"],
-  "wordsNextYear": ["여유", "몰입", "사랑"],
   "answers": [
-    { "questionKey": "q1_moment", "optionKey": "unexpected_comfort", "note": "" },
-    { "questionKey": "q7_next_year", "optionKey": "long_trip", "note": "제주 한 달 살기!" }
+    { "questionKey": "y01_weather", "choiceKeys": ["first_snow", "thick_fog"], "note": "" },
+    { "questionKey": "n12_try", "choiceKeys": ["long_trip"], "note": "제주 한 달 살기!" }
   ],
   "invitedByShareCode": "k3x9q7m2vt8p"
 }
@@ -84,10 +80,8 @@
 {
   "shareCode": "k3x9q7m2vt8p",
   "nickname": "하늘",
-  "wordsThisYear": ["용기", "쉼", "배움", "관계", "꾸준함"],
-  "wordsNextYear": ["여유", "건강", "도전"],
   "answers": [
-    { "questionKey": "q1_moment", "optionKey": "unexpected_comfort", "note": "회사 앞에서 받은 문자 한 통" }
+    { "questionKey": "y01_weather", "choiceKeys": ["first_snow"], "note": "회사 앞에서 받은 문자 한 통" }
   ],
   "createdAt": "2026-12-20T21:14:00+09:00",
   "expiresAt": "2027-06-20T21:14:00+09:00"
@@ -114,9 +108,7 @@
     {
       "shareCode": "p8w2n5c1za6r",
       "nickname": "별",
-      "wordsThisYear": ["쉼", "설렘", "관계", "회복", "감사"],
-      "wordsNextYear": ["여유", "몰입", "사랑"],
-      "answers": [ { "questionKey": "q1_moment", "optionKey": "unexpected_comfort", "note": "" } ],
+      "answers": [ { "questionKey": "y01_weather", "choiceKeys": ["thick_fog", "first_snow"], "note": "" } ],
       "pairedAt": "2026-12-21T10:02:00+09:00"
     }
   ]
@@ -184,14 +176,18 @@
 | 상태 | `error` | `message` | 언제 | 관련 기능 |
 |---|---|---|---|---|
 | 400 | `INVALID_NICKNAME` | 부를 이름을 1~10자로 적어 주세요. | 닉네임이 비었거나 너무 김 | F-01 |
-| 400 | `INVALID_WORDS` | 단어 개수를 다시 확인해 주세요. | 단어가 5개/3개가 아니거나 목록에 없음 | F-03 |
-| 400 | `INVALID_ANSWERS` | 답하지 않은 질문이 있어요. | 보기 질문 답이 빠짐, 없는 보기 | F-04 |
+| 400 | `INVALID_ANSWERS` | 답하지 않은 질문이 있어요. | 20개 중 빠진 질문, 0개나 4개 이상 고름, 그 질문에 없는 번호, 같은 번호 중복 | F-03, F-04 |
 | 400 | `NOTE_TOO_LONG` | 한마디는 40자까지 적을 수 있어요. | 한마디 40자 초과 | F-05 |
 | 400 | `SAME_RESULT` | 내 결과와는 비교할 수 없어요. | A-04에서 두 결과가 같음 | F-13 |
 | 401 | `NOT_OWNER` | 이 폰에서 만든 결과가 아니에요. | 주인 확인 비밀값이 없거나 틀림 | F-02, F-13 |
 | 404 | `NOT_FOUND` | 이 링크를 찾을 수 없어요. 받은 링크를 다시 확인해 주세요. | 없거나 지워진 `shareCode` | F-08, F-14 |
 | 429 | `TOO_MANY_REQUESTS` | 잠시 후 다시 시도해 주세요. | 짧은 시간에 너무 많이 요청 | — |
 | 500 | `SERVER_ERROR` | 저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. | 서버 문제 | F-07 |
+
+## 질문 구조 변경 (2026-11-27)
+
+- 단어(`wordsThisYear`, `wordsNextYear`)와 보기 답(`optionKey`)을 하나로 합쳐 `answers[].choiceKeys`(1~3개)로 주고받는다. 오류 `INVALID_WORDS`는 없애고 `INVALID_ANSWERS`로 합쳤다.
+- 질문 번호 예: 올해 `y01_weather` … `y10_sentence`, 내년 `n11_bag` … `n20_message`.
 
 ## 이 문서에서 새로 정한 것
 

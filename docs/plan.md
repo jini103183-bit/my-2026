@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next.js + TypeScript, Tailwind CSS + shadcn/ui, Neon PostgreSQL, Drizzle ORM, Zod(입력 검사), Vitest(단위·API 테스트), PGlite(테스트·로컬용 데이터베이스), Playwright(브라우저 테스트·스크린샷), GitHub, Vercel(배포 + 매일 자동 삭제 Cron)
 
-**Spec (기준 문서 9개, 모두 `docs/`):** [prd.md](prd.md) · [디자인.md](디자인.md) · [화면흐름도.md](화면흐름도.md) · [기능명세서.md](기능명세서.md) · [와이어프레임.html](와이어프레임.html) · [권한정책.md](권한정책.md) · [erd.md](erd.md) · [api_명세서.md](api_명세서.md) · [qa_테스트_케이스.md](qa_테스트_케이스.md)
+**Spec (기준 문서 10개, 모두 `docs/`):** [prd.md](prd.md) · [질문_초안.md](질문_초안.md) · [디자인.md](디자인.md) · [화면흐름도.md](화면흐름도.md) · [기능명세서.md](기능명세서.md) · [와이어프레임.html](와이어프레임.html) · [권한정책.md](권한정책.md) · [erd.md](erd.md) · [api_명세서.md](api_명세서.md) · [qa_테스트_케이스.md](qa_테스트_케이스.md)
 
 ---
 
@@ -29,8 +29,10 @@
 
 - 모든 화면 문구, 안내 문구는 [기능명세서.md](기능명세서.md)에 적힌 그대로 쓴다. 바꿔야 하면 기능명세서를 먼저 고친다.
 - 닉네임: 앞뒤 공백 제거 후 1~10자.
-- 단어: 올해 나를 채운 단어 정확히 5개, 내년에 갖고 싶은 단어 정확히 3개, 중복 없음, 단어 목록에 있는 것만.
-- 보기 질문: 8개, 질문마다 보기 1개 선택.
+- 질문: 20개 = 올해 10(`y01`~`y10`) + 내년 10(`n11`~`n20`). 각 묶음 안에서 단어 질문(홀수 번호)과 보기 질문(짝수 번호)이 번갈아 나온다. 문구는 [질문_초안.md](질문_초안.md) 그대로(가짜 문구, 사용자가 나중에 교체).
+- 고르기: **모든 질문 1~3개**, 그 질문의 선택지 번호만, 중복 없음, 고른 순서를 지킨다.
+- 질문 제목에는 "올해"·"내년"을 넣지 않는다. 시점은 장 넘김 카드와 "올해 · n / 10" 라벨로만 알린다(결과 편지·AI 프롬프트에는 넣는다).
+- 걸리는 시간: 약 15분. 시작 화면 숫자 칸은 "20 질문 / 15분 정도 / 2명 비교".
 - 한마디: 선택, 최대 40자.
 - 대화 질문: 3개. 한마디를 적은 답을 먼저, 모자라면 질문 순서대로.
 - 비교 "서로 다른 것": 최대 3개.
@@ -51,7 +53,7 @@
 
 1. **한글을 입력하는 도중의 글자 수 제한**: 한글은 자음, 모음을 조합하는 중에 글자 수가 바뀐다. 10자나 40자를 넘는 순간 자르면 마지막 글자가 깨질 수 있다. 조합이 끝난 뒤 자르고 안내해야 한다. → Task 3, Task 6에 `한글 11자 입력 시 10자까지만 남고 깨진 글자 없음` 테스트.
 2. **닉네임이나 한마디에 `<`, `>`, 이모지, 줄바꿈**: `<별>`이 글자 그대로 보여야 하고, 줄바꿈은 한 줄로 합쳐 저장해야 한다. → Task 3(닉네임), Task 8(결과 카드 표시), Task 12(저장 시 줄바꿈 정리)에 테스트.
-3. **질문 문구가 나중에 바뀌어 옛 결과의 보기 번호가 사라짐**: 질문 문구는 아직 정해지지 않았다. 결과 화면과 비교는 모르는 번호를 건너뛰어야 하고, 멈추면 안 된다. → Task 8, Task 9에 `알 수 없는 optionKey는 건너뜀` 테스트.
+3. **질문 문구가 나중에 바뀌어 옛 결과의 보기 번호가 사라짐**: 질문 문구는 아직 정해지지 않았다. 결과 화면과 비교는 모르는 번호를 건너뛰어야 하고, 멈추면 안 된다. → Task 8, Task 9, Task 10b에 `알 수 없는 choiceKey는 건너뜀` 테스트.
 4. **두 사람이 거의 동시에 서로의 링크를 여는 경우**: 비교 짝이 두 번 만들어지려 한다. 데이터베이스의 "한 쌍에 한 줄" 규칙으로 하나만 남고, 둘 다 정상 응답을 받아야 한다. → Task 15에 `동시에 두 번 요청해도 짝은 1줄` 테스트.
 5. **달마다 날짜 수가 달라서 생기는 6개월 계산 문제**: 8월 31일에 만든 결과는 2월 31일이 없다. 그 달의 마지막 날(2월 28일)로 맞춰야 한다. → Task 11에 `2026-08-31 → 2027-02-28` 테스트.
 
@@ -61,8 +63,9 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| `src/content/words.ts` | 단어 목록 24개 (`WORDS: readonly string[]`) |
-| `src/content/questions.ts` | 보기 질문 8개: 번호, 제목, 보기(번호+문구+대화 질문) — **가짜 문구**, 나중에 교체 |
+| `src/content/questions.ts` | 질문 20개와 장 넘김 카드 2장: 번호, 시점, 종류, 제목, 선택지, 코멘트, 대화 질문, 프롬프트 이름 — **가짜 문구**, 나중에 교체 (`words.ts`는 Task 4에서 지움) |
+| `src/lib/letter.ts` | 코멘트 편지 만들기 (조사 처리 포함) |
+| `src/lib/prompt.ts` | 내 AI용 프롬프트 만들기 |
 | `src/lib/storage.ts` | 브라우저 저장소 읽기·쓰기 (내 결과, 임시 답, 초대한 사람) |
 | `src/lib/draft.ts` | 답하는 중인 상태의 모양과 "다음 버튼을 눌러도 되는지" 판단 |
 | `src/lib/talk.ts` | 대화 질문 3개 고르기 |
@@ -78,7 +81,7 @@
 | `src/app/page.tsx` | ① 시작 화면 |
 | `src/app/q/page.tsx` | ② 질문 화면 |
 | `src/app/r/[shareCode]/page.tsx` | ③ 결과 화면 (가/나/다) |
-| `src/components/*.tsx` | 단어 고르기, 보기 고르기, 기록 카드, 대화 질문, 비교 상자, 공유 창, 지우기 창 |
+| `src/components/*.tsx` | 선택지 고르기, 장 넘김 카드, 코멘트 편지, 대화 질문, AI 프롬프트 버튼, 비교 상자, 공유 창, 지우기 창 |
 | `src/app/api/**/route.ts` | API 5개 + 자동 삭제 Cron |
 | `tests/unit/*.test.ts` | Vitest 단위·API 테스트 |
 | `tests/e2e/*.spec.ts` | Playwright 브라우저 테스트. 테스트 이름은 `T-번호`로 시작 |
@@ -86,12 +89,25 @@
 **콘텐츠 형태** (`src/content/questions.ts`, Task 4에서 만들고 이후 모든 단계가 씀):
 
 ```ts
-export type Option = { key: string; label: string; talk: string };
-export type OptionQuestion = { key: string; title: string; options: Option[] };
-export const OPTION_QUESTIONS: OptionQuestion[]; // 8개, 와이어프레임.html의 가짜 문구 그대로
+export type Part = "year" | "next";
+export type Choice = { key: string; label: string; comment?: string };   // comment: 보기 질문만
+export type Question = {
+  key: string;            // "y01_weather" … "n20_message"
+  part: Part;
+  kind: "word" | "option";
+  title: string;          // "날씨로 말하면?" ("올해"·"내년" 없이)
+  promptLabel: string;    // AI 프롬프트·답 모두 보기용 이름: "올해를 날씨로 말하면"
+  choices: Choice[];      // 단어 질문 12개, 보기 질문 6~7개
+  commentTemplate?: string; // 단어 질문만: "올해를 {단어}(으)로 기억하는 너는, …"
+  talk: string;           // 대화 질문 하나
+};
+export const QUESTIONS: Question[];                 // 20개, 질문_초안.md 순서 그대로
+export const CHAPTERS: Record<Part, { label: string; title: string; desc: string }>;
+// year: "첫 번째 장" / "올해의 나" / "지나온 한 해를 천천히 돌아봐요"
+// next: "두 번째 장" / "내년의 나" / "다가올 한 해를 그려 봐요"
 ```
 
-**질문 화면 순서** (`src/lib/draft.ts`): 1단계 올해 단어 5개 → 2~9단계 보기 질문 8개 → 10단계 내년 단어 3개. 총 10단계.
+**질문 화면 순서** (`src/lib/draft.ts`): 장 넘김 카드 1 → 올해 질문 10개 → 장 넘김 카드 2 → 내년 질문 10개. 모두 22칸.
 
 ---
 
@@ -154,46 +170,50 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - [ ] **Step 6:** `npx vitest run && npx playwright test nickname` → PASS.
 - [ ] **Step 7:** 커밋 `feat: 닉네임 입력과 편지 쓰기 시작 (F-01)`, push.
 
-### Task 4: 단어 고르기 (F-03)
+### Task 4: 질문 20개 콘텐츠와 단어 질문에 답하기 (F-03) — 다시 하기
 
-**완료 조건:** T-02, T-03, T-34, T-35
+> 2026-11-27 질문 구조 변경으로 다시 한다. 이전 4단계 커밋(669fcd7, 단어 24개·5개/3개)의 `words.ts`, `WordPicker`의 고정 개수, draft의 `wordsThisYear/wordsNextYear`를 새 구조로 바꾼다.
+
+**완료 조건:** T-02, T-03, T-34, T-35, T-81 + 시작 화면 숫자 칸 "20 질문 / 15분 정도"
 
 **Files:**
-- Create: `src/content/words.ts`, `src/content/questions.ts`, `src/lib/draft.ts`, `src/components/word-picker.tsx`
-- Modify: `src/app/q/page.tsx`
-- Test: `tests/unit/draft.test.ts`, `tests/e2e/words.spec.ts`
+- Create: `src/content/questions.ts` (질문_초안.md의 20개 그대로)
+- Delete: `src/content/words.ts`
+- Modify: `src/lib/draft.ts`, `src/components/word-picker.tsx` → `src/components/choice-picker.tsx`, `src/components/question-flow.tsx`, `src/app/page.tsx`(숫자 칸·설명)
+- Test: `tests/unit/questions.test.ts`, `tests/unit/draft.test.ts`, `tests/e2e/words.spec.ts`, `tests/e2e/start.spec.ts`, `tests/e2e/nickname.spec.ts`(T-01의 기대 화면)
 
 **Interfaces:**
-- Produces:
+- Produces (`src/lib/draft.ts`):
   ```ts
-  type Draft = { nickname: string; step: number; wordsThisYear: string[]; wordsNextYear: string[];
-                 answers: Record<string, { optionKey: string; note: string }> };
-  const STEPS: Array<{ kind: "words"; slot: "thisYear" | "nextYear"; need: 5 | 3 } | { kind: "option"; questionKey: string }>; // 10개
-  function toggleWord(d: Draft, slot: "thisYear"|"nextYear", word: string): { draft: Draft; error: null | "FULL" };
-  function canGoNext(d: Draft): boolean;
+  const MAX_CHOICES = 3;
+  type Draft = { nickname: string; step: number; answers: Record<string, { choiceKeys: string[]; note: string }> };
+  type Step = { kind: "chapter"; part: Part } | { kind: "question"; questionKey: string };
+  const STEPS: Step[]; // 22칸: chapter(year), y01..y10, chapter(next), n11..n20
   function emptyDraft(nickname: string): Draft;
+  function toggleChoice(d: Draft, questionKey: string, choiceKey: string): { draft: Draft; error: null | "FULL" };
+  function canGoNext(d: Draft): boolean;              // chapter 칸은 항상 true, 질문 칸은 1개 이상
+  function stepLabel(step: number): { part: Part; index: number; total: 10 } | null; // chapter면 null
   ```
-- `src/content/words.ts`, `questions.ts`의 문구는 와이어프레임.html의 가짜 문구를 그대로 옮긴다. 파일 맨 위에 `// 가짜 문구: 실제 질문은 사용자와 정한 뒤 교체 (prd.md 8항)`.
+- 이 단계에서는 `/q`가 1번 질문(step 1)에서 시작한다. 장 넘김 카드 화면은 Task 7.
 
-- [ ] **Step 1:** 단위 테스트: 5개까지 추가, 6번째는 `FULL`로 거절하고 목록 그대로, 같은 단어 다시 누르면 빠짐, 4개일 때 `canGoNext` false, 5개일 때 true.
-- [ ] **Step 2:** FAIL 확인 → `draft.ts` 구현 → PASS 확인.
-- [ ] **Step 3:** 브라우저 테스트 `T-02`, `T-03`, `T-34`("단어를 2개 더 골라 주세요"), `T-35`("5개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요") → FAIL.
-- [ ] **Step 4:** `word-picker.tsx`(shadcn `toggle` 또는 `button` 변형, `aria-pressed`)와 "선택 n / 5" 표시를 만들고 `/q`의 1단계에 붙인다.
-- [ ] **Step 5:** PASS 확인, 커밋 `feat: 단어 고르기 (F-03)`, push.
+- [ ] **Step 1:** 콘텐츠 테스트(`questions.test.ts`): 질문 20개, 1~10번 part=year·11~20번 part=next, 홀수 번호 kind=word·짝수 kind=option, 단어 질문 선택지 12개·보기 질문 6~7개, 질문 안에서 선택지 key 중복 없음, 모든 key 유일, 보기 선택지는 모두 `comment` 있음, 단어 질문은 모두 `commentTemplate`에 `{단어}` 포함, **제목에 "올해"·"내년" 없음**(T-81).
+- [ ] **Step 2:** draft 테스트: `STEPS` 22칸 순서, 3개까지 추가·4번째 `FULL`·목록 그대로, 다시 누르면 빠짐, 다른 질문의 선택지 key는 무시, 0개면 `canGoNext` false·1개면 true, chapter 칸은 true, `stepLabel(1)` = year 1/10, `stepLabel(12)` = next 1/10, `stepLabel(0)` = null.
+- [ ] **Step 3:** FAIL 확인 → `questions.ts`, `draft.ts` 구현 → PASS. 이전 `words.ts`와 그 테스트를 지운다.
+- [ ] **Step 4:** 브라우저 테스트(`/q`, 1번 "날씨로 말하면?"): `T-02`(3개 → "선택 3 / 3"), `T-03`(하나 빼면 "선택 2 / 3"), `T-34`(0개 → [다음] 흐림 + "마음에 가까운 걸 하나 이상 골라 주세요"), `T-35`(4번째 → "3개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요"), 위쪽 "올해 · 1 / 10". 시작 화면 테스트의 숫자 칸 기대값을 "20"·"15분"으로 바꾼다. → FAIL.
+- [ ] **Step 5:** `ChoicePicker`(단어 질문은 라벨 스티커 모양, 보기 질문은 둥근 알약 목록 — 보기 모양은 Task 5에서 확인), 시작 화면 숫자 칸·설명("질문 20개에 고르기만 하면 돼요.") 구현 → PASS.
+- [ ] **Step 6:** 390px·PC 스크린샷 확인, 커밋 `feat: 질문 20개와 단어 질문 (F-03)`, push.
 
 ### Task 5: 보기 질문에 답하기 (F-04)
 
-**완료 조건:** T-04, T-36
+**완료 조건:** T-04, T-36, T-35(보기 질문에서)
 
 **Files:**
-- Create: `src/components/option-picker.tsx`
-- Modify: `src/lib/draft.ts` (`pickOption(d, questionKey, optionKey): Draft`), `src/app/q/page.tsx`
-- Test: `tests/unit/draft.test.ts`, `tests/e2e/options.spec.ts`
+- Modify: `src/components/choice-picker.tsx`(보기 모양), `src/components/question-flow.tsx`
+- Test: `tests/e2e/options.spec.ts`
 
-- [ ] **Step 1:** 단위 테스트: `pickOption` 후 다른 보기를 고르면 바뀜, 고르지 않으면 `canGoNext` false.
-- [ ] **Step 2:** FAIL → 구현 → PASS.
-- [ ] **Step 3:** 브라우저 테스트 `T-04`, `T-36`("마음에 가까운 것 하나를 골라 주세요") → FAIL → `option-picker.tsx`(shadcn `radio-group`)를 2~9단계에 붙임 → PASS.
-- [ ] **Step 4:** 커밋 `feat: 보기 질문 (F-04)`, push.
+- [ ] **Step 1:** 브라우저 테스트(2번 "가장 많이 한 말은?"으로 가서): `T-04`(2개 고르기 → 둘 다 강조, "선택 2 / 3", 하나 풀기), `T-36`(0개 → 안내), 4번째 거절 → FAIL.
+- [ ] **Step 2:** 보기 질문을 둥근 알약 세로 목록(`aria-pressed`)으로 그린다. 선택 규칙은 Task 4의 `toggleChoice` 그대로 → PASS.
+- [ ] **Step 3:** 커밋 `feat: 보기 질문 여러 개 고르기 (F-04)`, push.
 
 ### Task 6: 한마디 덧붙이기 (F-05)
 
@@ -204,20 +224,21 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - Modify: `src/lib/draft.ts` (`setNote(d, questionKey, note): { draft: Draft; error: null | "TOO_LONG" }` — 40자 초과는 40자로 자름)
 - Test: `tests/unit/draft.test.ts`, `tests/e2e/note.spec.ts`
 
-- [ ] **Step 1:** 단위 테스트: 41자 → 40자 + `TOO_LONG`, 빈 문자열 허용.
+- [ ] **Step 1:** 단위 테스트: 41자 → 40자 + `TOO_LONG`, 빈 문자열 허용, 고르지 않은 질문에도 한마디를 저장할 수 있음.
 - [ ] **Step 2:** FAIL → 구현 → PASS.
-- [ ] **Step 3:** 브라우저 테스트 `T-05`(입력 부분), `T-06`, `T-37`("한 줄(40자)까지 적을 수 있어요"), `한글 41자 입력 시 40자까지만 남고 깨진 글자 없음` → FAIL → 구현(placeholder "결과 링크를 받은 사람이 볼 수 있어요", "n / 40" 표시) → PASS.
+- [ ] **Step 3:** 브라우저 테스트 `T-05`(입력 부분), `T-06`, `T-37`("한 줄(40자)까지 적을 수 있어요"), `한글 41자 입력 시 40자까지만 남고 깨진 글자 없음` → FAIL → 구현(20개 질문 모두, placeholder "결과 링크를 받은 사람이 볼 수 있어요", "n / 40" 표시) → PASS.
 - [ ] **Step 4:** 커밋 `feat: 한마디 덧붙이기 (F-05)`, push.
 
-### Task 7: 질문 이동, 진행 표시, 이어하기 (F-06)
+### Task 7: 질문 이동, 장 넘김 카드, 진행 표시, 이어하기 (F-06)
 
-**완료 조건:** T-07, T-08, T-09, T-10 + T-42의 저장소 부분(저장소가 막혀도 화면이 멈추지 않음)
+**완료 조건:** T-01(장 넘김 카드 1까지), T-07, T-08, T-09, T-10, T-79, T-80 + T-42의 저장소 부분(저장소가 막혀도 화면이 멈추지 않음)
 
 **Files:**
-- Create: `src/lib/storage.ts`, `tests/unit/storage.test.ts`, `tests/e2e/progress.spec.ts`
-- Modify: `src/app/q/page.tsx`, `src/app/page.tsx`
+- Create: `src/lib/storage.ts`, `src/components/chapter-card.tsx`, `tests/unit/storage.test.ts`, `tests/e2e/progress.spec.ts`
+- Modify: `src/lib/draft.ts`(`nextStep`, `prevStep`), `src/components/question-flow.tsx`, `src/components/start-form.tsx`, `src/app/page.tsx`, `tests/e2e/nickname.spec.ts`
 
 **Interfaces:**
+- Produces (`src/lib/draft.ts`): `nextStep(step: number): number`, `prevStep(step: number): number` — `prevStep`은 chapter 칸을 건너뛴다(11번 → 10번, 1번에서는 이동 없음).
 - Produces (`src/lib/storage.ts`, 모든 함수는 예외를 던지지 않음. 저장소가 막혀 있으면 읽기는 `null`, 쓰기는 `false`):
   ```ts
   const KEYS = { draft: "my2026.draft", mine: "my2026.mine", invitedBy: "my2026.invitedBy" };
@@ -227,37 +248,45 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
   loadInvitedBy(): string | null; saveInvitedBy(code: string): boolean; clearInvitedBy(): void;
   isStorageAvailable(): boolean;
   ```
+  `loadDraft`는 모양이 맞지 않는 옛 draft(이전 구조로 저장된 것)를 `null`로 돌려준다.
 
-- [ ] **Step 1:** 단위 테스트: 저장 후 읽으면 같은 값, `localStorage.setItem`이 예외를 던지게 바꿔도 `saveDraft`가 `false`를 돌려주고 예외 없음, 깨진 JSON이면 `null`.
+- [ ] **Step 1:** 단위 테스트: `prevStep(12) = 10`, `prevStep(1) = 1`, `nextStep(10) = 11`(카드 2); 저장 후 읽으면 같은 값, `localStorage.setItem`이 예외를 던져도 `saveDraft`가 `false`, 깨진 JSON·옛 모양이면 `null`.
 - [ ] **Step 2:** FAIL → 구현 → PASS.
-- [ ] **Step 3:** 브라우저 테스트 `T-07`, `T-08`, `T-09`("하던 질문이 있어요" → [이어서 쓰기] → 4번째), `T-10`([처음부터 쓰기]) → FAIL.
-- [ ] **Step 4:** `/q`에 진행 표시("n / 10" + shadcn `progress`), [이전]/[다음], 답이 바뀔 때마다 `saveDraft`. 시작 화면에서 `loadDraft()`가 있으면 이어하기 안내. 마지막 단계의 버튼은 [편지 완성하기](이 단계에서는 아직 아무 데도 가지 않고 비활성 상태로 둔다).
-- [ ] **Step 5:** PASS 확인, 커밋 `feat: 질문 이동과 이어하기 (F-06)`, push.
+- [ ] **Step 3:** 브라우저 테스트 `T-01`(시작 → 카드 1 "첫 번째 장 · 올해의 나" → [펼치기] → "올해 · 1 / 10"), `T-07`, `T-08`, `T-09`("하던 질문이 있어요" → [이어서 쓰기] → 4번 질문), `T-10`([처음부터 쓰기]), `T-79`(10번 [다음] → 카드 2 → [펼치기] → "내년 · 1 / 10"), `T-80`(11번 [이전] → 10번) → FAIL.
+- [ ] **Step 4:** 장 넘김 카드(디자인.md 4항), 진행 막대(20칸 기준) + 라벨, [이전]/[다음], 답이 바뀔 때마다 `saveDraft`, 시작 화면에서 닉네임을 draft에 넣고 `/q`(카드 1)로, `loadDraft()`가 있으면 이어하기 안내. 20번의 버튼은 [편지 완성하기](이 단계에서는 비활성으로 둔다).
+- [ ] **Step 5:** PASS 확인, 커밋 `feat: 장 넘김 카드와 이어하기 (F-06)`, push.
 
-### Task 8: 결과 화면 — 기록 카드와 대화 질문 (F-09, F-10, 가짜 데이터)
+### Task 8: 결과 화면 — 코멘트 편지와 대화 질문 (F-09, F-10, 가짜 데이터)
 
-**완료 조건:** T-13, T-14, T-15, T-05(결과 카드 부분) + Review Focus 2(`<별>` 표시), 3(모르는 보기 번호)
+**완료 조건:** T-13, T-14, T-15, T-05(편지 부분), T-82, T-83 + Review Focus 2(`<별>` 표시), 3(모르는 선택지 번호)
 
 **Files:**
-- Create: `src/lib/talk.ts`, `src/components/record-card.tsx`, `src/components/talk-box.tsx`, `src/app/r/[shareCode]/page.tsx`, `src/lib/fake-results.ts`
-- Test: `tests/unit/talk.test.ts`, `tests/unit/record-card.test.tsx`, `tests/e2e/result-card.spec.ts`
+- Create: `src/lib/letter.ts`, `src/lib/talk.ts`, `src/lib/josa.ts`, `src/components/letter.tsx`, `src/components/talk-box.tsx`, `src/components/all-answers.tsx`, `src/app/r/[shareCode]/page.tsx`, `src/lib/fake-results.ts`
+- Test: `tests/unit/josa.test.ts`, `tests/unit/letter.test.ts`, `tests/unit/talk.test.ts`, `tests/e2e/result-letter.spec.ts`
 
 **Interfaces:**
 - Produces:
   ```ts
-  type ResultView = { shareCode: string; nickname: string; wordsThisYear: string[]; wordsNextYear: string[];
-                      answers: Array<{ questionKey: string; optionKey: string; note: string }>;
+  type ResultView = { shareCode: string; nickname: string;
+                      answers: Array<{ questionKey: string; choiceKeys: string[]; note: string }>;
                       createdAt: string; expiresAt: string };   // = api_명세서 A-02 응답
-  function pickTalkQuestions(r: ResultView): string[];         // 항상 3개 이하, 모르는 번호는 건너뜀
+  type Sentence = { text: string; marks: string[]; note?: string }; // marks: 형광펜 칠할 답 문구
+  type Letter = { to: string; paragraphs: Sentence[][]; from: "나의 2026" };
+  function buildLetter(r: ResultView): Letter;
+  function pickTalkQuestions(r: ResultView): string[];   // 3개 이하, 모르는 번호는 건너뜀
+  function josa(word: string, pair: "이/가" | "을/를" | "은/는" | "와/과" | "(으)로"): string; // 받침으로 고름
+  function joinWords(words: string[]): string;           // ["첫눈","짙은 안개"] → "첫눈과 짙은 안개"
   ```
-- `src/lib/fake-results.ts`: `FAKE_HANEUL: ResultView`, `FAKE_BYEOL: ResultView` (와이어프레임의 하늘, 별 데이터). Task 13에서 실제 API로 바뀌면 테스트 전용으로만 남긴다.
+- 편지 문단(이 계획에서 정함): ① y01~y05 ② y06~y10 ③ n11·n12·n13·n18·n19. 보기 질문은 **처음 고른** 선택지의 `comment`, 단어 질문은 `commentTemplate`의 `{단어}`에 `joinWords` 결과를 넣고 뒤 조사를 `josa`로 맞춘다.
+- `src/lib/fake-results.ts`: `FAKE_HANEUL`, `FAKE_BYEOL`(20개 답, 질문_초안.md 편지 예시와 같은 답). Task 13 이후에는 테스트 전용.
 
-- [ ] **Step 1:** 단위 테스트: 한마디 2개 있는 결과 → 앞 2개가 그 질문의 대화 질문(T-15), 한마디 없으면 질문 순서대로 3개, 모르는 `optionKey`는 건너뛰고 다음 것으로 채움.
-- [ ] **Step 2:** FAIL → `talk.ts` 구현 → PASS.
-- [ ] **Step 3:** 컴포넌트 테스트: 닉네임 `<별>`이 글자 그대로 보임, 모르는 `optionKey`인 답은 카드에서 빠지고 오류 없음.
-- [ ] **Step 4:** 브라우저 테스트: `/r/fake-haneul`에서 `T-13`(제목 "하늘의 2026", 단어 5개, 답 8개, 단어 3개 순서), `T-14`("💬 이런 질문을 받을 수 있어요" + 3개), `T-05`(한마디가 따옴표로) → FAIL.
-- [ ] **Step 5:** `/r/[shareCode]` 화면을 `fake-*` 주소일 때 가짜 데이터로 그리게 만들고 카드, 대화 질문을 붙인다. 카드는 디자인.md 4항의 편지 모양(우표, 큰 제목, 단어 라벨, 고른 답에 하늘색 형광펜, 한마디 사진 메모, "From. 닉네임")으로 만든다. "To. ○○에게"는 링크 받은 사람이 볼 때만(Task 13에서 연결). 아래쪽에 "결과는 만든 날로부터 6개월 뒤 자동으로 지워져요".
-- [ ] **Step 6:** PASS 확인, 커밋 `feat: 결과 기록 카드와 대화 질문 (F-09, F-10)`, push.
+- [ ] **Step 1:** 단위 테스트(`josa`): "첫눈"+을/를 → "첫눈을", "짙은 안개"+을/를 → "짙은 안개를", "산책"+(으)로 → "산책으로", "바다"+(으)로 → "바다로", "길"+(으)로 → "길로"(ㄹ받침). `joinWords` 1·2·3개.
+- [ ] **Step 2:** 단위 테스트(`letter`): 하늘 가짜 결과 → 세 문단, 첫 문장 "올해를 첫눈과 짙은 안개로 기억하는 너는, …", `marks`에 "첫눈", "짙은 안개"; 2번에서 ["thanks","okay"] 순서 → "고마워" 코멘트(T-82); 모르는 `choiceKey`만 있는 질문은 문장 없이 건너뜀(T-83).
+- [ ] **Step 3:** 단위 테스트(`talk`): 한마디 2개 → 앞 2개가 그 질문의 `talk`(T-15), 한마디 없으면 질문 순서대로 3개.
+- [ ] **Step 4:** FAIL → 구현 → PASS.
+- [ ] **Step 5:** 브라우저 테스트 `/r/fake-haneul`: `T-13`(우표, "하늘에게", 세 문단, "From. 나의 2026", "답 모두 보기" 펼치면 20개), `T-14`, `T-05`(한마디 사진 메모), 닉네임 `<별>` 그대로 → FAIL.
+- [ ] **Step 6:** 편지 화면(디자인.md 4항: 형광펜, 사진 메모), 대화 질문, 접힌 "답 모두 보기", 아래쪽 "결과는 만든 날로부터 6개월 뒤 자동으로 지워져요". `fake-*` 주소일 때 가짜 데이터 → PASS.
+- [ ] **Step 7:** 390px·PC 스크린샷 확인, 커밋 `feat: 코멘트 편지와 대화 질문 (F-09, F-10)`, push.
 
 ### Task 9: 비교 상자 (F-13, 가짜 데이터)
 
@@ -270,15 +299,14 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 **Interfaces:**
 - Produces:
   ```ts
-  type Comparison = { sameWords: string[]; sameAnswers: Array<{ questionKey: string; optionKey: string }>;
-                      diffs: Array<{ questionKey: string; a: string; b: string }> }; // diffs 최대 3개
+  type Comparison = { same: Array<{ questionKey: string; choiceKeys: string[] }>;           // 같은 질문에서 둘 다 고른 것
+                      diffs: Array<{ questionKey: string; a: string[]; b: string[] }> };   // 하나도 안 겹친 질문, 최대 3개
   function compareResults(a: ResultView, b: ResultView): Comparison;
   ```
-  `sameWords`는 올해 단어끼리, 내년 단어끼리 겹치는 것(중복 제거).
 
-- [ ] **Step 1:** 단위 테스트: 하늘·별 가짜 데이터 → 겹치는 단어 "쉼", "관계", "여유", 같은 답 질문 목록, 다른 답 최대 3개. 하나도 안 겹치는 두 결과 → 둘 다 빈 목록. 한쪽에만 있는 모르는 번호는 무시.
+- [ ] **Step 1:** 단위 테스트: 하늘·별 가짜 데이터 → `same`에 y01 ["first_snow"] 등, `diffs` 최대 3개·질문 순서; 하나도 안 겹치는 두 결과 → `same` 빈 목록; 한쪽에만 있는 모르는 번호는 무시.
 - [ ] **Step 2:** FAIL → 구현 → PASS.
-- [ ] **Step 3:** 브라우저 테스트(가짜 데이터 주소 `/r/fake-haneul?compare=fake-byeol`): `T-25`, `T-26`("링크를 보내서 같이 해보면 여기에 비교가 생겨요"), `T-46`("이번엔 겹치는 답이 없었어요. 서로 다른 한 해를 보냈네요.") → FAIL → 구현 → PASS. (`?compare=`는 이 단계의 가짜 데이터 확인용이고 Task 16에서 없앤다.)
+- [ ] **Step 3:** 브라우저 테스트(`/r/fake-haneul?compare=fake-byeol`): `T-25`, `T-26`, `T-46` → FAIL → 구현 → PASS. (`?compare=`는 가짜 데이터 확인용, Task 16에서 없앤다.)
 - [ ] **Step 4:** 커밋 `feat: 비교 상자 (F-13)`, push.
 
 ### Task 10: 링크 공유 안내 창 (F-11)
@@ -297,6 +325,22 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - [ ] **Step 3:** 브라우저 테스트 `T-16`, `T-18`(취소, 바깥 누르기), `T-43`(PC: "링크를 복사했어요. 카톡에 붙여넣어 보내 주세요"), `T-44`(복사 거절: 주소 표시 + "아래 주소를 길게 눌러 복사해 주세요"), `T-70`(창에 6개월 안내) → FAIL → shadcn `dialog`(폰에서는 `drawer`)로 구현 → PASS.
 - [ ] **Step 4:** 커밋 `feat: 링크 공유 안내 창 (F-11)`, push.
 
+### Task 10b: 내 AI에게 더 물어보기 (F-15)
+
+**완료 조건:** T-84, T-85. (T-86은 ③-나·③-다 화면이 생기는 Task 13에서 확인)
+
+**Files:**
+- Create: `src/lib/prompt.ts`, `src/components/ai-prompt-button.tsx`
+- Test: `tests/unit/prompt.test.ts`, `tests/e2e/ai-prompt.spec.ts`
+
+**Interfaces:**
+- Produces: `buildPrompt(r: ResultView): string` — 질문_초안.md 3항의 틀. [올해] 10줄·[내년] 10줄, 줄마다 `- {promptLabel}: {고른 문구들, 쉼표로}`, 한마디가 있으면 ` ("한마디")`. 닉네임·링크·결과 번호는 넣지 않는다.
+
+- [ ] **Step 1:** 단위 테스트: 하늘 가짜 결과 → "[올해]" 다음 10줄, "[내년]" 다음 10줄, 한마디가 괄호로, `FAKE_HANEUL.nickname`이 들어 있지 않음, 모르는 번호는 빠짐.
+- [ ] **Step 2:** FAIL → 구현 → PASS.
+- [ ] **Step 3:** 브라우저 테스트 `T-84`(클릭 → "복사했어요. 쓰는 AI에 붙여 넣어 보세요", 클립보드 내용 확인), `T-85`(복사 거절 → 전문 펼침 + "아래 글을 길게 눌러 복사해 주세요") → FAIL → ③-가 편지 아래 보조 버튼으로 구현 → PASS.
+- [ ] **Step 4:** 커밋 `feat: 내 AI에게 더 물어보기 (F-15)`, push.
+
 ### Task 11: 데이터베이스 표 만들기 🔑 Neon
 
 **완료 조건:** Drizzle 표 4개가 PGlite(테스트)와 Neon(실제)에 모두 만들어진다. 6개월 계산 단위 테스트 통과(T-72의 계산 부분 + Review Focus 5).
@@ -308,8 +352,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 **Interfaces:**
 - Produces (`src/db/schema.ts`, erd.md 그대로):
   - `results`: `id uuid pk default random`, `shareCode text unique not null`, `ownerTokenHash text not null`, `nickname text not null`, `invitedByResultId uuid null references results(id) on delete set null`, `createdAt timestamptz not null default now()`, `expiresAt timestamptz not null`
-  - `resultWords`: `resultId uuid references results(id) on delete cascade`, `kind text check in ('this_year','next_year')`, `word text`, `position int`
-  - `resultAnswers`: `resultId uuid references results(id) on delete cascade`, `questionKey text`, `optionKey text`, `note text not null default ''`
+  - `resultAnswers`: `resultId uuid references results(id) on delete cascade`, `questionKey text not null`, `choiceKeys text[] not null`(1~3개, 고른 순서), `note text not null default ''`, **unique(resultId, questionKey)**
   - `resultPairs`: `id uuid pk`, `resultAId`, `resultBId` (둘 다 `on delete cascade`), `madeBy text check in ('invite','link_open')`, `createdAt`, **unique(resultAId, resultBId)**, check `resultAId < resultBId`
 - Produces (`src/db/client.ts`): `getDb(): Db` — `DATABASE_URL`이 `pglite:`로 시작하면 PGlite, 아니면 Neon(serverless 드라이버).
 - Produces (`tests/helpers/test-db.ts`): `createTestDb(): Promise<Db>` — 메모리 PGlite에 마이그레이션 적용.
@@ -343,7 +386,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
   ```
   `pairedWith`는 이 단계에서 항상 `[]`(초대 연결은 Task 14).
 
-- [ ] **Step 1:** 단위 테스트(`validate`): 닉네임 빈칸 → `INVALID_NICKNAME`, 단어 4개·목록에 없는 "행운" → `INVALID_WORDS`, 없는 보기 → `INVALID_ANSWERS`, 한마디 41자 → `NOTE_TOO_LONG`, 줄바꿈 → 공백.
+- [ ] **Step 1:** 단위 테스트(`validate`): 닉네임 빈칸 → `INVALID_NICKNAME`, 19개 질문만·한 질문에 4개·0개·다른 질문의 번호·같은 번호 두 번·없는 질문 번호 → `INVALID_ANSWERS`, 한마디 41자 → `NOTE_TOO_LONG`, 줄바꿈 → 공백.
 - [ ] **Step 2:** API 테스트(`createTestDb`로 route handler 직접 호출): 정상 → 201, `shareCode` 12자, `ownerToken` 있음, DB에 `ownerTokenHash`만 있고 원문 없음, `2026-12-20` 저장 → `expiresAt 2027-06-20`(T-72). 잘못된 입력 4종 → 400과 정확한 `error`(T-47, T-48).
 - [ ] **Step 3:** FAIL → 구현 → PASS.
 - [ ] **Step 4:** 브라우저 테스트(`DATABASE_URL=pglite:./.data/e2e`로 dev 서버): `T-11`, `T-12`, `T-38`(Playwright `context.setOffline(true)` → 안내, 다시 켜고 [다시 시도] → 성공), `T-39`(두 번 클릭 → 요청 1번), `T-42`(저장소 막음 → 결과는 만들어지고 안내 문구), `T-51` → FAIL.
@@ -352,7 +395,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 
 ### Task 13: 결과 불러오기 API와 결과 화면 종류 (A-02, F-08)
 
-**완료 조건:** T-19, T-40, T-41, T-52, T-53, T-55, T-61, T-62
+**완료 조건:** T-19, T-40, T-41, T-52, T-53, T-55, T-61, T-62, T-86
 
 **Files:**
 - Create: `src/app/api/results/[shareCode]/route.ts`(GET)
@@ -362,7 +405,7 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 **Interfaces:**
 - Produces: `getResult(db, shareCode): Promise<ResultView | null>`, `api.getResult(code)`, `decideView(code: string, mine: Mine | null): "mine" | "other-with-mine" | "other-only"` (`src/lib/view.ts`, 화면흐름도의 ③-가/③-나/③-다).
 
-- [ ] **Step 1:** API 테스트: 있는 결과 → 200, 응답 키가 정확히 `shareCode, nickname, wordsThisYear, wordsNextYear, answers, createdAt, expiresAt`뿐(T-53: `id`, `ownerTokenHash`, `invitedBy`, 짝 정보 없음), 없는 번호 → 404 `NOT_FOUND`.
+- [ ] **Step 1:** API 테스트: 있는 결과 → 200, 응답 키가 정확히 `shareCode, nickname, answers, createdAt, expiresAt`뿐(T-53: `id`, `ownerTokenHash`, `invitedBy`, 짝 정보 없음), 없는 번호 → 404 `NOT_FOUND`.
 - [ ] **Step 2:** 단위 테스트 `decideView` 3가지.
 - [ ] **Step 3:** FAIL → 구현 → PASS.
 - [ ] **Step 4:** 브라우저 테스트(새 브라우저 컨텍스트 = 다른 폰): `T-19`, `T-40`, `T-41`, `T-52`, `T-55`, `T-61`, `T-62` → FAIL.
@@ -493,16 +536,17 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 | 1 | 시작 화면 열기 | T-29(시작 화면) |
 | 2 | GitHub 🔑 | push 확인 |
 | 3 | F-01 | T-01, T-31, T-32, T-33 |
-| 4 | F-03 | T-02, T-03, T-34, T-35 |
-| 5 | F-04 | T-04, T-36 |
+| 4 | 질문 20개 + F-03 (다시) | T-02, T-03, T-34, T-35, T-81 |
+| 5 | F-04 | T-04, T-35(보기), T-36 |
 | 6 | F-05 | T-05(입력), T-06, T-37 |
-| 7 | F-06 | T-07, T-08, T-09, T-10, T-42(저장소) |
-| 8 | F-09, F-10 | T-05(카드), T-13, T-14, T-15 |
+| 7 | F-06 | T-01(카드), T-07, T-08, T-09, T-10, T-79, T-80, T-42(저장소) |
+| 8 | F-09, F-10 | T-05(편지), T-13, T-14, T-15, T-82, T-83 |
 | 9 | F-13 비교 계산 | T-25, T-26, T-46 |
 | 10 | F-11 | T-16, T-18, T-43, T-44, T-70(공유 창) |
+| 10b | F-15 | T-84, T-85 |
 | 11 | DB 🔑 Neon | T-72(계산) |
 | 12 | A-01, F-07, F-02 | T-11, T-12, T-38, T-39, T-42, T-47, T-48, T-51, T-72 |
-| 13 | A-02, F-08 | T-19, T-40, T-41, T-52, T-53, T-55, T-61, T-62 |
+| 13 | A-02, F-08 | T-19, T-40, T-41, T-52, T-53, T-55, T-61, T-62, T-86 |
 | 14 | F-12 | T-20, T-21(저장), T-45 |
 | 15 | A-04 | T-22, T-27, T-28, T-49, T-54, T-59, T-60 |
 | 16 | A-03 | T-21(비교 상자), T-23, T-24, T-56, T-57, T-58 |
