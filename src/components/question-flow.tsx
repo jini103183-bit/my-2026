@@ -40,6 +40,7 @@ export function QuestionFlow() {
       <h1 className="text-2xl leading-snug font-extrabold tracking-tight text-balance">{q.title}</h1>
       <p className="-mt-3 text-xs text-muted-foreground">최대 {MAX_CHOICES}개</p>
       <ChoicePicker
+        label={q.title}
         kind={q.kind}
         choices={q.choices}
         selected={selected}

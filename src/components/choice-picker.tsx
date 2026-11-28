@@ -6,11 +6,13 @@ import { cn } from "@/lib/utils";
 
 // F-03 단어 질문(라벨 스티커) / F-04 보기 질문(둥근 알약 목록). 둘 다 1~3개 (docs/디자인.md 3·4항)
 export function ChoicePicker({
+  label,
   kind,
   choices,
   selected,
   onToggle,
 }: {
+  label: string;
   kind: "word" | "option";
   choices: Choice[];
   selected: string[];
@@ -21,7 +23,11 @@ export function ChoicePicker({
       <p className="text-sm font-bold tabular-nums" aria-live="polite">
         선택 {selected.length} / {MAX_CHOICES}
       </p>
-      <div className={kind === "word" ? "flex flex-wrap justify-center gap-2" : "flex w-full flex-col gap-2"}>
+      <div
+        role="group"
+        aria-label={label}
+        className={kind === "word" ? "flex flex-wrap justify-center gap-2" : "flex w-full flex-col gap-2"}
+      >
         {choices.map((c) => {
           const on = selected.includes(c.key);
           return (
