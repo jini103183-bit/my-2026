@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { AllAnswers } from "@/components/all-answers";
 import { CompareBox, CompareEmpty } from "@/components/compare-box";
 import { Letter } from "@/components/letter";
+import { ShareDialog } from "@/components/share-dialog";
 import { TalkBox } from "@/components/talk-box";
 import { fakeResult } from "@/lib/fake-results";
 import { buildLetter } from "@/lib/letter";
@@ -27,6 +28,7 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
       {other ? <CompareBox a={result} b={other} /> : mine && <CompareEmpty />}
       <AllAnswers result={result} />
       <p className="text-center text-xs text-muted-foreground">결과는 만든 날로부터 6개월 뒤 자동으로 지워져요</p>
+      {mine && <ShareDialog shareCode={result.shareCode} nickname={result.nickname} />}
     </main>
   );
 }
