@@ -87,9 +87,4 @@ test("T-42 브라우저 저장이 막혀도 편지는 만들어지고, 기억하
   await context.close();
 });
 
-test("없는 결과 번호 주소는 찾을 수 없음 화면 (한국어 안내는 13단계 T-40)", async ({ page }) => {
-  // 결과 화면은 불러오는 동안 자리(loading)를 먼저 보내므로 상태 코드는 200이고, 화면이 '찾을 수 없음'으로 바뀐다
-  await page.goto("/r/zzzzzzzzzzzz");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(0);
-});
+// 없는 결과 주소의 안내는 result-view.spec.ts의 T-40에서 확인한다.

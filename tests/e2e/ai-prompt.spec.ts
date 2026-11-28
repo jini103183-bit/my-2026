@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { asOwnerOf } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
 test("T-84 [내 AI에게 더 물어보기] → 프롬프트 복사 + 안내, 닉네임은 없다", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
   await page.getByRole("button", { name: "내 AI에게 더 물어보기" }).click();
   await expect(page.getByText("복사했어요. 쓰는 AI에 붙여 넣어 보세요")).toBeVisible();
@@ -31,6 +33,7 @@ test("T-85 복사가 막히면 프롬프트 전문이 펼쳐지고 '아래 글�
       value: { writeText: () => Promise.reject(new Error("denied")) },
     });
   });
+  await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
   await page.getByRole("button", { name: "내 AI에게 더 물어보기" }).click();
   await expect(page.getByText("아래 글을 길게 눌러 복사해 주세요")).toBeVisible();
@@ -41,7 +44,7 @@ test("T-85 복사가 막히면 프롬프트 전문이 펼쳐지고 '아래 글�
   await page.screenshot({ path: `${shots}/t85-ai-prompt-manual-pc.png`, fullPage: true });
 });
 
-test("남이 볼 때는 [내 AI에게 더 물어보기]가 없다 (T-86은 13단계에서 실제 화면으로)", async ({ page }) => {
-  await page.goto("/r/fake-haneul?view=other");
+test("남이 볼 때는 [내 AI에게 더 물어보기]가 없다", async ({ page }) => {
+  await page.goto("/r/fake-haneul");
   await expect(page.getByRole("button", { name: "내 AI에게 더 물어보기" })).toHaveCount(0);
 });

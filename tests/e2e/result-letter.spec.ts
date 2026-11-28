@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { asOwnerOf } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
@@ -39,6 +40,7 @@ test("T-13 '답 모두 보기'를 펼치면 20개 질문의 답이 순서대로,
 });
 
 test("T-14 내가 볼 때는 '💬 이런 질문을 받을 수 있어요' 아래 질문 3개", async ({ page }) => {
+  await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
   const talk = page.getByRole("region", { name: "💬 이런 질문을 받을 수 있어요" });
   await expect(talk.getByRole("listitem")).toHaveCount(3);
@@ -46,7 +48,7 @@ test("T-14 내가 볼 때는 '💬 이런 질문을 받을 수 있어요' 아래
 });
 
 test("남이 볼 때는 '💬 하늘에게 물어봐 주세요'", async ({ page }) => {
-  await page.goto("/r/fake-haneul?view=other");
+  await page.goto("/r/fake-haneul"); // 이 폰에 내 결과가 없다 = 남이 보는 화면
   await expect(page.getByRole("region", { name: "💬 하늘에게 물어봐 주세요" })).toBeVisible();
 });
 

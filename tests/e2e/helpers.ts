@@ -27,3 +27,11 @@ export async function answerAll(page: Page, nickname = "별") {
   await expect(page.getByText("내년 · 10 / 10")).toBeVisible();
   await page.getByRole("group").getByRole("button").first().click();
 }
+
+/** 이 브라우저(폰)를 그 결과의 주인으로 만든다: 이 폰에 내 결과로 기억시킨다 (F-02) */
+export async function asOwnerOf(page: Page, shareCode: string, ownerToken = "test-token") {
+  await page.addInitScript(
+    ([code, token]) => localStorage.setItem("my2026.mine", JSON.stringify({ shareCode: code, ownerToken: token })),
+    [shareCode, ownerToken],
+  );
+}

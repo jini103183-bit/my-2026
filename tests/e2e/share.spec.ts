@@ -1,8 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
+import { asOwnerOf } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
 async function openDialog(page: Page) {
+  await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
   await page.getByRole("button", { name: "편지 부치기" }).click();
   const dialog = page.getByRole("dialog", { name: "편지 부치기" });
@@ -87,6 +89,6 @@ test("T-44 복사도 막히면 주소를 보여주고 '아래 주소를 길게 �
 });
 
 test("남이 볼 때는 [편지 부치기]가 없다", async ({ page }) => {
-  await page.goto("/r/fake-haneul?view=other");
+  await page.goto("/r/fake-haneul"); // 주인이 아닌 폰
   await expect(page.getByRole("button", { name: "편지 부치기" })).toHaveCount(0);
 });
