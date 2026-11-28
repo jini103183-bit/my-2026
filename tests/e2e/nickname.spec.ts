@@ -6,13 +6,13 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("T-01 닉네임을 입력하고 [편지 쓰기 시작]을 누르면 질문 화면 1 / 10으로 간다", async ({ page }) => {
+test("T-01 닉네임을 입력하고 [편지 쓰기 시작]을 누르면 질문 화면 '올해 · 1 / 10'으로 간다 (장 넘김 카드는 7단계)", async ({ page }) => {
   await page.getByLabel("부를 이름").fill("별");
   const start = page.getByRole("button", { name: "편지 쓰기 시작" });
   await expect(start).toBeEnabled();
   await start.click();
   await expect(page).toHaveURL(/\/q$/);
-  await expect(page.getByText("1 / 10")).toBeVisible();
+  await expect(page.getByText("올해 · 1 / 10")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${shots}/t01-question-390.png` });
 });

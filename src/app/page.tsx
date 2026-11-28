@@ -2,8 +2,8 @@ import { StartForm } from "@/components/start-form";
 
 // ① 시작 화면 (docs/디자인.md 4항, 기능명세서 F-01)
 const STATS = [
-  { value: "10", label: "질문" },
-  { value: "10분", label: "정도" },
+  { value: "20", label: "질문" },
+  { value: "15분", label: "정도" },
   { value: "2명", label: "비교" },
 ] as const;
 
@@ -18,14 +18,14 @@ export default function StartPage() {
       </div>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-5 pt-16">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground">연말 질문 · 약 10분</p>
+        <p className="text-xs font-semibold tracking-wider text-muted-foreground">연말 질문 · 약 15분</p>
         <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
           올해의 나에게
           <br />
           편지를 써요
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          질문 10개에 고르기만 하면 돼요.
+          질문 20개에 고르기만 하면 돼요.
           <br />
           다 쓰면 가까운 사람에게 부쳐 보세요.
         </p>

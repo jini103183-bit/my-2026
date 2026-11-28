@@ -1,64 +1,59 @@
 "use client";
 
 import { useState } from "react";
+import { ChoicePicker } from "@/components/choice-picker";
 import { Button } from "@/components/ui/button";
-import { WordPicker } from "@/components/word-picker";
-import { OPTION_QUESTIONS } from "@/content/questions";
-import { STEPS, canGoNext, emptyDraft, toggleWord, wordsOf, type Draft } from "@/lib/draft";
+import { questionByKey } from "@/content/questions";
+import { MAX_CHOICES, STEPS, canGoNext, choicesOf, emptyDraft, stepLabel, toggleChoice, type Draft } from "@/lib/draft";
 
-// ② 질문 화면. 4단계: 단어 고르기. 보기 질문(5단계), 이전·진행 막대·이어하기(7단계)가 붙는다.
-const WORD_TITLES = { thisYear: "올해 나를 채운 단어", nextYear: "내년에 갖고 싶은 단어" } as const;
-const WORD_DESC = {
-  thisYear: "올해의 나와 가장 가까운 단어를 골라 주세요.",
-  nextYear: "내년의 나에게 주고 싶은 단어를 골라 주세요.",
-} as const;
+// ② 질문 화면. 4단계: 질문 20개와 1~3개 고르기.
+// 장 넘김 카드·[이전]·진행 막대·이어하기는 7단계, 한마디는 6단계에서 붙는다.
+const PART_LABEL = { year: "올해", next: "내년" } as const;
+const MSG_NEED = "마음에 가까운 걸 하나 이상 골라 주세요";
+const MSG_FULL = `${MAX_CHOICES}개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요`;
+
+function firstQuestionStep(): number {
+  return STEPS.findIndex((s) => s.kind === "question");
+}
+
+function nextQuestionStep(step: number): number {
+  for (let i = step + 1; i < STEPS.length; i++) if (STEPS[i].kind === "question") return i;
+  return step;
+}
 
 export function QuestionFlow() {
-  const [draft, setDraft] = useState<Draft>(() => emptyDraft(""));
-  const [warn, setWarn] = useState<string | null>(null);
+  const [draft, setDraft] = useState<Draft>(() => ({ ...emptyDraft(""), step: firstQuestionStep() }));
+  const [full, setFull] = useState(false);
+
   const step = STEPS[draft.step];
-
-  let title = "";
-  let body: React.ReactNode = null;
-  let need: string | null = null;
-
-  if (step.kind === "words") {
-    const selected = wordsOf(draft, step.slot);
-    title = WORD_TITLES[step.slot];
-    if (selected.length < step.need) need = `단어를 ${step.need - selected.length}개 더 골라 주세요`;
-    body = (
-      <>
-        <p className="text-sm text-muted-foreground">{WORD_DESC[step.slot]}</p>
-        <WordPicker
-          selected={selected}
-          need={step.need}
-          onToggle={(w) => {
-            const r = toggleWord(draft, step.slot, w);
-            setDraft(r.draft);
-            setWarn(r.error === "FULL" ? `${step.need}개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요` : null);
-          }}
-        />
-      </>
-    );
-  } else {
-    // 5단계에서 보기 질문 화면으로 바뀐다.
-    title = OPTION_QUESTIONS.find((q) => q.key === step.questionKey)?.title ?? "";
-  }
-
-  const message = warn ?? need;
+  if (step.kind !== "question") return null; // 장 넘김 카드는 7단계
+  const q = questionByKey(step.questionKey)!;
+  const label = stepLabel(draft.step)!;
+  const selected = choicesOf(draft, q.key);
+  const message = full ? MSG_FULL : selected.length === 0 ? MSG_NEED : null;
 
   return (
     <main className="flex flex-1 flex-col items-center gap-5 text-center">
       <p className="text-xs font-semibold tracking-wider text-muted-foreground tabular-nums">
-        {draft.step + 1} / {STEPS.length}
+        {PART_LABEL[label.part]} · {label.index} / {label.total}
       </p>
-      <h1 className="text-2xl leading-snug font-extrabold tracking-tight text-balance">{title}</h1>
-      {body}
+      <h1 className="text-2xl leading-snug font-extrabold tracking-tight text-balance">{q.title}</h1>
+      <p className="-mt-3 text-xs text-muted-foreground">최대 {MAX_CHOICES}개</p>
+      <ChoicePicker
+        kind={q.kind}
+        choices={q.choices}
+        selected={selected}
+        onToggle={(key) => {
+          const r = toggleChoice(draft, q.key, key);
+          setDraft(r.draft);
+          setFull(r.error === "FULL");
+        }}
+      />
       <div className="flex-1" />
       <div className="flex w-full flex-col gap-2">
         <p
-          role={warn ? "alert" : undefined}
-          className={warn ? "text-xs font-medium text-destructive" : "text-xs text-muted-foreground"}
+          role={full ? "alert" : undefined}
+          className={full ? "text-xs font-medium text-destructive" : "text-xs text-muted-foreground"}
         >
           {message ?? " "}
         </p>
@@ -66,8 +61,8 @@ export function QuestionFlow() {
           type="button"
           disabled={!canGoNext(draft)}
           onClick={() => {
-            setWarn(null);
-            setDraft({ ...draft, step: Math.min(draft.step + 1, STEPS.length - 1) });
+            setFull(false);
+            setDraft({ ...draft, step: nextQuestionStep(draft.step) });
           }}
           className="h-13 w-full rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
         >

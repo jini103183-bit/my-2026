@@ -1,55 +1,68 @@
-import { OPTION_QUESTIONS } from "@/content/questions";
-import { WORDS } from "@/content/words";
+import { QUESTIONS, questionByKey, type Part } from "@/content/questions";
 
 // 답하는 중인 상태 (docs/plan.md Task 4 Interfaces)
-export type WordSlot = "thisYear" | "nextYear";
+export const MAX_CHOICES = 3;
+
+export type Answer = { choiceKeys: string[]; note: string };
 
 export type Draft = {
   nickname: string;
   step: number;
-  wordsThisYear: string[];
-  wordsNextYear: string[];
-  answers: Record<string, { optionKey: string; note: string }>;
+  answers: Record<string, Answer>;
 };
 
-export type Step =
-  | { kind: "words"; slot: WordSlot; need: 5 | 3 }
-  | { kind: "option"; questionKey: string };
+export type Step = { kind: "chapter"; part: Part } | { kind: "question"; questionKey: string };
 
-/** 질문 화면 순서: 올해 단어 5개 → 보기 질문 8개 → 내년 단어 3개 (총 10단계) */
-export const STEPS: Step[] = [
-  { kind: "words", slot: "thisYear", need: 5 },
-  ...OPTION_QUESTIONS.map((q): Step => ({ kind: "option", questionKey: q.key })),
-  { kind: "words", slot: "nextYear", need: 3 },
+const asSteps = (part: Part): Step[] => [
+  { kind: "chapter", part },
+  ...QUESTIONS.filter((q) => q.part === part).map((q): Step => ({ kind: "question", questionKey: q.key })),
 ];
 
-const NEED: Record<WordSlot, number> = { thisYear: 5, nextYear: 3 };
-const FIELD = { thisYear: "wordsThisYear", nextYear: "wordsNextYear" } as const;
-const WORD_SET: ReadonlySet<string> = new Set(WORDS);
+/** 질문 화면 순서: 장 넘김 카드 1 → 올해 10 → 장 넘김 카드 2 → 내년 10 (22칸) */
+export const STEPS: Step[] = [...asSteps("year"), ...asSteps("next")];
 
 export function emptyDraft(nickname: string): Draft {
-  return { nickname, step: 0, wordsThisYear: [], wordsNextYear: [], answers: {} };
+  return { nickname, step: 0, answers: {} };
 }
 
-export function wordsOf(d: Draft, slot: WordSlot): string[] {
-  return d[FIELD[slot]];
+export function choicesOf(d: Draft, questionKey: string): string[] {
+  return d.answers[questionKey]?.choiceKeys ?? [];
 }
 
-/** 단어를 고르거나 뺀다. 이미 다 골랐으면 FULL로 거절하고 그대로 돌려준다. */
-export function toggleWord(d: Draft, slot: WordSlot, word: string): { draft: Draft; error: null | "FULL" } {
-  if (!WORD_SET.has(word)) return { draft: d, error: null };
-  const current = wordsOf(d, slot);
-  if (current.includes(word)) {
-    return { draft: { ...d, [FIELD[slot]]: current.filter((w) => w !== word) }, error: null };
+/** 선택지를 고르거나 뺀다. 이미 3개면 FULL로 거절하고 그대로 돌려준다. */
+export function toggleChoice(
+  d: Draft,
+  questionKey: string,
+  choiceKey: string,
+): { draft: Draft; error: null | "FULL" } {
+  const q = questionByKey(questionKey);
+  if (!q || !q.choices.some((c) => c.key === choiceKey)) return { draft: d, error: null };
+
+  const prev = d.answers[questionKey] ?? { choiceKeys: [], note: "" };
+  let choiceKeys: string[];
+  if (prev.choiceKeys.includes(choiceKey)) {
+    choiceKeys = prev.choiceKeys.filter((k) => k !== choiceKey);
+  } else if (prev.choiceKeys.length >= MAX_CHOICES) {
+    return { draft: d, error: "FULL" };
+  } else {
+    choiceKeys = [...prev.choiceKeys, choiceKey];
   }
-  if (current.length >= NEED[slot]) return { draft: d, error: "FULL" };
-  return { draft: { ...d, [FIELD[slot]]: [...current, word] }, error: null };
+  return { draft: { ...d, answers: { ...d.answers, [questionKey]: { ...prev, choiceKeys } } }, error: null };
 }
 
-/** 지금 단계에서 [다음]을 눌러도 되는지 */
+/** 지금 칸에서 [다음]/[펼치기]를 눌러도 되는지 */
 export function canGoNext(d: Draft): boolean {
   const step = STEPS[d.step];
   if (!step) return false;
-  if (step.kind === "words") return wordsOf(d, step.slot).length === step.need;
-  return d.answers[step.questionKey] !== undefined;
+  if (step.kind === "chapter") return true;
+  return choicesOf(d, step.questionKey).length > 0;
+}
+
+/** "올해 · 3 / 10" 라벨. 장 넘김 카드 칸은 null */
+export function stepLabel(step: number): { part: Part; index: number; total: 10 } | null {
+  const s = STEPS[step];
+  if (!s || s.kind === "chapter") return null;
+  const q = questionByKey(s.questionKey)!;
+  const index = QUESTIONS.filter((x) => x.part === q.part).findIndex((x) => x.key === q.key) + 1;
+  return { part: q.part, index, total: 10 };
 }

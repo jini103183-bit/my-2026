@@ -16,9 +16,12 @@ for (const [label, size] of [
     await expect(page.getByLabel("부를 이름")).toBeVisible();
     await expect(page.getByLabel("부를 이름")).toHaveAttribute("placeholder", "예: 하늘");
     await expect(page.getByRole("button", { name: "편지 쓰기 시작" })).toBeVisible();
-    for (const stat of ["질문", "정도", "비교"]) {
-      await expect(page.getByTestId("stats").getByText(stat)).toBeVisible();
+    const stats = page.getByTestId("stats");
+    for (const [value, label] of [["20", "질문"], ["15분", "정도"], ["2명", "비교"]]) {
+      await expect(stats.getByText(value, { exact: true })).toBeVisible();
+      await expect(stats.getByText(label, { exact: true })).toBeVisible();
     }
+    await expect(page.getByText("질문 20개에 고르기만 하면 돼요.")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `${shots}/t29-start-${label}.png`, fullPage: true });
   });

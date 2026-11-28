@@ -1,79 +1,98 @@
 import { describe, expect, test } from "vitest";
-import { OPTION_QUESTIONS } from "@/content/questions";
-import { WORDS } from "@/content/words";
-import { STEPS, canGoNext, emptyDraft, toggleWord, type Draft } from "@/lib/draft";
+import { QUESTIONS } from "@/content/questions";
+import { MAX_CHOICES, STEPS, canGoNext, emptyDraft, stepLabel, toggleChoice, type Draft } from "@/lib/draft";
 
-const five = WORDS.slice(0, 5);
+const q1 = QUESTIONS[0];
+const keys = q1.choices.map((c) => c.key);
 
-function withWords(slot: "thisYear" | "nextYear", words: readonly string[]): Draft {
-  let d = emptyDraft("별");
-  for (const w of words) d = toggleWord(d, slot, w).draft;
+function pick(d: Draft, qKey: string, choiceKeys: string[]): Draft {
+  for (const k of choiceKeys) d = toggleChoice(d, qKey, k).draft;
   return d;
 }
 
 describe("STEPS (질문 화면 순서)", () => {
-  test("10단계: 올해 단어 5개 → 보기 질문 8개 → 내년 단어 3개", () => {
-    expect(STEPS).toHaveLength(10);
-    expect(STEPS[0]).toEqual({ kind: "words", slot: "thisYear", need: 5 });
-    expect(STEPS.slice(1, 9)).toEqual(OPTION_QUESTIONS.map((q) => ({ kind: "option", questionKey: q.key })));
-    expect(STEPS[9]).toEqual({ kind: "words", slot: "nextYear", need: 3 });
+  test("22칸: 장 넘김 카드 1 → 올해 10 → 장 넘김 카드 2 → 내년 10", () => {
+    expect(STEPS).toHaveLength(22);
+    expect(STEPS[0]).toEqual({ kind: "chapter", part: "year" });
+    expect(STEPS.slice(1, 11)).toEqual(QUESTIONS.slice(0, 10).map((q) => ({ kind: "question", questionKey: q.key })));
+    expect(STEPS[11]).toEqual({ kind: "chapter", part: "next" });
+    expect(STEPS.slice(12)).toEqual(QUESTIONS.slice(10).map((q) => ({ kind: "question", questionKey: q.key })));
   });
 });
 
 describe("emptyDraft", () => {
-  test("닉네임만 있고 1단계에서 시작한다", () => {
-    expect(emptyDraft("별")).toEqual({ nickname: "별", step: 0, wordsThisYear: [], wordsNextYear: [], answers: {} });
+  test("닉네임만 있고 답은 비어 있다", () => {
+    expect(emptyDraft("별")).toEqual({ nickname: "별", step: 0, answers: {} });
   });
 });
 
-describe("toggleWord (F-03)", () => {
-  test("5개까지 순서대로 추가된다", () => {
-    expect(withWords("thisYear", five).wordsThisYear).toEqual([...five]);
+describe("toggleChoice (F-03, F-04)", () => {
+  test("최대 3개", () => {
+    expect(MAX_CHOICES).toBe(3);
   });
 
-  test("6번째는 FULL로 거절하고 목록은 그대로", () => {
-    const d = withWords("thisYear", five);
-    const r = toggleWord(d, "thisYear", WORDS[5]);
+  test("3개까지 고른 순서대로 들어간다", () => {
+    expect(pick(emptyDraft("별"), q1.key, keys.slice(0, 3)).answers[q1.key].choiceKeys).toEqual(keys.slice(0, 3));
+  });
+
+  test("4번째는 FULL로 거절하고 그대로", () => {
+    const d = pick(emptyDraft("별"), q1.key, keys.slice(0, 3));
+    const r = toggleChoice(d, q1.key, keys[3]);
     expect(r.error).toBe("FULL");
-    expect(r.draft.wordsThisYear).toEqual([...five]);
+    expect(r.draft.answers[q1.key].choiceKeys).toEqual(keys.slice(0, 3));
   });
 
-  test("이미 고른 단어를 다시 누르면 빠진다", () => {
-    const d = withWords("thisYear", five);
-    const r = toggleWord(d, "thisYear", WORDS[2]);
+  test("이미 고른 것을 다시 누르면 빠진다 (가득 찼어도)", () => {
+    const d = pick(emptyDraft("별"), q1.key, keys.slice(0, 3));
+    const r = toggleChoice(d, q1.key, keys[1]);
     expect(r.error).toBeNull();
-    expect(r.draft.wordsThisYear).toEqual([WORDS[0], WORDS[1], WORDS[3], WORDS[4]]);
+    expect(r.draft.answers[q1.key].choiceKeys).toEqual([keys[0], keys[2]]);
   });
 
-  test("가득 찼어도 이미 고른 단어 빼기는 된다", () => {
-    expect(toggleWord(withWords("thisYear", five), "thisYear", WORDS[0]).error).toBeNull();
-  });
-
-  test("내년 단어는 3개까지", () => {
-    const d = withWords("nextYear", WORDS.slice(0, 3));
-    expect(toggleWord(d, "nextYear", WORDS[3]).error).toBe("FULL");
+  test("다른 질문의 선택지나 없는 질문은 무시한다", () => {
+    const other = QUESTIONS[2].choices[0].key;
+    const d = emptyDraft("별");
+    expect(toggleChoice(d, q1.key, `${other}_x`).draft).toBe(d);
+    expect(toggleChoice(d, "zz99_none", keys[0]).draft).toBe(d);
   });
 
   test("원래 draft를 바꾸지 않는다", () => {
     const d = emptyDraft("별");
-    toggleWord(d, "thisYear", WORDS[0]);
-    expect(d.wordsThisYear).toEqual([]);
+    toggleChoice(d, q1.key, keys[0]);
+    expect(d.answers).toEqual({});
   });
 
-  test("목록에 없는 단어는 무시한다", () => {
-    expect(toggleWord(emptyDraft("별"), "thisYear", "행운").draft.wordsThisYear).toEqual([]);
+  test("한마디는 그대로 둔다", () => {
+    const d: Draft = { ...emptyDraft("별"), answers: { [q1.key]: { choiceKeys: [keys[0]], note: "첫눈 온 날" } } };
+    expect(toggleChoice(d, q1.key, keys[1]).draft.answers[q1.key].note).toBe("첫눈 온 날");
   });
 });
 
 describe("canGoNext", () => {
-  test("올해 단어 4개면 false, 5개면 true", () => {
-    expect(canGoNext(withWords("thisYear", WORDS.slice(0, 4)))).toBe(false);
-    expect(canGoNext(withWords("thisYear", five))).toBe(true);
+  test("장 넘김 카드 칸은 항상 true", () => {
+    expect(canGoNext({ ...emptyDraft("별"), step: 0 })).toBe(true);
+    expect(canGoNext({ ...emptyDraft("별"), step: 11 })).toBe(true);
   });
 
-  test("내년 단어 단계에서는 3개여야 true", () => {
-    const d = { ...withWords("nextYear", WORDS.slice(0, 2)), step: 9 };
+  test("질문 칸은 0개면 false, 1개면 true", () => {
+    const d = { ...emptyDraft("별"), step: 1 };
     expect(canGoNext(d)).toBe(false);
-    expect(canGoNext({ ...withWords("nextYear", WORDS.slice(0, 3)), step: 9 })).toBe(true);
+    expect(canGoNext(pick(d, q1.key, [keys[0]]))).toBe(true);
+  });
+
+  test("다 빼서 0개가 되면 다시 false", () => {
+    const d = pick({ ...emptyDraft("별"), step: 1 }, q1.key, [keys[0], keys[0]]);
+    expect(canGoNext(d)).toBe(false);
+  });
+});
+
+describe("stepLabel", () => {
+  test("올해 1번, 내년 1번, 장 넘김 카드는 null", () => {
+    expect(stepLabel(1)).toEqual({ part: "year", index: 1, total: 10 });
+    expect(stepLabel(10)).toEqual({ part: "year", index: 10, total: 10 });
+    expect(stepLabel(12)).toEqual({ part: "next", index: 1, total: 10 });
+    expect(stepLabel(21)).toEqual({ part: "next", index: 10, total: 10 });
+    expect(stepLabel(0)).toBeNull();
+    expect(stepLabel(11)).toBeNull();
   });
 });
