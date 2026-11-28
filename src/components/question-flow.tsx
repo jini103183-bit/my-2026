@@ -21,7 +21,7 @@ import {
   type Draft,
 } from "@/lib/draft";
 import { createResult } from "@/lib/api-client";
-import { clearDraft, loadDraft, saveDraft, saveMine } from "@/lib/storage";
+import { clearDraft, clearInvitedBy, loadDraft, loadInvitedBy, saveDraft, saveMine } from "@/lib/storage";
 
 // ② 질문 화면 (기능명세서 F-03~F-06): 장 넘김 카드 2장 + 질문 20개, [이전]/[다음], 진행 막대, 자동 저장
 const PART_LABEL = { year: "올해", next: "내년" } as const;
@@ -99,6 +99,8 @@ export function QuestionFlow() {
         choiceKeys: draft.answers[q.key]?.choiceKeys ?? [],
         note: draft.answers[q.key]?.note ?? "",
       })),
+      // F-12: [나도 답장 쓰기]로 왔으면 그 편지와 비교 짝으로 연결한다
+      ...(loadInvitedBy() ? { invitedByShareCode: loadInvitedBy()! } : {}),
     });
     if (!res.ok) {
       setSaving(false);
@@ -107,6 +109,7 @@ export function QuestionFlow() {
     }
     const remembered = saveMine({ shareCode: res.data.shareCode, ownerToken: res.data.ownerToken });
     clearDraft();
+    clearInvitedBy();
     router.push(`/r/${res.data.shareCode}${remembered ? "" : "?remember=no"}`);
   }
 

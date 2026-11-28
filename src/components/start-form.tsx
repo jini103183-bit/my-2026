@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { emptyDraft } from "@/lib/draft";
 import { limitNickname, normalizeNickname } from "@/lib/nickname";
-import { clearDraft, loadDraft, loadMine, saveDraft } from "@/lib/storage";
+import { getResult } from "@/lib/api-client";
+import { josa } from "@/lib/josa";
+import { clearDraft, clearInvitedBy, loadDraft, loadInvitedBy, loadMine, saveDraft } from "@/lib/storage";
 
 // F-01 닉네임 입력하고 시작하기. 문구는 docs/기능명세서.md F-01 그대로.
 const HINT = "편지 제목에 쓰여요. 10자까지.";
@@ -20,12 +22,28 @@ export function StartForm() {
   const composing = useRef(false);
   const [hasDraft, setHasDraft] = useState(false);
   const [mineCode, setMineCode] = useState<string | null>(null);
+  const [inviter, setInviter] = useState<string | null>(null);
 
   // F-06 이어하기: 하던 질문이 있으면 알려 준다
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 화면이 뜬 뒤에만 읽을 수 있다
     setHasDraft(loadDraft() !== null);
     setMineCode(loadMine()?.shareCode ?? null);
+  }, []);
+
+  // F-12: [나도 답장 쓰기]로 왔으면 누가 보낸 질문인지 알려 준다. 그 편지가 없어졌으면 조용히 잊는다 (T-45).
+  useEffect(() => {
+    const code = loadInvitedBy();
+    if (!code) return;
+    let alive = true;
+    void getResult(code).then((r) => {
+      if (!alive) return;
+      if (r.ok) setInviter(r.data.nickname);
+      else if (r.error === "NOT_FOUND") clearInvitedBy();
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   // 한글 조합 중에는 자르지 않는다. 조합이 끝나거나 일반 입력일 때만 10자로 자른다.
@@ -53,6 +71,11 @@ export function StartForm() {
 
   return (
     <>
+    {inviter && (
+      <p className="mt-8 w-full rounded-2xl bg-[var(--ice)] px-4 py-3 text-center text-sm font-semibold">
+        ✉ {josa(inviter, "이/가")} 보낸 질문이에요
+      </p>
+    )}
     {hasDraft && (
       <div className="mt-8 flex w-full flex-col gap-3 rounded-2xl border bg-white/90 p-4 text-left">
         <p className="text-sm font-semibold">하던 질문이 있어요.</p>

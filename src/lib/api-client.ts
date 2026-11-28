@@ -28,3 +28,8 @@ export function createResult(input: ResultInput) {
     body: JSON.stringify(input),
   });
 }
+
+/** A-02 결과 불러오기 */
+export function getResult(shareCode: string) {
+  return call<import("@/lib/result-view").ResultView>(`/api/results/${encodeURIComponent(shareCode)}`, { method: "GET" });
+}

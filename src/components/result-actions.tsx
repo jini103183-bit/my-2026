@@ -7,7 +7,7 @@ import { CompareEmpty } from "@/components/compare-box";
 import { ShareDialog } from "@/components/share-dialog";
 import { TalkBox } from "@/components/talk-box";
 import { Button } from "@/components/ui/button";
-import { loadMine } from "@/lib/storage";
+import { loadMine, saveInvitedBy } from "@/lib/storage";
 import { decideView, type ResultViewKind } from "@/lib/view";
 
 /**
@@ -66,7 +66,11 @@ export function ResultActions({
       {view === "other-only" && (
         <Button
           type="button"
-          // [나도 답장 쓰기]의 동작(초대한 사람 기억 → 시작 화면)은 14단계에서 붙는다.
+          // F-12: 지금 보고 있는 편지를 "초대한 사람"으로 기억하고 시작 화면으로
+          onClick={() => {
+            saveInvitedBy(shareCode);
+            router.push("/");
+          }}
           className="h-13 w-full rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
         >
           나도 답장 쓰기

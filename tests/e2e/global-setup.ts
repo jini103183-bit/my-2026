@@ -12,6 +12,7 @@ export default async function globalSetup(config: FullConfig) {
     ["GET", "/r/fake-haneul"],
     ["GET", "/r/zzzzzzzzzzzz"], // 형식은 맞지만 없는 번호 → DB를 켜고 404
     ["POST", "/api/results"], // 빈 요청 → 400, 저장 경로를 미리 만든다
+    ["GET", "/api/results/zzzzzzzzzzzz"], // API 쪽에서도 DB를 한 번 연다 → 404
   ] as const;
   for (const [method, path] of warm) {
     await fetch(base + path, { method, body: method === "POST" ? "{}" : undefined }).catch(() => undefined);
