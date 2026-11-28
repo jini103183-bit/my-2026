@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { AiPromptButton } from "@/components/ai-prompt-button";
 import { AllAnswers } from "@/components/all-answers";
 import { CompareBox, CompareEmpty } from "@/components/compare-box";
 import { Letter } from "@/components/letter";
@@ -6,6 +7,7 @@ import { ShareDialog } from "@/components/share-dialog";
 import { TalkBox } from "@/components/talk-box";
 import { fakeResult } from "@/lib/fake-results";
 import { buildLetter } from "@/lib/letter";
+import { buildPrompt } from "@/lib/prompt";
 import { pickTalkQuestions } from "@/lib/talk";
 
 // ③ 결과 화면 (기능명세서 F-08~F-10). 8단계: 가짜 데이터(fake-*)로만 그린다.
@@ -24,6 +26,7 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
   return (
     <main className="flex flex-1 flex-col gap-6">
       <Letter letter={buildLetter(result)} />
+      {mine && <AiPromptButton prompt={buildPrompt(result)} />}
       <TalkBox title={talkTitle} questions={pickTalkQuestions(result)} />
       {other ? <CompareBox a={result} b={other} /> : mine && <CompareEmpty />}
       <AllAnswers result={result} />
