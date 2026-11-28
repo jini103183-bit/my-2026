@@ -19,7 +19,7 @@
 | 단계 | 서비스 | 사용자가 할 일 | 작업자가 받아야 하는 것 |
 |---|---|---|---|
 | Task 2 | **GitHub** | 가입(이미 있으면 로그인), 빈 저장소 `my-2026` 만들기, 컴퓨터에서 `gh auth login` 로그인 | 저장소 주소 |
-| Task 11 | **Neon** | 가입(GitHub 계정으로 가능), 프로젝트 `my-2026` 만들기(지역: Asia Pacific), 연결 주소 복사 | `.env.local`에 넣을 `DATABASE_URL` (사용자가 직접 파일에 붙여넣음) |
+| ~~Task 11~~ → **Task 20** (2026-11-28 사용자 결정으로 미룸) | **Neon** | 가입(GitHub 계정으로 가능), 프로젝트 `my-2026` 만들기(지역: Asia Pacific), 연결 주소 복사 | `.env.local`에 넣을 `DATABASE_URL` (사용자가 직접 파일에 붙여넣음) |
 | Task 20 | **Vercel** | 가입(GitHub 계정으로 가능), GitHub 저장소 가져오기, 환경 변수 `DATABASE_URL`, `CRON_SECRET` 넣기 | 배포 주소 |
 
 - 1~10단계는 가입 없이 내 컴퓨터에서만 진행한다.
@@ -362,8 +362,8 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - [ ] **Step 1:** 단위 테스트: `addSixMonths(2026-12-20)` → `2027-06-20`, `addSixMonths(2026-08-31)` → `2027-02-28`; `newShareCode()`가 12자 정규식에 맞고 1000번 만들어도 겹치지 않음; `hashToken`은 같은 입력에 같은 값, 원문과 다름.
 - [ ] **Step 2:** 표 테스트: `createTestDb()` 후 결과 1개와 단어·답을 넣고 결과를 지우면 단어·답·짝이 함께 사라짐; 같은 짝 두 번 넣으면 unique 오류; 초대한 결과를 지우면 초대받은 결과의 `invitedByResultId`가 `null`.
 - [ ] **Step 3:** FAIL → 구현 → `npx drizzle-kit generate` → PASS.
-- [ ] **Step 4:** 🔑 사용자에게 안내하고 멈춘다: Neon 가입, 프로젝트 `my-2026`(Asia Pacific) 만들기, 연결 주소를 `.env.local`의 `DATABASE_URL=`에 **사용자가 직접** 붙여넣기. 작업자는 연결 주소를 대화에 옮겨 적지 않는다.
-- [ ] **Step 5:** `npx drizzle-kit migrate` → Neon에 표 4개 생성 확인(`npx drizzle-kit studio` 또는 Neon 콘솔에서 사용자가 확인).
+- [ ] **Step 4:** ~~🔑 Neon 가입~~ → **Task 20으로 미룸(2026-11-28 사용자 결정).** 11~19단계는 PGlite(`DATABASE_URL=pglite:...`)로만 진행한다. ~~사용자에게 안내하고 멈춘다: Neon 가입, 프로젝트 `my-2026`(Asia Pacific) 만들기, 연결 주소를 `.env.local`의 `DATABASE_URL=`에 **사용자가 직접** 붙여넣기. 작업자는 연결 주소를 대화에 옮겨 적지 않는다.
+- [ ] **Step 5:** ~~`npx drizzle-kit migrate` → Neon에 표 생성 확인~~ (Task 20에서) — 대신 연습용 PGlite 파일 DB에 마이그레이션을 적용해 표 생성 확인(`npx drizzle-kit studio` 또는 Neon 콘솔에서 사용자가 확인).
 - [ ] **Step 6:** 커밋 `feat: 데이터베이스 표 (erd.md)`, push. `.env.local`이 커밋되지 않았는지 `git status`로 확인.
 
 ### Task 12: 결과 저장 API와 [편지 완성하기] (A-01, F-07, F-02)
@@ -516,10 +516,11 @@ test("T-29 시작 화면이 375px에서 열린다", async ({ page }) => {
 - [ ] **Step 3:** 브라우저/API 테스트 `T-50`(429 + "잠시 후 다시 시도해 주세요."), `T-63`(없는 번호 반복 → 404 다음 429) → FAIL → 각 API 맨 앞에 붙임 → PASS. 테스트에서는 한도를 환경 변수로 낮출 수 있게 한다(`RATE_LIMIT_SCALE`).
 - [ ] **Step 4:** 커밋 `feat: 요청 제한`, push.
 
-### Task 20: Vercel 배포와 전체 확인 🔑 Vercel
+### Task 20: Vercel 배포와 전체 확인 🔑 Vercel · 🔑 Neon
 
 **완료 조건:** 배포 주소에서 T-17(실제 폰 공유 목록), T-29, T-30 통과 + qa_테스트_케이스.md T-01~T-78 전체를 배포 주소 기준으로 한 번 실행한 결과를 `docs/qa_결과.md`에 기록.
 
+- [ ] **Step 0:** 🔑 (Task 11에서 미룬 것) Neon 가입 — Vercel 프로젝트의 Storage(마켓플레이스)에서 Neon을 연결하면 가입과 `DATABASE_URL` 설정이 한 번에 된다. 연결 뒤 `npx drizzle-kit migrate`로 표를 만든다.
 - [ ] **Step 1:** 🔑 사용자에게 안내하고 멈춘다: Vercel 가입(GitHub 계정), `my-2026` 저장소 가져오기, 환경 변수 `DATABASE_URL`(Neon 주소)과 `CRON_SECRET`(작업자가 만든 무작위 값을 사용자가 붙여넣음) 입력, 배포.
 - [ ] **Step 2:** 배포 주소를 받아 `PLAYWRIGHT_BASE_URL=<배포 주소> npx playwright test`를 실행한다(데이터는 가짜 이름으로 만들고, 끝나면 테스트로 만든 결과를 A-05로 지운다).
 - [ ] **Step 3:** 375px·1280px, 라이트·다크 스크린샷을 화면마다 찍어 확인한다(T-29, T-30).

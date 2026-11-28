@@ -46,3 +46,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /tests/e2e/__shots__/
+!.env.example
+
+# 연습용 데이터베이스 (PGlite)
+/.data/
