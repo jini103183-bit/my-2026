@@ -23,12 +23,16 @@ export function StartForm() {
   const [hasDraft, setHasDraft] = useState(false);
   const [mineCode, setMineCode] = useState<string | null>(null);
   const [inviter, setInviter] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   // F-06 이어하기: 하던 질문이 있으면 알려 준다
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 화면이 뜬 뒤에만 읽을 수 있다
     setHasDraft(loadDraft() !== null);
     setMineCode(loadMine()?.shareCode ?? null);
+    // F-14: 편지를 지우고 돌아왔을 때 안내
+    const deleted = new URLSearchParams(window.location.search).get("deleted");
+    if (deleted) setNotice(deleted === "already" ? "이미 지워진 편지예요" : "편지를 지웠어요");
   }, []);
 
   // F-12: [나도 답장 쓰기]로 왔으면 누가 보낸 질문인지 알려 준다. 그 편지가 없어졌으면 조용히 잊는다 (T-45).
@@ -71,6 +75,11 @@ export function StartForm() {
 
   return (
     <>
+    {notice && (
+      <p role="status" className="mt-8 w-full rounded-2xl border bg-white/90 px-4 py-3 text-center text-sm font-semibold">
+        {notice}
+      </p>
+    )}
     {inviter && (
       <p className="mt-8 w-full rounded-2xl bg-[var(--ice)] px-4 py-3 text-center text-sm font-semibold">
         ✉ {josa(inviter, "이/가")} 보낸 질문이에요

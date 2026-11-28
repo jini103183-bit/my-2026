@@ -50,3 +50,11 @@ export function getComparisons(mine: { shareCode: string; ownerToken: string }) 
     { method: "GET", headers: { "x-owner-token": mine.ownerToken } },
   );
 }
+
+/** A-05 내 결과 지우기 (주인 확인 비밀값을 머리말로) */
+export function deleteResult(mine: { shareCode: string; ownerToken: string }) {
+  return call<{ deleted: true }>(`/api/results/${encodeURIComponent(mine.shareCode)}`, {
+    method: "DELETE",
+    headers: { "x-owner-token": mine.ownerToken },
+  });
+}

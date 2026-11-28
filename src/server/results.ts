@@ -113,3 +113,8 @@ export async function getComparisons(db: Db, resultId: string): Promise<Array<Re
   }
   return out;
 }
+
+/** A-05: 결과를 지운다. 답·비교 짝은 DB가 함께 지운다(연쇄 삭제), 초대받은 결과는 남는다. */
+export async function deleteResult(db: Db, resultId: string): Promise<void> {
+  await db.delete(results).where(eq(results.id, resultId));
+}
