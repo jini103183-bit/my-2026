@@ -17,3 +17,13 @@ export async function answerAndNext(page: Page) {
 }
 
 export const choice = (page: Page, label: string) => page.getByRole("button", { name: label, exact: true });
+
+/** 시작부터 20번까지 모두 답하고, 20번에서 [편지 완성하기]를 누르기 직전에서 멈춘다 */
+export async function answerAll(page: Page, nickname = "별") {
+  await startLetter(page, nickname);
+  for (let i = 0; i < 10; i++) await answerAndNext(page);
+  await page.getByRole("button", { name: "펼치기" }).click();
+  for (let i = 0; i < 9; i++) await answerAndNext(page);
+  await expect(page.getByText("내년 · 10 / 10")).toBeVisible();
+  await page.getByRole("group").getByRole("button").first().click();
+}

@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sql } from "drizzle-orm";
@@ -28,6 +28,38 @@ describe("getDb (연습용 PGlite)", () => {
     const names = (rows as unknown as { rows: Array<{ table_name: string }> }).rows.map((r) => r.table_name);
     expect(names).toEqual(expect.arrayContaining(["result_answers", "result_pairs", "results"]));
     expect(await getDb()).toBe(db); // 연결은 재사용
+    vi.unstubAllEnvs();
+  }, 30_000);
+
+  test("모듈이 두 번 불러와져도(화면 코드와 API 코드가 따로 묶일 때) 같은 폴더는 한 연결만 쓴다", async () => {
+    vi.stubEnv("DATABASE_URL", `pglite:${join(dir, "shared")}`);
+    vi.resetModules();
+    const first = await import("@/db/client");
+    vi.resetModules();
+    const second = await import("@/db/client");
+    expect(first.getDb).not.toBe(second.getDb); // 정말 다른 모듈 복사본인지
+    const [a, b] = await Promise.all([first.getDb(), second.getDb()]);
+    expect(a).toBe(b);
+    vi.unstubAllEnvs();
+  }, 30_000);
+
+  test("폴더가 아직 없어도(.data/e2e처럼 상위 폴더까지) 만들어서 연다", async () => {
+    vi.resetModules();
+    vi.stubEnv("DATABASE_URL", `pglite:${join(dir, "nested", "e2e")}`);
+    const { getDb } = await import("@/db/client");
+    await expect(getDb()).resolves.toBeDefined();
+    vi.unstubAllEnvs();
+  }, 30_000);
+
+  test("연결에 한 번 실패해도 그 실패를 붙잡아 두지 않고 다음에 다시 시도한다", async () => {
+    vi.resetModules();
+    const fileNotDir = join(dir, "not-a-folder");
+    writeFileSync(fileNotDir, "x");
+    vi.stubEnv("DATABASE_URL", `pglite:${join(fileNotDir, "db")}`); // 파일 아래에는 폴더를 만들 수 없다
+    const { getDb } = await import("@/db/client");
+    await expect(getDb()).rejects.toThrow();
+    vi.stubEnv("DATABASE_URL", `pglite:${join(dir, "retry")}`);
+    await expect(getDb()).resolves.toBeDefined();
     vi.unstubAllEnvs();
   }, 30_000);
 });

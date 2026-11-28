@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { emptyDraft } from "@/lib/draft";
 import { limitNickname, normalizeNickname } from "@/lib/nickname";
-import { clearDraft, loadDraft, saveDraft } from "@/lib/storage";
+import { clearDraft, loadDraft, loadMine, saveDraft } from "@/lib/storage";
 
 // F-01 닉네임 입력하고 시작하기. 문구는 docs/기능명세서.md F-01 그대로.
 const HINT = "편지 제목에 쓰여요. 10자까지.";
@@ -19,11 +19,13 @@ export function StartForm() {
   const [tooLong, setTooLong] = useState(false);
   const composing = useRef(false);
   const [hasDraft, setHasDraft] = useState(false);
+  const [mineCode, setMineCode] = useState<string | null>(null);
 
   // F-06 이어하기: 하던 질문이 있으면 알려 준다
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 화면이 뜬 뒤에만 읽을 수 있다
     setHasDraft(loadDraft() !== null);
+    setMineCode(loadMine()?.shareCode ?? null);
   }, []);
 
   // 한글 조합 중에는 자르지 않는다. 조합이 끝나거나 일반 입력일 때만 10자로 자른다.
@@ -115,6 +117,16 @@ export function StartForm() {
       >
         편지 쓰기 시작
       </Button>
+      {mineCode && (
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => router.push(`/r/${mineCode}`)}
+          className="h-12 w-full rounded-full bg-white text-base font-bold"
+        >
+          내 편지 보기
+        </Button>
+      )}
     </form>
     </>
   );

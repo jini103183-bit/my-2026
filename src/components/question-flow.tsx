@@ -20,7 +20,8 @@ import {
   toggleChoice,
   type Draft,
 } from "@/lib/draft";
-import { loadDraft, saveDraft } from "@/lib/storage";
+import { createResult } from "@/lib/api-client";
+import { clearDraft, loadDraft, saveDraft, saveMine } from "@/lib/storage";
 
 // ② 질문 화면 (기능명세서 F-03~F-06): 장 넘김 카드 2장 + 질문 20개, [이전]/[다음], 진행 막대, 자동 저장
 const PART_LABEL = { year: "올해", next: "내년" } as const;
@@ -32,6 +33,8 @@ export function QuestionFlow() {
   const router = useRouter();
   const [draft, setDraftState] = useState<Draft | null>(null);
   const [full, setFull] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   // 시작 화면에서 넘겨준 draft(브라우저 저장소)를 읽는다. 없으면 시작 화면으로 돌려보낸다.
   useEffect(() => {
@@ -84,6 +87,29 @@ export function QuestionFlow() {
   const isFirst = prevStep(draft.step) === draft.step;
   const isLast = draft.step === LAST_STEP;
 
+  // F-07 [편지 완성하기]: 저장 → 이 폰에 내 결과 기억 → 쓰던 답 지우기 → 내 편지로
+  async function finish() {
+    if (!draft || saving) return;
+    setSaving(true);
+    setSaveError(null);
+    const res = await createResult({
+      nickname: draft.nickname,
+      answers: QUESTIONS.map((q) => ({
+        questionKey: q.key,
+        choiceKeys: draft.answers[q.key]?.choiceKeys ?? [],
+        note: draft.answers[q.key]?.note ?? "",
+      })),
+    });
+    if (!res.ok) {
+      setSaving(false);
+      setSaveError(res.message);
+      return;
+    }
+    const remembered = saveMine({ shareCode: res.data.shareCode, ownerToken: res.data.ownerToken });
+    clearDraft();
+    router.push(`/r/${res.data.shareCode}${remembered ? "" : "?remember=no"}`);
+  }
+
   return (
     <main className="flex flex-1 flex-col items-center gap-5 text-center">
       {progress}
@@ -115,10 +141,10 @@ export function QuestionFlow() {
       <div className="flex-1" />
       <div className="flex w-full flex-col gap-2">
         <p
-          role={full ? "alert" : undefined}
-          className={full ? "text-xs font-medium text-destructive" : "text-xs text-muted-foreground"}
+          role={full || saveError ? "alert" : undefined}
+          className={full || saveError ? "text-xs font-medium text-destructive" : "text-xs text-muted-foreground"}
         >
-          {message ?? " "}
+          {saveError ?? message ?? " "}
         </p>
         <div className="flex w-full gap-2">
           {!isFirst && (
@@ -133,12 +159,11 @@ export function QuestionFlow() {
           )}
           <Button
             type="button"
-            // 마지막 질문의 [편지 완성하기]는 12단계(결과 저장)에서 연결한다.
-            disabled={isLast || !canGoNext(draft)}
-            onClick={() => go(nextStep(draft.step))}
+            disabled={saving || !canGoNext(draft)}
+            onClick={() => (isLast ? finish() : go(nextStep(draft.step)))}
             className="h-13 flex-1 rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
           >
-            {isLast ? "편지 완성하기" : "다음"}
+            {!isLast ? "다음" : saving ? "편지를 마무리하고 있어요…" : saveError ? "다시 시도" : "편지 완성하기"}
           </Button>
         </div>
       </div>
