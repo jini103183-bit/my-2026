@@ -1,4 +1,4 @@
-import { asc, eq, or } from "drizzle-orm";
+import { asc, eq, lte, or } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import { resultAnswers, resultPairs, results } from "@/db/schema";
 import type { ValidResultInput } from "@/lib/validate";
@@ -117,4 +117,10 @@ export async function getComparisons(db: Db, resultId: string): Promise<Array<Re
 /** A-05: 결과를 지운다. 답·비교 짝은 DB가 함께 지운다(연쇄 삭제), 초대받은 결과는 남는다. */
 export async function deleteResult(db: Db, resultId: string): Promise<void> {
   await db.delete(results).where(eq(results.id, resultId));
+}
+
+/** 30일 뒤 자동 삭제: expires_at이 지난 결과를 지우고 지운 개수를 돌려준다 (답·짝은 연쇄 삭제) */
+export async function deleteExpired(db: Db, now: Date): Promise<number> {
+  const gone = await db.delete(results).where(lte(results.expiresAt, now)).returning({ id: results.id });
+  return gone.length;
 }
