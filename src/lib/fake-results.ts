@@ -1,3 +1,4 @@
+import { QUESTIONS } from "@/content/questions";
 import type { ResultView } from "@/lib/result-view";
 
 // 가짜 데이터 (실제 사람 아님). 8~10단계 화면 확인용, 13단계부터는 테스트 전용.
@@ -66,10 +67,23 @@ export const FAKE_BYEOL: ResultView = {
 /** 꺾쇠 닉네임이 글자 그대로 보이는지 확인용 (Review Focus 2) */
 export const FAKE_ANGLE: ResultView = { ...FAKE_HANEUL, shareCode: "fake-angle", nickname: "<별>" };
 
+/** 하늘과 하나도 겹치지 않는 결과 (T-46): 질문마다 하늘이 고르지 않은 마지막 선택지 하나 */
+export const FAKE_DAL: ResultView = {
+  ...DATES,
+  shareCode: "fake-dal",
+  nickname: "달",
+  answers: FAKE_HANEUL.answers.map((x) => {
+    const q = QUESTIONS.find((q) => q.key === x.questionKey)!;
+    const other = [...q.choices].reverse().find((c) => !x.choiceKeys.includes(c.key))!;
+    return a(x.questionKey, [other.key]);
+  }),
+};
+
 const FAKES: Record<string, ResultView> = {
   [FAKE_HANEUL.shareCode]: FAKE_HANEUL,
   [FAKE_BYEOL.shareCode]: FAKE_BYEOL,
   [FAKE_ANGLE.shareCode]: FAKE_ANGLE,
+  [FAKE_DAL.shareCode]: FAKE_DAL,
 };
 
 export function fakeResult(shareCode: string): ResultView | null {
