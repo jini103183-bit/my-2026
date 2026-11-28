@@ -71,6 +71,22 @@ export function canGoNext(d: Draft): boolean {
   return choicesOf(d, step.questionKey).length > 0;
 }
 
+/** 다음 칸. 마지막 칸에서는 그대로 (F-06) */
+export function nextStep(step: number): number {
+  return Math.min(step + 1, STEPS.length - 1);
+}
+
+/** 이전 칸. 장 넘김 카드는 건너뛰고, 1번 질문과 카드 1에서는 그대로 (F-06) */
+export function prevStep(step: number): number {
+  for (let i = step - 1; i >= 0; i--) if (STEPS[i].kind === "question") return i;
+  return step;
+}
+
+/** 지금까지 지나온 질문 수 (진행 막대용, 0~20) */
+export function questionsBefore(step: number): number {
+  return STEPS.slice(0, step).filter((s) => s.kind === "question").length;
+}
+
 /** "올해 · 3 / 10" 라벨. 장 넘김 카드 칸은 null */
 export function stepLabel(step: number): { part: Part; index: number; total: 10 } | null {
   const s = STEPS[step];

@@ -1,10 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { emptyDraft } from "@/lib/draft";
 import { limitNickname, normalizeNickname } from "@/lib/nickname";
+import { clearDraft, loadDraft, saveDraft } from "@/lib/storage";
 
 // F-01 닉네임 입력하고 시작하기. 문구는 docs/기능명세서.md F-01 그대로.
 const HINT = "편지 제목에 쓰여요. 10자까지.";
@@ -16,6 +18,13 @@ export function StartForm() {
   const [value, setValue] = useState("");
   const [tooLong, setTooLong] = useState(false);
   const composing = useRef(false);
+  const [hasDraft, setHasDraft] = useState(false);
+
+  // F-06 이어하기: 하던 질문이 있으면 알려 준다
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 화면이 뜬 뒤에만 읽을 수 있다
+    setHasDraft(loadDraft() !== null);
+  }, []);
 
   // 한글 조합 중에는 자르지 않는다. 조합이 끝나거나 일반 입력일 때만 10자로 자른다.
   function accept(raw: string) {
@@ -28,18 +37,41 @@ export function StartForm() {
     setTooLong(cut);
   }
 
-  const { error } = normalizeNickname(value);
+  const { value: nickname, error } = normalizeNickname(value);
   const showEmpty = value.length > 0 && error === "EMPTY";
   const message = tooLong ? MSG_TOO_LONG : showEmpty ? MSG_EMPTY : HINT;
   const isError = tooLong || showEmpty;
 
   function start() {
     if (error === "EMPTY") return;
-    // 닉네임 보관은 7단계(이어하기)에서 브라우저 저장소로 붙인다. 지금은 화면 이동만.
+    // 새로 시작: 장 넘김 카드 1부터. 저장소가 막혀 있어도 같은 화면 안에서는 이어진다(T-42).
+    saveDraft(emptyDraft(nickname));
     router.push("/q");
   }
 
   return (
+    <>
+    {hasDraft && (
+      <div className="mt-8 flex w-full flex-col gap-3 rounded-2xl border bg-white/90 p-4 text-left">
+        <p className="text-sm font-semibold">하던 질문이 있어요.</p>
+        <div className="flex gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              clearDraft();
+              setHasDraft(false);
+            }}
+            className="h-11 flex-1 rounded-full bg-white font-bold"
+          >
+            처음부터 쓰기
+          </Button>
+          <Button type="button" onClick={() => router.push("/q")} className="h-11 flex-1 rounded-full font-bold">
+            이어서 쓰기
+          </Button>
+        </div>
+      </div>
+    )}
     <form
       className="mt-10 flex w-full flex-col gap-3 text-left"
       onSubmit={(e) => {
@@ -84,5 +116,6 @@ export function StartForm() {
         편지 쓰기 시작
       </Button>
     </form>
+    </>
   );
 }

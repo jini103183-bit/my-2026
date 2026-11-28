@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { startLetter } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/q");
-  await expect(page.getByRole("heading", { name: "날씨로 말하면?" })).toBeVisible();
+  await startLetter(page);
 });
 
 test("한마디 칸은 선택이고, 받은 사람이 볼 수 있다고 알려 준다", async ({ page }) => {

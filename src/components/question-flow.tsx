@@ -1,50 +1,92 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ChapterCard } from "@/components/chapter-card";
 import { ChoicePicker } from "@/components/choice-picker";
 import { NoteInput } from "@/components/note-input";
 import { Button } from "@/components/ui/button";
-import { questionByKey } from "@/content/questions";
+import { QUESTIONS, questionByKey } from "@/content/questions";
 import {
   MAX_CHOICES,
   STEPS,
   canGoNext,
   choicesOf,
-  emptyDraft,
+  nextStep,
+  prevStep,
+  questionsBefore,
   setNote,
   stepLabel,
   toggleChoice,
   type Draft,
 } from "@/lib/draft";
+import { loadDraft, saveDraft } from "@/lib/storage";
 
-// ② 질문 화면. 4단계: 질문 20개와 1~3개 고르기.
-// 장 넘김 카드·[이전]·진행 막대·이어하기는 7단계에서 붙는다.
+// ② 질문 화면 (기능명세서 F-03~F-06): 장 넘김 카드 2장 + 질문 20개, [이전]/[다음], 진행 막대, 자동 저장
 const PART_LABEL = { year: "올해", next: "내년" } as const;
 const MSG_NEED = "마음에 가까운 걸 하나 이상 골라 주세요";
 const MSG_FULL = `${MAX_CHOICES}개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요`;
-
-function firstQuestionStep(): number {
-  return STEPS.findIndex((s) => s.kind === "question");
-}
-
-function nextQuestionStep(step: number): number {
-  for (let i = step + 1; i < STEPS.length; i++) if (STEPS[i].kind === "question") return i;
-  return step;
-}
+const LAST_STEP = STEPS.length - 1;
 
 export function QuestionFlow() {
-  const [draft, setDraft] = useState<Draft>(() => ({ ...emptyDraft(""), step: firstQuestionStep() }));
+  const router = useRouter();
+  const [draft, setDraftState] = useState<Draft | null>(null);
   const [full, setFull] = useState(false);
 
+  // 시작 화면에서 넘겨준 draft(브라우저 저장소)를 읽는다. 없으면 시작 화면으로 돌려보낸다.
+  useEffect(() => {
+    const d = loadDraft();
+    if (!d) router.replace("/");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 화면이 뜬 뒤에만 읽을 수 있다
+    else setDraftState(d);
+  }, [router]);
+
+  if (!draft) return null;
+
+  const setDraft = (d: Draft) => {
+    setDraftState(d);
+    saveDraft(d);
+  };
+  const go = (step: number) => {
+    setFull(false);
+    setDraft({ ...draft, step });
+    window.scrollTo({ top: 0 });
+  };
+
   const step = STEPS[draft.step];
-  if (step.kind !== "question") return null; // 장 넘김 카드는 7단계
+  const done = questionsBefore(draft.step) + (step.kind === "question" ? 1 : 0);
+  const progress = (
+    <div
+      role="progressbar"
+      aria-label="진행"
+      aria-valuemin={0}
+      aria-valuemax={QUESTIONS.length}
+      aria-valuenow={done}
+      className="h-1 w-full overflow-hidden rounded-full bg-[var(--ice)]"
+    >
+      <div className="h-full rounded-full bg-[var(--sky)] transition-[width]" style={{ width: `${(done / QUESTIONS.length) * 100}%` }} />
+    </div>
+  );
+
+  if (step.kind === "chapter") {
+    return (
+      <main className="flex flex-1 flex-col gap-4">
+        {progress}
+        <ChapterCard part={step.part} onOpen={() => go(nextStep(draft.step))} />
+      </main>
+    );
+  }
+
   const q = questionByKey(step.questionKey)!;
   const label = stepLabel(draft.step)!;
   const selected = choicesOf(draft, q.key);
   const message = full ? MSG_FULL : selected.length === 0 ? MSG_NEED : null;
+  const isFirst = prevStep(draft.step) === draft.step;
+  const isLast = draft.step === LAST_STEP;
 
   return (
     <main className="flex flex-1 flex-col items-center gap-5 text-center">
+      {progress}
       <p className="text-xs font-semibold tracking-wider text-muted-foreground tabular-nums">
         {PART_LABEL[label.part]} · {label.index} / {label.total}
       </p>
@@ -78,17 +120,27 @@ export function QuestionFlow() {
         >
           {message ?? " "}
         </p>
-        <Button
-          type="button"
-          disabled={!canGoNext(draft)}
-          onClick={() => {
-            setFull(false);
-            setDraft({ ...draft, step: nextQuestionStep(draft.step) });
-          }}
-          className="h-13 w-full rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
-        >
-          다음
-        </Button>
+        <div className="flex w-full gap-2">
+          {!isFirst && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => go(prevStep(draft.step))}
+              className="h-13 rounded-full bg-white px-6 text-base font-bold"
+            >
+              이전
+            </Button>
+          )}
+          <Button
+            type="button"
+            // 마지막 질문의 [편지 완성하기]는 12단계(결과 저장)에서 연결한다.
+            disabled={isLast || !canGoNext(draft)}
+            onClick={() => go(nextStep(draft.step))}
+            className="h-13 flex-1 rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
+          >
+            {isLast ? "편지 완성하기" : "다음"}
+          </Button>
+        </div>
       </div>
     </main>
   );

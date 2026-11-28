@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { startLetter } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 const THREE = ["첫눈", "짙은 안개", "늦여름 햇빛"];
@@ -6,8 +7,7 @@ const THREE = ["첫눈", "짙은 안개", "늦여름 햇빛"];
 const choice = (page: Page, label: string) => page.getByRole("button", { name: label, exact: true });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/q");
-  await expect(page.getByRole("heading", { name: "날씨로 말하면?" })).toBeVisible();
+  await startLetter(page);
 });
 
 test("1번 질문 위에 '올해 · 1 / 10' 라벨, 제목에는 '올해'가 없다 (T-81)", async ({ page }) => {

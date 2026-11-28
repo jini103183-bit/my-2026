@@ -6,15 +6,20 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("T-01 닉네임을 입력하고 [편지 쓰기 시작]을 누르면 질문 화면 '올해 · 1 / 10'으로 간다 (장 넘김 카드는 7단계)", async ({ page }) => {
+test("T-01 닉네임 입력 → [편지 쓰기 시작] → 장 넘김 카드 1 → [펼치기] → '올해 · 1 / 10'", async ({ page }) => {
   await page.getByLabel("부를 이름").fill("별");
   const start = page.getByRole("button", { name: "편지 쓰기 시작" });
   await expect(start).toBeEnabled();
   await start.click();
   await expect(page).toHaveURL(/\/q$/);
-  await expect(page.getByText("올해 · 1 / 10")).toBeVisible();
+  await expect(page.getByText("첫 번째 장")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "올해의 나" })).toBeVisible();
+  await expect(page.getByText("지나온 한 해를 천천히 돌아봐요")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${shots}/t01-question-390.png` });
+  await page.screenshot({ path: `${shots}/t01-chapter1-390.png` });
+  await page.getByRole("button", { name: "펼치기" }).click();
+  await expect(page.getByText("올해 · 1 / 10")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "날씨로 말하면?" })).toBeVisible();
 });
 
 test("T-31 닉네임이 비어 있으면 [편지 쓰기 시작]이 눌리지 않는다", async ({ page }) => {

@@ -1,11 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
+import { startLetter } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 const opt = (page: Page, label: string) => page.getByRole("button", { name: label, exact: true });
 
 // 2번 보기 질문 "가장 많이 한 말은?"으로 이동
 test.beforeEach(async ({ page }) => {
-  await page.goto("/q");
+  await startLetter(page);
   await opt(page, "첫눈").click();
   await page.getByRole("button", { name: "다음" }).click();
   await expect(page.getByRole("heading", { name: "가장 많이 한 말은?" })).toBeVisible();

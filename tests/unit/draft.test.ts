@@ -6,6 +6,8 @@ import {
   STEPS,
   canGoNext,
   emptyDraft,
+  nextStep,
+  prevStep,
   setNote,
   stepLabel,
   toggleChoice,
@@ -142,5 +144,31 @@ describe("setNote (F-05)", () => {
   test("없는 질문은 무시한다", () => {
     const d = emptyDraft("별");
     expect(setNote(d, "zz99_none", "x").draft).toBe(d);
+  });
+});
+
+describe("nextStep / prevStep (F-06)", () => {
+  test("다음 칸으로 가고, 10번 다음은 장 넘김 카드 2", () => {
+    expect(nextStep(0)).toBe(1);
+    expect(nextStep(10)).toBe(11);
+    expect(nextStep(11)).toBe(12);
+  });
+
+  test("마지막(20번) 다음은 그대로", () => {
+    expect(nextStep(21)).toBe(21);
+  });
+
+  test("이전은 장 넘김 카드를 건너뛴다: 11번(칸 12) → 10번(칸 10)", () => {
+    expect(prevStep(12)).toBe(10);
+    expect(prevStep(5)).toBe(4);
+  });
+
+  test("1번(칸 1)과 카드 1(칸 0)에서는 이전으로 가지 않는다", () => {
+    expect(prevStep(1)).toBe(1);
+    expect(prevStep(0)).toBe(0);
+  });
+
+  test("장 넘김 카드 2(칸 11)에서 이전은 10번", () => {
+    expect(prevStep(11)).toBe(10);
   });
 });
