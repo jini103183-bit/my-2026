@@ -21,7 +21,8 @@ export default defineConfig({
         reuseExistingServer: true,
         timeout: 180_000,
         // 테스트는 연습용 DB(PGlite)만 쓴다. 실제 Neon에는 쓰지 않는다.
-        env: { DATABASE_URL: "pglite:./.data/e2e" },
+        // 모든 테스트가 같은 주소(내 컴퓨터)에서 저장을 많이 해서, 요청 제한을 1000배로 늘린다. 제한 자체는 단위 테스트로 확인한다.
+        env: { DATABASE_URL: "pglite:./.data/e2e", RATE_LIMIT_SCALE: "1000" },
         stdout: "pipe",
       },
 });
