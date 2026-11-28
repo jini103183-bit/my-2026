@@ -37,6 +37,7 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
         </p>
       )}
       <ResultActions
+        result={result}
         shareCode={result.shareCode}
         nickname={result.nickname}
         talk={pickTalkQuestions(result)}

@@ -4,6 +4,7 @@ export const API_MESSAGES = {
   INVALID_ANSWERS: "답하지 않은 질문이 있어요.",
   NOTE_TOO_LONG: "한마디는 40자까지 적을 수 있어요.",
   SAME_RESULT: "내 결과와는 비교할 수 없어요.",
+  BAD_REQUEST: "요청이 올바르지 않아요.",
   NOT_OWNER: "이 폰에서 만든 결과가 아니에요.",
   NOT_FOUND: "이 링크를 찾을 수 없어요. 받은 링크를 다시 확인해 주세요.",
   TOO_MANY_REQUESTS: "잠시 후 다시 시도해 주세요.",

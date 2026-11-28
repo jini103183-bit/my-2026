@@ -77,3 +77,21 @@ export async function getResult(db: Db, shareCode: string): Promise<ResultView |
     expiresAt: row.expiresAt.toISOString(),
   };
 }
+
+/** A-04: 내 결과와 상대 결과를 비교 짝으로. 이미 있으면 created=false (한 쌍 한 줄, 동시에 와도 하나만). */
+export async function createPair(
+  db: Db,
+  myResultId: string,
+  otherShareCode: string,
+  madeBy: "invite" | "link_open",
+): Promise<{ created: boolean } | "NOT_FOUND" | "SAME_RESULT"> {
+  const [other] = await db.select({ id: results.id }).from(results).where(eq(results.shareCode, otherShareCode));
+  if (!other) return "NOT_FOUND";
+  if (other.id === myResultId) return "SAME_RESULT";
+  const inserted = await db
+    .insert(resultPairs)
+    .values({ ...orderedPair(myResultId, other.id), madeBy })
+    .onConflictDoNothing({ target: [resultPairs.resultAId, resultPairs.resultBId] })
+    .returning({ id: resultPairs.id });
+  return { created: inserted.length > 0 };
+}

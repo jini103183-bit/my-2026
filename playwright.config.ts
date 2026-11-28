@@ -22,5 +22,6 @@ export default defineConfig({
         timeout: 180_000,
         // 테스트는 연습용 DB(PGlite)만 쓴다. 실제 Neon에는 쓰지 않는다.
         env: { DATABASE_URL: "pglite:./.data/e2e" },
+        stdout: "pipe",
       },
 });

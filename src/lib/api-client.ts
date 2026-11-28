@@ -33,3 +33,12 @@ export function createResult(input: ResultInput) {
 export function getResult(shareCode: string) {
   return call<import("@/lib/result-view").ResultView>(`/api/results/${encodeURIComponent(shareCode)}`, { method: "GET" });
 }
+
+/** A-04 비교 짝 만들기 (주인 확인 비밀값을 머리말로) */
+export function createPair(mine: { shareCode: string; ownerToken: string }, otherShareCode: string) {
+  return call<{ paired: boolean; alreadyPaired: boolean }>("/api/pairs", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-owner-token": mine.ownerToken },
+    body: JSON.stringify({ myShareCode: mine.shareCode, otherShareCode }),
+  });
+}
