@@ -1,0 +1,77 @@
+import type { ResultView } from "@/lib/result-view";
+
+// 가짜 데이터 (실제 사람 아님). 8~10단계 화면 확인용, 13단계부터는 테스트 전용.
+// 하늘의 답은 docs/질문_초안.md 편지 예시와 같다.
+
+const DATES = { createdAt: "2026-12-20T21:14:00+09:00", expiresAt: "2027-06-20T21:14:00+09:00" };
+
+const a = (questionKey: string, choiceKeys: string[], note = "") => ({ questionKey, choiceKeys, note });
+
+export const FAKE_HANEUL: ResultView = {
+  shareCode: "fake-haneul",
+  nickname: "하늘",
+  ...DATES,
+  answers: [
+    a("y01_weather", ["c01", "c03"]), // 첫눈, 짙은 안개
+    a("y02_words", ["c02"]), // 일단 해보자
+    a("y03_support", ["c01"]), // 새벽 산책
+    a("y04_myself", ["c06"]), // 끝까지 해냈을 때
+    a("y05_scene", ["c01"], "회사 앞에서 받은 문자 한 통"), // 막차 창밖
+    a("y06_tired", ["c02"]), // 관계
+    a("y07_newme", ["c02"]), // 숨은 다정함
+    a("y08_quit", ["c01"]), // 남과 비교하기
+    a("y09_temp", ["c04"]), // 포근함
+    a("y10_sentence", ["c01"]), // 그래도 잘 버텼다
+    a("n11_bag", ["c03"]), // 필름 카메라
+    a("n12_try", ["c01"], "제주 한 달 살기!"), // 긴 여행
+    a("n13_place", ["c01"]), // 바다
+    a("n14_time", ["c06"]), // 쉼
+    a("n15_lessen", ["c01"]), // 걱정
+    a("n16_hope", ["c01"]), // 덜 애쓰는 나
+    a("n17_gift", ["c01"]), // 손편지
+    a("n18_say", ["c02"]), // 쉬어도 돼
+    a("n19_season", ["c01"]), // 이른 봄
+    a("n20_message", ["c01"]), // 고마워
+  ],
+};
+
+export const FAKE_BYEOL: ResultView = {
+  shareCode: "fake-byeol",
+  nickname: "별",
+  ...DATES,
+  answers: [
+    a("y01_weather", ["c01", "c09"]), // 첫눈, 봄비
+    a("y02_words", ["c04"]), // 고마워
+    a("y03_support", ["c06", "c04"]), // 단톡방, 낮잠
+    a("y04_myself", ["c03"]), // 좋아하는 걸 할 때
+    a("y05_scene", ["c09"]), // 공항 출국장
+    a("y06_tired", ["c01"]), // 일
+    a("y07_newme", ["c08"]), // 혼자 노는 힘
+    a("y08_quit", ["c02"]), // 무리한 약속
+    a("y09_temp", ["c04"]), // 포근함
+    a("y10_sentence", ["c02"]), // 생각보다 많이 웃었다
+    a("n11_bag", ["c01", "c03"]), // 여권, 필름 카메라
+    a("n12_try", ["c01"], "오사카 같이 가자"), // 긴 여행
+    a("n13_place", ["c03"]), // 처음 가는 도시
+    a("n14_time", ["c03"]), // 친구
+    a("n15_lessen", ["c02"]), // 야근
+    a("n16_hope", ["c02"]), // 더 용감한 나
+    a("n17_gift", ["c07"]), // 여행 티켓
+    a("n18_say", ["c04"]), // 같이 하자
+    a("n19_season", ["c02"]), // 한여름 바다
+    a("n20_message", ["c06"]), // 같이 가자
+  ],
+};
+
+/** 꺾쇠 닉네임이 글자 그대로 보이는지 확인용 (Review Focus 2) */
+export const FAKE_ANGLE: ResultView = { ...FAKE_HANEUL, shareCode: "fake-angle", nickname: "<별>" };
+
+const FAKES: Record<string, ResultView> = {
+  [FAKE_HANEUL.shareCode]: FAKE_HANEUL,
+  [FAKE_BYEOL.shareCode]: FAKE_BYEOL,
+  [FAKE_ANGLE.shareCode]: FAKE_ANGLE,
+};
+
+export function fakeResult(shareCode: string): ResultView | null {
+  return FAKES[shareCode] ?? null;
+}
