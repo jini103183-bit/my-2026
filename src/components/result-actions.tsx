@@ -36,7 +36,8 @@ export function ResultActions({
   prompt: string;
   /** ③-가에서 보여줄 비교 상자 (없으면 빈 안내). 16단계에서 실제 비교 목록으로 바뀐다. */
   compare: ReactNode | null;
-  letter: ReactNode;
+  /** 내가 볼 때(나에게 보내는 말)와 남이 볼 때(고른 답 목록) 다르게 보이는 영수증 */
+  letter: { mine: ReactNode; other: ReactNode };
   rest: ReactNode;
 }) {
   const router = useRouter();
@@ -84,10 +85,10 @@ export function ResultActions({
 
   return (
     <>
-      {letter}
+      {view === "mine" ? letter.mine : view ? letter.other : null}
       {view === "mine" && <AiPromptButton prompt={prompt} />}
       {view && (
-        <TalkBox title={view === "mine" ? "💬 이런 질문을 받을 수 있어요" : `💬 ${nickname}에게 물어봐 주세요`} questions={talk} />
+        <TalkBox title={view === "mine" ? "💬 이런 이야기를 함께 나눠 봐요" : `💬 ${nickname}에게 물어봐 주세요`} questions={talk} />
       )}
       {view === "mine" &&
         (compare ??

@@ -42,7 +42,10 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
         talk={pickTalkQuestions(result)}
         prompt={buildPrompt(result)}
         compare={other ? <CompareBox a={result} b={other} /> : null}
-        letter={<Letter result={result} letter={buildLetter(result)} />}
+        letter={{
+          mine: <Letter result={result} letter={buildLetter(result)} view="mine" />,
+          other: <Letter result={result} letter={buildLetter(result)} view="other" />,
+        }}
         rest={
 <p className="text-center text-xs text-muted-foreground">결과는 만든 날로부터 30일 뒤 자동으로 지워져요</p>
         }

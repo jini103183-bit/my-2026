@@ -46,7 +46,7 @@ test("T-22·T-28·T-27·T-54 내 편지가 있는 폰에서 남의 링크 → �
   // T-27 ③-나에서 [내 기록 보기] → 내 편지(③-가)
   await page.getByRole("button", { name: "내 기록 보기" }).click();
   await expect(page).toHaveURL(haneul.url);
-  await expect(page.getByRole("button", { name: "링크 보내기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "함께 나누고 싶은 사람에게 보내기" })).toBeVisible();
 
   // T-54 결과가 없는 폰에서 하늘의 링크: 비교 상자도, 별의 답도 없다
   const stranger = await browser.newContext();

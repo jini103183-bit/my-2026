@@ -9,7 +9,7 @@ async function saveHere(page: Page, nickname = "하늘") {
   await answerAll(page, nickname);
   await page.getByRole("button", { name: "영수증 뽑기" }).click();
   await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
-  await expect(page.getByRole("button", { name: "링크 보내기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "함께 나누고 싶은 사람에게 보내기" })).toBeVisible();
   return page.url();
 }
 

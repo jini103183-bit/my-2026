@@ -6,7 +6,7 @@ const shots = "tests/e2e/__shots__";
 async function openDialog(page: Page) {
   await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
-  await page.getByRole("button", { name: "링크 보내기" }).click();
+  await page.getByRole("button", { name: "함께 나누고 싶은 사람에게 보내기" }).click();
   const dialog = page.getByRole("dialog", { name: "링크 보내기" });
   await expect(dialog).toBeVisible();
   return dialog;
@@ -36,7 +36,7 @@ test("T-18 바깥을 누르거나 Esc를 눌러도 닫힌다", async ({ page }) 
   let dialog = await openDialog(page);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
-  await page.getByRole("button", { name: "링크 보내기" }).click();
+  await page.getByRole("button", { name: "함께 나누고 싶은 사람에게 보내기" }).click();
   dialog = page.getByRole("dialog", { name: "링크 보내기" });
   await expect(dialog).toBeVisible();
   await page.mouse.click(5, 5);
@@ -90,5 +90,5 @@ test("T-44 복사도 막히면 주소를 보여주고 '아래 주소를 길게 �
 
 test("남이 볼 때는 [링크 보내기]가 없다", async ({ page }) => {
   await page.goto("/r/fake-haneul"); // 주인이 아닌 폰
-  await expect(page.getByRole("button", { name: "링크 보내기" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "함께 나누고 싶은 사람에게 보내기" })).toHaveCount(0);
 });
