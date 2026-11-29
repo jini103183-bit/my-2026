@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>나의 2026 — 키보드 버튼 색 시안 (반영 전)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Nanum+Gothic+Coding:wght@400;700&display=swap" />
+<style>
+  :root { --paper:#fff; --ink:#1f2a44; --soft:#7a8499; --point:#4590ba; --point-soft:#e6f4fa; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: "Nanum Gothic Coding", monospace; color: var(--ink); padding: 28px 16px 60px; word-break: keep-all;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.9) 1.2px, transparent 1.6px) 0 0/46px 46px,
+      linear-gradient(180deg, #cfe7f2, #e3f0f6 45%, #f6fbfd);
+    min-height: 100vh;
+  }
+  h1.page { font-size: 18px; text-align: center; margin-bottom: 6px; }
+  p.page { font-size: 13px; text-align: center; color: var(--soft); margin-bottom: 26px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+  .card { width: 300px; background: var(--paper); padding: 20px 20px 26px; filter: drop-shadow(0 8px 18px rgba(69,144,186,.18)); display: flex; flex-direction: column; gap: 14px; }
+  .label { font-size: 15px; font-weight: 700; }
+  .desc { font-size: 12px; color: var(--soft); line-height: 1.7; min-height: 62px; }
+  .dot { font-family: "Doto", monospace; font-weight: 900; font-size: 12px; color: var(--point); letter-spacing: .05em; }
+  .words { display: flex; flex-wrap: wrap; gap: 12px 8px; justify-content: center; }
+  .row { display: flex; gap: 10px; }
+  .k { font: inherit; font-size: 14px; padding: 7px 12px; cursor: pointer; transition: transform .06s, box-shadow .06s; }
+  .k.big { flex: 1; height: 50px; font-size: 16px; font-weight: 700; }
+  .k.mid { height: 50px; padding: 0 18px; font-size: 15px; font-weight: 700; }
+  .k:active, .k.on { transform: translateY(3px); }
+
+  /* ── A. 아이보리 + 하늘 엔터키 (90년대 베이지 키보드) ── */
+  .A .k { background: linear-gradient(180deg,#fbf7ee,#ece4d3); color:#3b3a36; border:1.5px solid #c9bda4; border-radius: 9px;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(120,100,60,.12), 0 4px 0 #c2b597, 0 6px 10px rgba(80,60,20,.12); }
+  .A .k.on { background:#f3ead6; border-color:#a9967a; box-shadow: inset 0 2px 3px rgba(80,60,20,.18), 0 1px 0 #a9967a; font-weight:700; }
+  .A .k.main { background: linear-gradient(180deg,#bfe0ee,#97c8de); color:#1f3a4d; border-color:#6fa5bf;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -3px 0 rgba(31,58,77,.15), 0 4px 0 #6fa5bf, 0 6px 10px rgba(31,58,77,.18); }
+
+  /* ── B. 파스텔 하늘 키 (전부 하늘 톤) ── */
+  .B .k { background: linear-gradient(180deg,#ffffff,#eaf4f9); color:#2b4a5e; border:1.5px solid #b5d3e2; border-radius: 10px;
+    box-shadow: inset 0 1px 0 #fff, 0 4px 0 #b5d3e2, 0 6px 10px rgba(69,144,186,.12); }
+  .B .k.on { background:#dcf0f8; border-color: var(--point); box-shadow: inset 0 2px 3px rgba(69,144,186,.2), 0 1px 0 var(--point); font-weight:700; }
+  .B .k.main { background: linear-gradient(180deg,#8fc6de,#6aaecd); color:#fff; border-color:#4f93b3; text-shadow:0 1px 0 rgba(31,58,77,.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(31,58,77,.15), 0 4px 0 #4f93b3, 0 6px 10px rgba(69,144,186,.25); }
+
+  /* ── C. 회청색 올리베티 타자기 키 (둥근 키) ── */
+  .C .k { background: radial-gradient(circle at 50% 35%, #ffffff, #e9eef2 70%); color:#33414f; border:2px solid #9fb0bd; border-radius: 999px;
+    box-shadow: 0 3px 0 #8d9fad, 0 5px 8px rgba(40,55,70,.15); }
+  .C .k.on { background:#dde8ef; border-color:#5d7f97; box-shadow: inset 0 2px 4px rgba(40,55,70,.2), 0 1px 0 #5d7f97; font-weight:700; }
+  .C .k.main { background: radial-gradient(circle at 50% 30%, #9ab3c6, #6f8ca3 75%); color:#fff; border-color:#566f83; text-shadow:0 1px 0 rgba(0,0,0,.25);
+    box-shadow: 0 4px 0 #4a6175, 0 6px 10px rgba(40,55,70,.25); }
+
+  /* ── D. 크림 + 먼지 낀 파랑 (빈티지 맥 키보드) ── */
+  .D .k { background: linear-gradient(180deg,#f7f5ef,#e6e2d8); color:#4a4a48; border:1.5px solid #cbc6b9; border-radius: 6px;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.55), inset 0 -4px 0 rgba(0,0,0,.06), 0 4px 0 #b9b3a4, 0 6px 9px rgba(60,55,40,.14); }
+  .D .k.on { background:#e8edf0; border-color:#7f9db1; box-shadow: inset 0 2px 3px rgba(60,80,100,.2), 0 1px 0 #7f9db1; font-weight:700; color:#2f4757; }
+  .D .k.main { background: linear-gradient(180deg,#a8bfcf,#89a6ba); color:#fff; border-color:#6d8aa0; text-shadow:0 1px 0 rgba(0,0,0,.2);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.18), inset 0 -4px 0 rgba(0,0,0,.1), 0 4px 0 #637f94, 0 6px 9px rgba(40,60,80,.2); }
+</style>
+</head>
+<body>
+<h1 class="page">키보드 버튼 색 시안 4가지 — 아직 반영 전이에요</h1>
+<p class="page">지금 남색 키를 바꾸는 후보. 위: 단어 고르기(2개 고른 상태) · 아래: [이전] [다음] 버튼</p>
+
+<div class="grid">
+  <div class="card A">
+    <p class="label">A. 아이보리 키 + 하늘 엔터키</p>
+    <p class="desc">90년대 베이지 키보드. 따뜻한 아이보리 키에, 큰 버튼만 연하늘 '엔터키'. 가장 빈티지해요.</p>
+    <p class="dot">[ THIS YEAR ]</p>
+    <div class="words"><button class="k on">성장</button><button class="k">버팀</button><button class="k on">롤러코스터</button><button class="k">쉼표</button><button class="k">변화</button><button class="k">도전</button></div>
+    <div class="row"><button class="k mid">이전</button><button class="k big main">다음</button></div>
+  </div>
+
+  <div class="card B">
+    <p class="label">B. 파스텔 하늘 키</p>
+    <p class="desc">전부 하늘 톤. 지금 바탕색과 가장 잘 어울리고 가볍고 맑아요. 빈티지 느낌은 조금 약해요.</p>
+    <p class="dot">[ THIS YEAR ]</p>
+    <div class="words"><button class="k on">성장</button><button class="k">버팀</button><button class="k on">롤러코스터</button><button class="k">쉼표</button><button class="k">변화</button><button class="k">도전</button></div>
+    <div class="row"><button class="k mid">이전</button><button class="k big main">다음</button></div>
+  </div>
+
+  <div class="card C">
+    <p class="label">C. 회청색 타자기 키 (둥근 키)</p>
+    <p class="desc">옛날 타자기처럼 동글동글한 키. 큰 버튼은 회청색. 가장 개성 있고 귀여워요.</p>
+    <p class="dot">[ THIS YEAR ]</p>
+    <div class="words"><button class="k on">성장</button><button class="k">버팀</button><button class="k on">롤러코스터</button><button class="k">쉼표</button><button class="k">변화</button><button class="k">도전</button></div>
+    <div class="row"><button class="k mid">이전</button><button class="k big main">다음</button></div>
+  </div>
+
+  <div class="card D">
+    <p class="label">D. 크림 키 + 먼지 낀 파랑</p>
+    <p class="desc">빈티지 맥 키보드처럼 키 윗면이 살짝 오목. 크림 키에 큰 버튼은 바랜 파랑. 차분하고 감성적이에요.</p>
+    <p class="dot">[ THIS YEAR ]</p>
+    <div class="words"><button class="k on">성장</button><button class="k">버팀</button><button class="k on">롤러코스터</button><button class="k">쉼표</button><button class="k">변화</button><button class="k">도전</button></div>
+    <div class="row"><button class="k mid">이전</button><button class="k big main">다음</button></div>
+  </div>
+</div>
+</body>
+</html>

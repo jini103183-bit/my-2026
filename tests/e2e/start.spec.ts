@@ -17,10 +17,11 @@ for (const [label, size] of [
     await expect(page.getByLabel("부를 이름")).toHaveAttribute("placeholder", "예: 김이름");
     await expect(page.getByRole("button", { name: "시작하기" })).toBeVisible();
     const stats = page.getByTestId("stats");
-    for (const [value, label] of [["25", "질문"], ["18분", "정도"], ["2명", "비교"]]) {
+    for (const [value, label] of [["25", "질문"], ["18분", "정도"]]) {
       await expect(stats.getByText(value, { exact: true })).toBeVisible();
       await expect(stats.getByText(label, { exact: true })).toBeVisible();
     }
+    await expect(stats.getByText("비교", { exact: true })).toHaveCount(0); // "2명 비교" 칸은 뺐다
     await expect(page.getByText("질문 25개에 고르기만 하면 돼요.")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `${shots}/t29-start-${label}.png`, fullPage: true });

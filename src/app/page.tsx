@@ -4,7 +4,6 @@ import { StartForm } from "@/components/start-form";
 const STATS = [
   { value: "25", label: "질문" },
   { value: "18분", label: "정도" },
-  { value: "2명", label: "비교" },
 ] as const;
 
 export default function StartPage() {
