@@ -12,7 +12,7 @@ export default function StartPage() {
     <main className="flex flex-1 flex-col items-center text-center">
       <header className="flex w-full flex-col items-center gap-1">
         <p className="text-[11px] tracking-[0.3em] text-muted-foreground">2026.12</p>
-        <p className="text-sm font-bold">*** 나의 2026 ***</p>
+        <p className="text-sm font-bold">❄ 나의 2026 ❄</p>
         <div className="receipt-dash mt-3 w-full" />
       </header>
 

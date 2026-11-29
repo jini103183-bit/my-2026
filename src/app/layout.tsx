@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e4e3de",
+  themeColor: "#cfe7f2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${coding.variable} h-full antialiased`}>
+    <html lang="ko" className={`${coding.variable} min-h-full antialiased`}>
       <body className="min-h-full">
         <ReceiptPaper>{children}</ReceiptPaper>
       </body>

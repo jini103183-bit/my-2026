@@ -48,16 +48,16 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* 영수증 컨셉 팔레트 (docs/디자인.md 2항): 회색 책상 위 흰 감열지, 검은 잉크, 포인트 컬러 1개, 하늘색 형광펜 */
+/* 겨울밤 파스텔 하늘 팔레트 (docs/디자인.md 0항): 눈 내리는 하늘빛 바탕 위 흰 영수증, 남색 잉크, 포인트 하늘색, 하늘색 형광펜 */
 :root {
-  --desk: #e4e3de;
+  --desk: #e3f0f6;
   --paper: #ffffff;
-  --ice: #f4f3ef;
+  --ice: #eef7fb;
   --sky: #9dd6e6;
-  --ink: #1c1c1c;
-  --ink-soft: #6e6e6e;
-  --point: #ff5b26;
-  --point-soft: #fff0e9;
+  --ink: #1f2a44;
+  --ink-soft: #7a8499;
+  --point: #4590ba;
+  --point-soft: #e6f4fa;
   --danger: #d14343;
 
   --background: var(--paper);
@@ -75,8 +75,8 @@
   --accent: var(--ice);
   --accent-foreground: var(--ink);
   --destructive: var(--danger);
-  --border: #d9d7d0;
-  --input: #cfcdc6;
+  --border: #d3e7ef;
+  --input: #c4dde8;
   --ring: var(--point);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -134,6 +134,13 @@
   }
   body {
     @apply bg-[var(--desk)] text-foreground;
+    /* 위는 맑은 겨울 하늘, 아래로 갈수록 눈빛처럼 하얗게 + 작은 눈송이 */
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.2px, transparent 1.6px),
+      radial-gradient(circle, rgba(255, 255, 255, 0.7) 1px, transparent 1.4px),
+      linear-gradient(180deg, #cfe7f2 0%, #e3f0f6 45%, #f6fbfd 100%);
+    background-size: 46px 46px, 73px 73px, 100% 100%;
+    background-position: 0 0, 23px 31px, 0 0;
   }
   html {
     @apply font-sans;
@@ -142,7 +149,7 @@
 
 /* 영수증 종이: 위아래 톱니 모양으로 찢긴 감열지 (docs/디자인.md 3항) */
 .receipt {
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 8px 18px rgba(69, 144, 186, 0.18));
 }
 .receipt-body {
   background: var(--paper);
@@ -159,7 +166,7 @@
 /* 점선 구분선 */
 .receipt-dash {
   height: 0;
-  border-top: 1.5px dashed var(--ink);
+  border-top: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent);
 }
 /* 바코드 (장식) */
 .barcode {

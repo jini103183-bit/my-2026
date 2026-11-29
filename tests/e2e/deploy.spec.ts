@@ -26,7 +26,7 @@ for (const [label, size] of [
   });
 }
 
-test("T-30 다크 모드 폰에서도 회색 바탕 위 흰 영수증에 검은 글씨로 읽힌다", async ({ page }) => {
+test("T-30 다크 모드 폰에서도 하늘빛 바탕 위 흰 영수증에 남색 글씨로 읽힌다", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -35,8 +35,8 @@ test("T-30 다크 모드 폰에서도 회색 바탕 위 흰 영수증에 검은 
     const h1 = getComputedStyle(document.querySelector("h1")!);
     return { bg: body.backgroundColor, text: h1.color };
   });
-  expect(colors.bg).toBe("rgb(228, 227, 222)");
-  expect(colors.text).toBe("rgb(28, 28, 28)");
+  expect(colors.bg).toBe("rgb(227, 240, 246)");
+  expect(colors.text).toBe("rgb(31, 42, 68)");
   await page.screenshot({ path: `${shots}/dark-390.png` });
 });
 
