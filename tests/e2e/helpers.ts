@@ -7,7 +7,7 @@ export async function startLetter(page: Page, nickname = "별") {
   await page.getByRole("button", { name: "편지 쓰기 시작" }).click();
   await expect(page.getByText("첫 번째 장")).toBeVisible();
   await page.getByRole("button", { name: "펼치기" }).click();
-  await expect(page.getByRole("heading", { name: "날씨로 말하면?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "지나온 한 해를 한 단어로 말하면?" })).toBeVisible();
 }
 
 /** 지금 질문의 n번째 선택지(기본 첫 번째)를 고르고 [다음]을 누른다 */

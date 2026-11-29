@@ -19,13 +19,13 @@ describe("buildLetter (F-09)", () => {
 
   test("첫 문장은 1번 문장 틀에 고른 단어 두 개를 끼운 것", () => {
     const s = letter.paragraphs[0][0];
-    expect(s.text).toBe("올해를 첫눈과 짙은 안개로 기억하는 너는, 날씨만큼 여러 얼굴의 한 해를 지나왔어.");
-    expect(s.marks).toEqual(["첫눈", "짙은 안개"]);
+    expect(s.text).toBe("올해를 성장과 롤러코스터로 기억하는 너는, 누구보다 진하게 한 해를 지나왔어.");
+    expect(s.marks).toEqual(["성장", "롤러코스터"]);
   });
 
   test("문단: ① 올해 1~5번 ② 올해 6~10번 ③ 내년 11·12·13·18·19번", () => {
     expect(letter.paragraphs.map((p) => p.map((s) => s.questionKey))).toEqual([
-      ["y01_weather", "y02_words", "y03_support", "y04_myself", "y05_scene"],
+      ["y01_word", "y02_words", "y03_support", "y04_myself", "y05_scene"],
       ["y06_tired", "y07_newme", "y08_quit", "y09_temp", "y10_sentence"],
       ["n11_bag", "n12_try", "n13_place", "n18_say", "n19_season"],
     ]);
@@ -48,12 +48,12 @@ describe("buildLetter (F-09)", () => {
   test("T-83 모르는 선택지 번호만 있는 질문은 문장 없이 건너뛴다", () => {
     const r = withAnswer(FAKE_HANEUL, "y02_words", ["c99"]);
     const keys = buildLetter(r).paragraphs[0].map((s) => s.questionKey);
-    expect(keys).toEqual(["y01_weather", "y03_support", "y04_myself", "y05_scene"]);
+    expect(keys).toEqual(["y01_word", "y03_support", "y04_myself", "y05_scene"]);
   });
 
   test("T-83 모르는 번호가 섞여 있으면 아는 것만 쓴다", () => {
-    const r = withAnswer(FAKE_HANEUL, "y01_weather", ["c99", "c01"]);
-    expect(buildLetter(r).paragraphs[0][0].marks).toEqual(["첫눈"]);
+    const r = withAnswer(FAKE_HANEUL, "y01_word", ["c99", "c01"]);
+    expect(buildLetter(r).paragraphs[0][0].marks).toEqual(["성장"]);
   });
 
   test("모르는 질문 번호의 답은 무시한다", () => {

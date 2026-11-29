@@ -11,12 +11,12 @@ describe("질문 20개 콘텐츠 (질문_초안.md)", () => {
     QUESTIONS.forEach((q, i) => expect(q.kind).toBe(i % 2 === 0 ? "word" : "option"));
   });
 
-  test("단어 질문은 선택지 12개, 보기 질문은 6~7개", () => {
+  test("단어 질문은 선택지 24개, 보기 질문은 12~14개 (v4에서 2배)", () => {
     for (const q of QUESTIONS) {
-      if (q.kind === "word") expect(q.choices).toHaveLength(12);
+      if (q.kind === "word") expect(q.choices).toHaveLength(24);
       else {
-        expect(q.choices.length).toBeGreaterThanOrEqual(6);
-        expect(q.choices.length).toBeLessThanOrEqual(7);
+        expect(q.choices.length).toBeGreaterThanOrEqual(12);
+        expect(q.choices.length).toBeLessThanOrEqual(14);
       }
     }
   });
@@ -58,8 +58,8 @@ describe("질문 20개 콘텐츠 (질문_초안.md)", () => {
     for (const q of QUESTIONS) expect(q.title).not.toMatch(/올해|내년/);
   });
 
-  test("첫 질문은 '날씨로 말하면?', 마지막은 '함께할 사람에게 하고 싶은 말은?'", () => {
-    expect(QUESTIONS[0].title).toBe("날씨로 말하면?");
+  test("첫 질문은 '지나온 한 해를 한 단어로 말하면?', 마지막은 '함께할 사람에게 하고 싶은 말은?'", () => {
+    expect(QUESTIONS[0].title).toBe("지나온 한 해를 한 단어로 말하면?");
     expect(QUESTIONS[19].title).toBe("함께할 사람에게 하고 싶은 말은?");
   });
 

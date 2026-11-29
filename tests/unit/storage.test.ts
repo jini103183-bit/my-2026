@@ -69,7 +69,7 @@ describe("draft 저장 (F-06 이어하기)", () => {
   test("옛 구조(wordsThisYear 등)로 저장된 draft는 null", () => {
     store.data.set(KEYS.draft, JSON.stringify({ nickname: "별", step: 3, wordsThisYear: [], wordsNextYear: [], answers: {} }));
     expect(loadDraft()).toBeNull();
-    store.data.set(KEYS.draft, JSON.stringify({ nickname: "별", step: 3, answers: { y01_weather: { optionKey: "x", note: "" } } }));
+    store.data.set(KEYS.draft, JSON.stringify({ nickname: "별", step: 3, answers: { y01_word: { optionKey: "x", note: "" } } }));
     expect(loadDraft()).toBeNull();
   });
 

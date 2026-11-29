@@ -35,7 +35,7 @@ describe("validateResultInput (A-01 보내는 데이터)", () => {
   });
 
   test("T-48 그 질문에 없는 번호, 같은 번호 두 번, 없는 질문 번호 → INVALID_ANSWERS", () => {
-    expect(validateResultInput(withAnswer(1, { choiceKeys: ["c12"] }))).toEqual({ ok: false, error: "INVALID_ANSWERS" }); // 2번 보기는 7개뿐
+    expect(validateResultInput(withAnswer(1, { choiceKeys: ["c99"] }))).toEqual({ ok: false, error: "INVALID_ANSWERS" }); // 2번 보기는 7개뿐
     expect(validateResultInput(withAnswer(0, { choiceKeys: ["c01", "c01"] })).ok).toBe(false);
     expect(validateResultInput(withAnswer(0, { questionKey: "zz99_none" })).ok).toBe(false);
   });

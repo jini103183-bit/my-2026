@@ -22,7 +22,7 @@ async function addResult(nickname: string, invitedByResultId: string | null = nu
     })
     .returning();
   await db.insert(resultAnswers).values([
-    { resultId: r.id, questionKey: "y01_weather", choiceKeys: ["c01", "c03"], note: "첫눈 온 날" },
+    { resultId: r.id, questionKey: "y01_word", choiceKeys: ["c01", "c03"], note: "첫눈 온 날" },
     { resultId: r.id, questionKey: "y02_words", choiceKeys: ["c02"] },
   ]);
   return r;
@@ -36,7 +36,7 @@ describe("표 4개 → 3개 (erd.md, 질문 구조 변경 후)", () => {
   test("결과와 답을 저장하고 읽는다. 고른 번호 배열과 순서가 그대로", async () => {
     const r = await addResult("하늘");
     const rows = await db.select().from(resultAnswers).where(eq(resultAnswers.resultId, r.id));
-    const y01 = rows.find((x) => x.questionKey === "y01_weather")!;
+    const y01 = rows.find((x) => x.questionKey === "y01_word")!;
     expect(y01.choiceKeys).toEqual(["c01", "c03"]);
     expect(y01.note).toBe("첫눈 온 날");
     expect(rows.find((x) => x.questionKey === "y02_words")!.note).toBe("");
@@ -71,7 +71,7 @@ describe("표 4개 → 3개 (erd.md, 질문 구조 변경 후)", () => {
   test("한 결과에 같은 질문 답은 한 줄만", async () => {
     const a = await addResult("하늘");
     await expect(
-      db.insert(resultAnswers).values({ resultId: a.id, questionKey: "y01_weather", choiceKeys: ["c02"] }),
+      db.insert(resultAnswers).values({ resultId: a.id, questionKey: "y01_word", choiceKeys: ["c02"] }),
     ).rejects.toThrow();
   });
 

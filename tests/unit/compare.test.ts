@@ -8,7 +8,7 @@ describe("compareResults (F-13)", () => {
 
   test("같은 질문에서 둘 다 고른 것: 질문 순서대로, 겹친 선택지만", () => {
     expect(c.same).toEqual([
-      { questionKey: "y01_weather", choiceKeys: ["c01"] }, // 첫눈
+      { questionKey: "y01_word", choiceKeys: ["c01"] }, // 성장
       { questionKey: "y09_temp", choiceKeys: ["c04"] }, // 포근함
       { questionKey: "n11_bag", choiceKeys: ["c03"] }, // 필름 카메라
       { questionKey: "n12_try", choiceKeys: ["c01"] }, // 긴 여행
@@ -35,10 +35,10 @@ describe("compareResults (F-13)", () => {
       ...FAKE_BYEOL,
       answers: FAKE_BYEOL.answers
         .filter((x) => x.questionKey !== "y02_words")
-        .map((x) => (x.questionKey === "y01_weather" ? { ...x, choiceKeys: ["c01", "c99"] } : x)),
+        .map((x) => (x.questionKey === "y01_word" ? { ...x, choiceKeys: ["c01", "c99"] } : x)),
     };
     const r = compareResults(FAKE_HANEUL, b);
-    expect(r.same[0]).toEqual({ questionKey: "y01_weather", choiceKeys: ["c01"] });
+    expect(r.same[0]).toEqual({ questionKey: "y01_word", choiceKeys: ["c01"] });
     expect(r.diffs.map((d) => d.questionKey)).not.toContain("y02_words");
   });
 

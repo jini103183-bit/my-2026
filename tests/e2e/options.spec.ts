@@ -7,14 +7,14 @@ const opt = (page: Page, label: string) => page.getByRole("button", { name: labe
 // 2번 보기 질문 "가장 많이 한 말은?"으로 이동
 test.beforeEach(async ({ page }) => {
   await startLetter(page);
-  await opt(page, "첫눈").click();
+  await opt(page, "성장").click();
   await page.getByRole("button", { name: "다음" }).click();
   await expect(page.getByRole("heading", { name: "가장 많이 한 말은?" })).toBeVisible();
 });
 
 test("보기 질문은 보기들을 한 줄에 하나씩 세로 목록으로 보여준다", async ({ page }) => {
   const group = page.getByRole("group", { name: "가장 많이 한 말은?" });
-  await expect(group.getByRole("button")).toHaveCount(7);
+  await expect(group.getByRole("button")).toHaveCount(14);
   const boxes = await Promise.all(["괜찮아", "일단 해보자", "피곤해"].map((l) => opt(page, l).boundingBox()));
   expect(boxes[0]!.x).toBeCloseTo(boxes[1]!.x, 0);
   expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y);

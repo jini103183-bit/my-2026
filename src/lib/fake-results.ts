@@ -13,7 +13,7 @@ export const FAKE_HANEUL: ResultView = {
   nickname: "하늘",
   ...DATES,
   answers: [
-    a("y01_weather", ["c01", "c03"]), // 첫눈, 짙은 안개
+    a("y01_word", ["c01", "c03"]), // 성장, 롤러코스터
     a("y02_words", ["c02"]), // 일단 해보자
     a("y03_support", ["c01"]), // 새벽 산책
     a("y04_myself", ["c06"]), // 끝까지 해냈을 때
@@ -41,7 +41,7 @@ export const FAKE_BYEOL: ResultView = {
   nickname: "별",
   ...DATES,
   answers: [
-    a("y01_weather", ["c01", "c09"]), // 첫눈, 봄비
+    a("y01_word", ["c01", "c09"]), // 성장, 시작
     a("y02_words", ["c04"]), // 고마워
     a("y03_support", ["c06", "c04"]), // 단톡방, 낮잠
     a("y04_myself", ["c03"]), // 좋아하는 걸 할 때

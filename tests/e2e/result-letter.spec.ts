@@ -11,9 +11,9 @@ test("T-13 코멘트 편지: 우표, '하늘에게', 세 문단, 'From. 나의 2
   await expect(letter.getByTestId("letter-paragraph")).toHaveCount(3);
   await expect(letter.getByText("From. 나의 2026")).toBeVisible();
   await expect(letter.getByTestId("stamp")).toBeVisible();
-  await expect(letter).toContainText("올해를 첫눈과 짙은 안개로 기억하는 너는");
+  await expect(letter).toContainText("올해를 성장과 롤러코스터로 기억하는 너는");
   await expect(letter).toContainText("일단 해 본 덕분에 올해의 이야기가 많아졌어.");
-  await expect(letter.locator("mark", { hasText: "짙은 안개" })).toBeVisible();
+  await expect(letter.locator("mark", { hasText: "롤러코스터" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: `${shots}/t13-letter-pc.png`, fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -33,8 +33,8 @@ test("T-13 '답 모두 보기'를 펼치면 20개 질문의 답이 순서대로,
   await expect(all.locator("li").first()).not.toBeVisible();
   await page.getByText("답 모두 보기").click();
   await expect(all.getByRole("listitem")).toHaveCount(20);
-  await expect(all.getByRole("listitem").first()).toContainText("올해를 날씨로 말하면");
-  await expect(all.getByRole("listitem").first()).toContainText("첫눈, 짙은 안개");
+  await expect(all.getByRole("listitem").first()).toContainText("올해를 한 단어로 말하면");
+  await expect(all.getByRole("listitem").first()).toContainText("성장, 롤러코스터");
   await expect(all.getByRole("listitem").nth(11)).toContainText("“제주 한 달 살기!”");
   await expect(all.getByRole("listitem").last()).toContainText("내년에도 함께할 사람에게 하고 싶은 말");
 });

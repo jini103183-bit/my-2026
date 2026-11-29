@@ -25,7 +25,7 @@ describe("GET /api/results/{shareCode} (A-02)", () => {
     const body = await res.json();
     expect(body.nickname).toBe("하늘");
     expect(body.answers).toHaveLength(20);
-    expect(body.answers.find((a: { questionKey: string }) => a.questionKey === "y01_weather").note).toBe("첫눈 온 날");
+    expect(body.answers.find((a: { questionKey: string }) => a.questionKey === "y01_word").note).toBe("첫눈 온 날");
     expect(body.createdAt).toBe("2026-12-20T12:14:00.000Z");
     expect(body.expiresAt).toBe("2027-01-19T12:14:00.000Z");
   });

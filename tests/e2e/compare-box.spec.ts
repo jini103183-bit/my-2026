@@ -13,8 +13,8 @@ test("T-25 '하늘 & 별' 상자: 둘 다 고른 것은 질문 이름과 함께,
 
   const same = box.getByRole("list", { name: "🤝 둘 다 고른 것" });
   await expect(same.getByRole("listitem")).toHaveCount(4);
-  await expect(same.getByRole("listitem").first()).toContainText("올해를 날씨로 말하면");
-  await expect(same.getByRole("listitem").first()).toContainText("첫눈");
+  await expect(same.getByRole("listitem").first()).toContainText("올해를 한 단어로 말하면");
+  await expect(same.getByRole("listitem").first()).toContainText("성장");
 
   const diff = box.getByRole("list", { name: "↔ 서로 다른 것" });
   await expect(diff.getByRole("listitem")).toHaveCount(3);

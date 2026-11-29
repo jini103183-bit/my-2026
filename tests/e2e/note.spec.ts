@@ -16,7 +16,7 @@ test("한마디 칸은 선택이고, 받은 사람이 볼 수 있다고 알려 �
 });
 
 test("T-05 '제주 한 달 살기!'를 적으면 '10 / 40' (띄어쓰기 포함)", async ({ page }) => {
-  await page.getByRole("button", { name: "첫눈", exact: true }).click();
+  await page.getByRole("button", { name: "성장", exact: true }).click();
   await page.getByLabel("한마디 덧붙이기").fill("제주 한 달 살기!");
   await expect(page.getByText("10 / 40")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -24,14 +24,14 @@ test("T-05 '제주 한 달 살기!'를 적으면 '10 / 40' (띄어쓰기 포함)
 });
 
 test("T-06 한마디를 비워도 [다음]으로 넘어가고, 다음 질문의 한마디 칸은 비어 있다", async ({ page }) => {
-  await page.getByRole("button", { name: "첫눈", exact: true }).click();
+  await page.getByRole("button", { name: "성장", exact: true }).click();
   await page.getByRole("button", { name: "다음" }).click();
   await expect(page.getByRole("heading", { name: "가장 많이 한 말은?" })).toBeVisible();
   await expect(page.getByLabel("한마디 덧붙이기")).toHaveValue("");
 });
 
 test("한마디는 질문마다 따로 적힌다", async ({ page }) => {
-  await page.getByRole("button", { name: "첫눈", exact: true }).click();
+  await page.getByRole("button", { name: "성장", exact: true }).click();
   await page.getByLabel("한마디 덧붙이기").fill("첫눈 온 날 퇴근길");
   await page.getByRole("button", { name: "다음" }).click();
   await expect(page.getByLabel("한마디 덧붙이기")).toHaveValue("");

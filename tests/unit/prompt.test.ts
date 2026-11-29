@@ -17,7 +17,7 @@ describe("buildPrompt (F-15)", () => {
   });
 
   test("줄마다 '- 프롬프트 이름: 고른 답들', 여러 개는 쉼표로", () => {
-    expect(lines).toContain("- 올해를 날씨로 말하면: 첫눈, 짙은 안개");
+    expect(lines).toContain("- 올해를 한 단어로 말하면: 성장, 롤러코스터");
     expect(lines).toContain("- 내년을 계절로 말하면: 이른 봄");
   });
 
