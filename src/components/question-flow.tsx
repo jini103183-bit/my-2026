@@ -99,7 +99,7 @@ export function QuestionFlow() {
         choiceKeys: draft.answers[q.key]?.choiceKeys ?? [],
         note: draft.answers[q.key]?.note ?? "",
       })),
-      // F-12: [나도 정산하기]로 왔으면 그 편지와 비교 짝으로 연결한다
+      // F-12: [나도 해 보기]로 왔으면 그 편지와 비교 짝으로 연결한다
       ...(loadInvitedBy() ? { invitedByShareCode: loadInvitedBy()! } : {}),
     });
     if (!res.ok) {

@@ -112,7 +112,7 @@ export function ResultActions({
           onClick={() => router.push(`/r/${myCode}`)}
           className="h-13 w-full rounded-lg bg-white text-base font-bold"
         >
-          내 영수증 보기
+          내 기록 보기
         </Button>
       )}
       {view === "other-only" && (
@@ -125,7 +125,7 @@ export function ResultActions({
           }}
           className="h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
         >
-          나도 정산하기
+          나도 해 보기
         </Button>
       )}
     </>

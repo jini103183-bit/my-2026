@@ -1,4 +1,4 @@
-// 영수증 공유하기 (docs/기능명세서.md F-11): 폰 공유 기능 → 안 되면 링크 복사 → 그것도 안 되면 직접 복사 안내
+// 링크 보내기 (docs/기능명세서.md F-11): 폰 공유 기능 → 안 되면 링크 복사 → 그것도 안 되면 직접 복사 안내
 
 export type ShareOutcome = "shared" | "cancelled" | "copied" | "manual";
 
@@ -9,7 +9,7 @@ export type ShareNavigator = {
 };
 
 export function shareMessage(nickname: string): string {
-  return `${nickname}의 2026 영수증이 나왔어요. 나도 정산해 보고 같이 이야기해요.`;
+  return `${nickname}의 2026 기록이 도착했어요. 나도 남겨 보고 같이 이야기해요.`;
 }
 
 function isAbort(e: unknown): boolean {

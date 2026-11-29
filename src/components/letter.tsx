@@ -4,7 +4,8 @@ import type { Letter as LetterData } from "@/lib/letter";
 import { resolveAnswers, type ResultView } from "@/lib/result-view";
 
 // 결과 영수증 (docs/디자인.md 3·4항, 기능명세서 F-09)
-// 머리(상점·날짜·손님) → 품목(고른 답 25개, 한마디는 메모) → 합계(1번 답) → 점원 한마디(코멘트 편지, 형광펜) → 바코드
+// 영수증은 모양만 빌린다. 말은 상업적이지 않게 (상점·손님·TOTAL 같은 말은 쓰지 않음)
+// 머리(날짜·이름) → 품목(고른 답 25개, 한마디는 메모) → 올해의 한 단어 + 웃는 얼굴 도장 → 나에게 보내는 말(형광펜) → 바코드
 
 const PARTS: Part[] = ["year", "next", "me"];
 
@@ -52,23 +53,57 @@ function Row({ left, right, className }: { left: ReactNode; right: ReactNode; cl
   );
 }
 
+// 웃는 얼굴 도장: 영수증 프린터로 찍힌 듯한 픽셀 그림 (11×11 꽉 찬 얼굴, 눈·입은 비움, 군데군데 잉크가 빠진 칸)
+const SMILE = [
+  "...XXXXX...",
+  ".XXXXXXXXX.",
+  ".XXXXXXXXX.",
+  "XXX.XXX.XXX",
+  "XXX.XXX.XXX",
+  "XXXXXXXXXXX",
+  "X.XXXXXXX.X",
+  "XX.XXXXX.XX",
+  ".XX.....XX.",
+  ".XXXXXXXXX.",
+  "...XXXXX...",
+];
+const WORN = new Set(["0,3", "9,9", "5,0", "10,6", "2,9"]); // 잉크가 덜 묻은 칸 (가장자리만)
+
+function SmileStamp() {
+  const cells = SMILE.flatMap((row, y) =>
+    [...row].flatMap((c, x) => (c === "X" && !WORN.has(`${y},${x}`) ? [[x, y] as const] : [])),
+  );
+  return (
+    <svg
+      data-testid="stamp"
+      aria-hidden="true"
+      viewBox="-0.5 -0.5 12 12"
+      shapeRendering="crispEdges"
+      className="absolute top-8 left-4 h-[72px] w-[72px] text-[var(--point)] opacity-85 mix-blend-multiply"
+    >
+      {cells.map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="currentColor" />
+      ))}
+    </svg>
+  );
+}
+
 export function Letter({ result, letter }: { result: ResultView; letter: LetterData }) {
   const answers = resolveAnswers(result);
   const first = answers.get(QUESTIONS[0].key);
   let no = 0;
   return (
-    <article aria-label={`${letter.to}의 2026 영수증`} className="flex flex-col gap-4 text-left text-sm">
+    <article aria-label={`${letter.to}의 2026 기록`} className="flex flex-col gap-4 text-left text-sm">
       <header className="flex flex-col items-center gap-1 text-center">
-        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">RECEIPT</p>
-        <p className="text-xl font-bold">나의 2026 상점</p>
-        <p className="text-xs text-muted-foreground">연말 정산 영수증</p>
+        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">2026.12</p>
+        <p className="text-xl font-bold">나의 2026</p>
+        <p className="text-xs text-muted-foreground">올해를 남긴 기록</p>
       </header>
 
       <div className="receipt-dash" />
       <div className="flex flex-col gap-1 text-xs">
         <Row left="일시" right={stampOf(result.createdAt)} />
-        <Row left="손님" right={<span className="text-base font-bold">{letter.to}</span>} />
-        <Row left="No." right={result.shareCode} />
+        <Row left="이름" right={<span className="text-base font-bold">{letter.to}</span>} />
       </div>
       <div className="receipt-dash" />
 
@@ -99,24 +134,17 @@ export function Letter({ result, letter }: { result: ResultView; letter: LetterD
       ))}
 
       <div className="receipt-dash" />
-      <div className="relative">
+      <div className="relative min-h-32">
         <Row
-          left={<span className="font-bold">TOTAL</span>}
+          left={<span className="font-bold">올해의 한 단어</span>}
           right={<span className="text-xl font-bold text-[var(--point)]">{first ? first.choices.map((c) => c.label).join(" + ") : "—"}</span>}
         />
-        <p className="mt-1 text-right text-[11px] text-muted-foreground">올해를 한 단어로 정산하면</p>
-        <span
-          data-testid="stamp"
-          aria-hidden="true"
-          className="absolute top-8 left-1 -rotate-12 rounded-sm border-2 border-[var(--point)] px-2 py-0.5 text-xs font-bold tracking-widest text-[var(--point)] opacity-85"
-        >
-          정산 완료
-        </span>
+        <SmileStamp />
       </div>
       <div className="receipt-dash" />
 
-      <section aria-label="점원 한마디" className="flex flex-col gap-3">
-        <h3 className="text-xs font-bold text-[var(--point)]">[점원 한마디]</h3>
+      <section aria-label="나에게 보내는 말" className="flex flex-col gap-3">
+        <h3 className="text-xs font-bold text-[var(--point)]">[나에게 보내는 말]</h3>
         <p className="text-base font-bold">{letter.to}에게</p>
         {letter.paragraphs.map((p, i) => (
           <p key={i} data-testid="letter-paragraph" className="leading-[1.9]">
@@ -134,7 +162,7 @@ export function Letter({ result, letter }: { result: ResultView; letter: LetterD
       <footer className="flex flex-col items-center gap-2 pt-1 text-center">
         <div className="barcode w-full max-w-64" aria-hidden="true" />
         <p className="text-[11px] tracking-widest">#{result.shareCode}#</p>
-        <p className="text-xs font-bold">THANK YOU · From. {letter.from}</p>
+        <p className="text-xs font-bold">From. {letter.from}</p>
       </footer>
     </article>
   );

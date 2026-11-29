@@ -3,36 +3,36 @@ import { answerAll, asOwnerOf } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
-test("T-19 결과 없는 폰에서 남의 링크 → ③-다: 편지, '하늘에게 물어봐 주세요', [나도 정산하기], 비교 없음", async ({ page }) => {
+test("T-19 결과 없는 폰에서 남의 링크 → ③-다: 편지, '하늘에게 물어봐 주세요', [나도 해 보기], 비교 없음", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  await expect(page.getByRole("article", { name: "하늘의 2026 영수증" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "하늘의 2026 기록" })).toBeVisible();
   await expect(page.getByRole("region", { name: "💬 하늘에게 물어봐 주세요" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "나도 정산하기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "나도 해 보기" })).toBeVisible();
   await expect(page.getByRole("region", { name: /&/ })).toHaveCount(0);
   await expect(page.getByText("링크를 보내서 같이 해보면 여기에 비교가 생겨요")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("button", { name: "나도 정산하기" }).scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "나도 해 보기" }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${shots}/t19-other-only-390.png` });
 });
 
-test("T-55 남의 화면에는 [영수증 공유하기]·[내 AI에게 더 물어보기] 대신 [나도 정산하기]", async ({ page }) => {
+test("T-55 남의 화면에는 [링크 보내기]·[내 AI에게 더 물어보기] 대신 [나도 해 보기]", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  await expect(page.getByRole("button", { name: "나도 정산하기" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "영수증 공유하기" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "나도 해 보기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "링크 보내기" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "내 AI에게 더 물어보기" })).toHaveCount(0);
 });
 
-test("③-나 내 결과가 있는 폰에서 남의 링크 → 비교 자리 + [내 영수증 보기], 부치기·AI 버튼 없음 (T-86)", async ({ page }) => {
+test("③-나 내 결과가 있는 폰에서 남의 링크 → 비교 자리 + [내 기록 보기], 부치기·AI 버튼 없음 (T-86)", async ({ page }) => {
   await asOwnerOf(page, "fake-byeol");
   await page.goto("/r/fake-haneul");
   await expect(page.getByRole("region", { name: "💬 하늘에게 물어봐 주세요" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "내 영수증 보기" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "영수증 공유하기" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "내 기록 보기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "링크 보내기" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "내 AI에게 더 물어보기" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "나도 정산하기" })).toHaveCount(0);
-  await page.getByRole("button", { name: "내 영수증 보기" }).click();
+  await expect(page.getByRole("button", { name: "나도 해 보기" })).toHaveCount(0);
+  await page.getByRole("button", { name: "내 기록 보기" }).click();
   await expect(page).toHaveURL(/\/r\/fake-byeol$/);
-  await expect(page.getByRole("button", { name: "영수증 공유하기" })).toBeVisible(); // 이제 ③-가
+  await expect(page.getByRole("button", { name: "링크 보내기" })).toBeVisible(); // 이제 ③-가
 });
 
 test("T-86 [내 AI에게 더 물어보기]는 ③-가에만", async ({ page }) => {
@@ -62,15 +62,15 @@ test("T-61·T-62 내가 저장한 편지: 내 폰에서는 ③-가, 다른 폰(�
 
   // T-62 같은 폰(폰을 건네 보여주기 포함): 내 편지 화면
   await page.reload();
-  await expect(page.getByRole("button", { name: "영수증 공유하기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "링크 보내기" })).toBeVisible();
 
   // T-61 다른 폰: 주인이라도 이 폰엔 기억이 없으니 ③-다
   const other = await browser.newContext();
   const p2 = await other.newPage();
   await p2.goto(url);
-  await expect(p2.getByRole("article", { name: "하늘의 2026 영수증" })).toBeVisible();
-  await expect(p2.getByRole("button", { name: "나도 정산하기" })).toBeVisible();
-  await expect(p2.getByRole("button", { name: "영수증 공유하기" })).toHaveCount(0);
+  await expect(p2.getByRole("article", { name: "하늘의 2026 기록" })).toBeVisible();
+  await expect(p2.getByRole("button", { name: "나도 해 보기" })).toBeVisible();
+  await expect(p2.getByRole("button", { name: "링크 보내기" })).toHaveCount(0);
   await other.close();
 });
 

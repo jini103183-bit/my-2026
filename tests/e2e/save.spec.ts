@@ -16,13 +16,13 @@ test("T-11·T-51 20번까지 답하고 [영수증 뽑기] → 저장 중 안내 
   await expect(page.getByRole("button", { name: "영수증을 뽑고 있어요…" })).toBeDisabled();
 
   await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
-  await expect(page.getByRole("article", { name: "하늘의 2026 영수증" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "하늘의 2026 기록" })).toBeVisible();
   await expect(page.getByText("From. 나의 2026")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${shots}/t11-saved-390.png` });
 });
 
-test("T-12 저장한 뒤 시작 화면에 [내 영수증 보기]가 생기고, 누르면 내 편지로", async ({ page }) => {
+test("T-12 저장한 뒤 시작 화면에 [내 기록 보기]가 생기고, 누르면 내 편지로", async ({ page }) => {
   await answerAll(page, "하늘");
   await page.getByRole("button", { name: "영수증 뽑기" }).click();
   await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
@@ -30,14 +30,14 @@ test("T-12 저장한 뒤 시작 화면에 [내 영수증 보기]가 생기고, �
 
   await page.goto("/");
   await expect(page.getByText("하던 질문이 있어요.")).toHaveCount(0); // 저장하면 쓰던 답은 지운다
-  await page.getByRole("button", { name: "내 영수증 보기" }).click();
+  await page.getByRole("button", { name: "내 기록 보기" }).click();
   await expect(page).toHaveURL(mine);
 });
 
-test("저장 전에는 시작 화면에 [내 영수증 보기]가 없다", async ({ page }) => {
+test("저장 전에는 시작 화면에 [내 기록 보기]가 없다", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByLabel("부를 이름")).toBeVisible();
-  await expect(page.getByRole("button", { name: "내 영수증 보기" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "내 기록 보기" })).toHaveCount(0);
 });
 
 test("T-38 인터넷이 끊기면 안내, 답은 그대로, 다시 연결하고 [다시 시도] → 저장", async ({ page, context }) => {
@@ -82,7 +82,7 @@ test("T-42 브라우저 저장이 막혀도 편지는 만들어지고, 기억하
   await answerAll(page, "하늘");
   await page.getByRole("button", { name: "영수증 뽑기" }).click();
   await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}/);
-  await expect(page.getByRole("article", { name: "하늘의 2026 영수증" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "하늘의 2026 기록" })).toBeVisible();
   await expect(page.getByText("이 브라우저에서는 내 결과를 기억하지 못해요. 링크를 꼭 저장해 두세요.")).toBeVisible();
   await context.close();
 });

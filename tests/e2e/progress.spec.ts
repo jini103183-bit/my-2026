@@ -59,7 +59,7 @@ test("T-10 [처음부터 쓰기]를 누르면 장 넘김 카드 1부터, 고른 
   await again.getByRole("button", { name: "처음부터 쓰기" }).click();
   await expect(again.getByText("하던 질문이 있어요.")).toHaveCount(0);
   await again.getByLabel("부를 이름").fill("하늘");
-  await again.getByRole("button", { name: "정산 시작하기" }).click();
+  await again.getByRole("button", { name: "시작하기" }).click();
   await expect(again.getByText("첫 번째 장")).toBeVisible();
   await again.getByRole("button", { name: "펼치기" }).click();
   await expect(again.getByRole("group").getByRole("button", { pressed: true })).toHaveCount(0);

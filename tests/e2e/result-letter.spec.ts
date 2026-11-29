@@ -5,7 +5,7 @@ const shots = "tests/e2e/__shots__";
 
 test("T-13 결과 영수증: 손님 하늘, 정산 완료 도장, 점원 한마디 네 문단, 'From. 나의 2026'", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  const letter = page.getByRole("article", { name: "하늘의 2026 영수증" });
+  const letter = page.getByRole("article", { name: "하늘의 2026 기록" });
   await expect(letter).toBeVisible();
   await expect(letter.getByText("하늘에게", { exact: true })).toBeVisible();
   await expect(letter.getByTestId("letter-paragraph")).toHaveCount(4);

@@ -18,10 +18,10 @@ async function haneulLetter(browser: Browser) {
   return { url, code: url.split("/r/")[1] };
 }
 
-test("T-20 남의 편지에서 [나도 정산하기] → 시작 화면에 '하늘이 보낸 질문이에요'", async ({ page, browser }) => {
+test("T-20 남의 편지에서 [나도 해 보기] → 시작 화면에 '하늘이 보낸 질문이에요'", async ({ page, browser }) => {
   const { url } = await haneulLetter(browser);
   await page.goto(url);
-  await page.getByRole("button", { name: "나도 정산하기" }).click();
+  await page.getByRole("button", { name: "나도 해 보기" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByText("하늘이 보낸 질문이에요")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -31,7 +31,7 @@ test("T-20 남의 편지에서 [나도 정산하기] → 시작 화면에 '하�
 test("T-21 초대받아 끝까지 쓰면 저장 응답의 pairedWith에 하늘이 들어간다", async ({ page, browser }) => {
   const { url, code } = await haneulLetter(browser);
   await page.goto(url);
-  await page.getByRole("button", { name: "나도 정산하기" }).click();
+  await page.getByRole("button", { name: "나도 해 보기" }).click();
   await expect(page.getByText("하늘이 보낸 질문이에요")).toBeVisible();
 
   await answerAll(page, "별");
@@ -40,7 +40,7 @@ test("T-21 초대받아 끝까지 쓰면 저장 응답의 pairedWith에 하늘�
   const body = await (await saved).json();
   expect(body.pairedWith).toEqual([code]);
   await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
-  await expect(page.getByRole("article", { name: "별의 2026 영수증" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "별의 2026 기록" })).toBeVisible();
 
   // 저장한 뒤에는 초대 안내가 사라진다
   await page.goto("/");

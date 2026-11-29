@@ -12,10 +12,10 @@ for (const [label, size] of [
     await page.goto("/");
     await expect(page).toHaveTitle(/나의 2026/);
     await expect(page.locator("html")).toHaveAttribute("lang", "ko");
-    await expect(page.getByRole("heading", { name: "올해의 나를 정산해요" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "올해의 나를 남겨요" })).toBeVisible();
     await expect(page.getByLabel("부를 이름")).toBeVisible();
-    await expect(page.getByLabel("부를 이름")).toHaveAttribute("placeholder", "예: 하늘");
-    await expect(page.getByRole("button", { name: "정산 시작하기" })).toBeVisible();
+    await expect(page.getByLabel("부를 이름")).toHaveAttribute("placeholder", "예: 김이름");
+    await expect(page.getByRole("button", { name: "시작하기" })).toBeVisible();
     const stats = page.getByTestId("stats");
     for (const [value, label] of [["25", "질문"], ["18분", "정도"], ["2명", "비교"]]) {
       await expect(stats.getByText(value, { exact: true })).toBeVisible();

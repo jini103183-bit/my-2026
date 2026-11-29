@@ -11,22 +11,22 @@ export default function StartPage() {
   return (
     <main className="flex flex-1 flex-col items-center text-center">
       <header className="flex w-full flex-col items-center gap-1">
-        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">RECEIPT</p>
-        <p className="text-sm font-bold">*** 나의 2026 상점 ***</p>
+        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">2026.12</p>
+        <p className="text-sm font-bold">*** 나의 2026 ***</p>
         <div className="receipt-dash mt-3 w-full" />
       </header>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-5 pt-10">
-        <p className="rounded-sm bg-[var(--point)] px-2 py-0.5 text-xs font-bold text-white">연말 정산 · 약 18분</p>
+        <p className="rounded-sm bg-[var(--point)] px-2 py-0.5 text-xs font-bold text-white">연말 질문 · 약 18분</p>
         <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight text-balance sm:text-4xl">
           올해의 나를
           <br />
-          정산해요
+          남겨요
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground">
           질문 25개에 고르기만 하면 돼요.
           <br />
-          다 끝나면 가까운 사람과 영수증을 나눠 보세요.
+          다 남기면 가까운 사람과 나눠 보세요.
         </p>
 
         <dl data-testid="stats" className="mt-2 flex gap-2">

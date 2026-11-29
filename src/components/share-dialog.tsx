@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { shareResult } from "@/lib/share";
 
-// 영수증 공유하기 안내 창 (docs/기능명세서.md F-11). 문구는 기능명세서 그대로.
+// 링크 보내기 안내 창 (docs/기능명세서.md F-11). 문구는 기능명세서 그대로.
 const MSG_COPIED = "링크를 복사했어요. 카톡에 붙여넣어 보내 주세요";
 const MSG_MANUAL = "아래 주소를 길게 눌러 복사해 주세요";
 
@@ -42,7 +42,7 @@ export function ShareDialog({ shareCode, nickname }: { shareCode: string; nickna
         onClick={openDialog}
         className="h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
       >
-        영수증 공유하기
+        링크 보내기
       </Button>
       <p role="status" className="min-h-4 text-center text-xs text-muted-foreground">
         {notice ?? ""}
@@ -52,7 +52,7 @@ export function ShareDialog({ shareCode, nickname }: { shareCode: string; nickna
         <DialogContent showCloseButton={false} className="gap-4 overflow-hidden rounded-lg p-0 sm:max-w-sm">
           <div aria-hidden="true" className="receipt-dash mx-6 mt-6" />
           <div className="flex flex-col gap-3 px-6 pb-6">
-            <DialogTitle className="text-lg font-extrabold">영수증 공유하기</DialogTitle>
+            <DialogTitle className="text-lg font-extrabold">링크 보내기</DialogTitle>
             <DialogDescription className="text-sm text-foreground">
               이 링크를 받은 사람은 내 답을 볼 수 있어요.
             </DialogDescription>
@@ -62,7 +62,7 @@ export function ShareDialog({ shareCode, nickname }: { shareCode: string; nickna
                   {MSG_MANUAL}
                 </p>
                 <input
-                  aria-label="영수증 주소"
+                  aria-label="기록 주소"
                   readOnly
                   value={url}
                   onFocus={(e) => e.currentTarget.select()}
@@ -78,7 +78,7 @@ export function ShareDialog({ shareCode, nickname }: { shareCode: string; nickna
                 취소
               </DialogClose>
               <Button type="button" onClick={send} disabled={busy} className="h-11 flex-1 rounded-lg font-bold">
-                공유하기
+                보내기
               </Button>
             </div>
           </div>

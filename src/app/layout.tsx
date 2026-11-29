@@ -13,7 +13,7 @@ const coding = Nanum_Gothic_Coding({
 
 export const metadata: Metadata = {
   title: "나의 2026",
-  description: "올해를 정산하고 내년을 그려 보는 연말 질문. 가까운 사람과 영수증을 나눠 보세요.",
+  description: "올해의 나를 남기고 내년을 그려 보는 연말 질문. 가까운 사람과 답을 나눠 보세요.",
 };
 
 export const viewport: Viewport = {

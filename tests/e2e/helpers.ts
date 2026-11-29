@@ -4,7 +4,7 @@ import { expect, type Browser, type Page } from "@playwright/test";
 export async function startLetter(page: Page, nickname = "별") {
   await page.goto("/");
   await page.getByLabel("부를 이름").fill(nickname);
-  await page.getByRole("button", { name: "정산 시작하기" }).click();
+  await page.getByRole("button", { name: "시작하기" }).click();
   await expect(page.getByText("첫 번째 장")).toBeVisible();
   await page.getByRole("button", { name: "펼치기" }).click();
   await expect(page.getByRole("heading", { name: "지나온 한 해를 한 단어로 말하면?" })).toBeVisible();
@@ -30,13 +30,13 @@ export async function answerAll(page: Page, nickname = "별", pick = 0) {
   await page.getByRole("group").getByRole("button").nth(pick).click();
 }
 
-/** 새 폰(브라우저)에서 편지를 끝까지 써서 저장한다. 그 폰과 영수증 주소를 돌려준다. */
+/** 새 폰(브라우저)에서 편지를 끝까지 써서 저장한다. 그 폰과 기록 주소를 돌려준다. */
 export async function writeLetter(browser: Browser, nickname: string, pick = 0, invitedFrom?: string) {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   if (invitedFrom) {
     await page.goto(invitedFrom);
-    await page.getByRole("button", { name: "나도 정산하기" }).click();
+    await page.getByRole("button", { name: "나도 해 보기" }).click();
     await expect(page.getByText(/보낸 질문이에요/)).toBeVisible();
   }
   await answerAll(page, nickname, pick);

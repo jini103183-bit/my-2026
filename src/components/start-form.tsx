@@ -11,7 +11,7 @@ import { josa } from "@/lib/josa";
 import { clearDraft, clearInvitedBy, loadDraft, loadInvitedBy, loadMine, saveDraft } from "@/lib/storage";
 
 // F-01 닉네임 입력하고 시작하기. 문구는 docs/기능명세서.md F-01 그대로.
-const HINT = "영수증에 손님 이름으로 찍혀요. 10자까지.";
+const HINT = "기록 맨 위에 찍혀요. 10자까지.";
 const MSG_EMPTY = "부를 이름을 적어 주세요";
 const MSG_TOO_LONG = "10자까지 적을 수 있어요";
 
@@ -32,10 +32,10 @@ export function StartForm() {
     setMineCode(loadMine()?.shareCode ?? null);
     // F-14: 편지를 지우고 돌아왔을 때 안내
     const deleted = new URLSearchParams(window.location.search).get("deleted");
-    if (deleted) setNotice(deleted === "already" ? "이미 지워진 영수증이에요" : "영수증을 지웠어요");
+    if (deleted) setNotice(deleted === "already" ? "이미 지워진 기록이에요" : "기록을 지웠어요");
   }, []);
 
-  // F-12: [나도 정산하기]로 왔으면 누가 보낸 질문인지 알려 준다. 그 편지가 없어졌으면 조용히 잊는다 (T-45).
+  // F-12: [나도 해 보기]로 왔으면 누가 보낸 질문인지 알려 준다. 그 편지가 없어졌으면 조용히 잊는다 (T-45).
   useEffect(() => {
     const code = loadInvitedBy();
     if (!code) return;
@@ -119,7 +119,7 @@ export function StartForm() {
       <Input
         id="nickname"
         name="nickname"
-        placeholder="예: 하늘"
+        placeholder="예: 김이름"
         autoComplete="off"
         value={value}
         aria-invalid={isError || undefined}
@@ -147,7 +147,7 @@ export function StartForm() {
         disabled={error === "EMPTY"}
         className="mt-2 h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
       >
-        정산 시작하기
+        시작하기
       </Button>
       {mineCode && (
         <Button
@@ -156,7 +156,7 @@ export function StartForm() {
           onClick={() => router.push(`/r/${mineCode}`)}
           className="h-12 w-full rounded-lg bg-white text-base font-bold"
         >
-          내 영수증 보기
+          내 기록 보기
         </Button>
       )}
     </form>

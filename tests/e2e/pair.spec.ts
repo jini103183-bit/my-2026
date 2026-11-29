@@ -6,7 +6,7 @@ const shots = "tests/e2e/__shots__";
 // 두 사람이 각각 편지를 끝까지 쓰는 긴 흐름
 test.describe.configure({ timeout: 120_000 });
 
-/** 새 폰(브라우저)에서 편지를 써서 저장한다. 그 폰과 영수증 주소를 돌려준다. */
+/** 새 폰(브라우저)에서 편지를 써서 저장한다. 그 폰과 기록 주소를 돌려준다. */
 async function writeLetter(browser: Browser, nickname: string): Promise<{ ctx: BrowserContext; url: string }> {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
@@ -27,7 +27,7 @@ test("T-22·T-28·T-27·T-54 내 편지가 있는 폰에서 남의 링크 → �
   const paired = page.waitForResponse((r) => r.url().endsWith("/api/pairs"));
   await page.goto(byeol.url);
   expect((await paired).status()).toBe(201);
-  await expect(page.getByRole("article", { name: "별의 2026 영수증" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "별의 2026 기록" })).toBeVisible();
   const box = page.getByRole("region", { name: "하늘 & 별" });
   await expect(box).toBeVisible();
   await expect(box.getByRole("list", { name: "🤝 둘 다 고른 것" }).getByRole("listitem")).toHaveCount(25); // 둘 다 첫 번째 선택지
@@ -43,10 +43,10 @@ test("T-22·T-28·T-27·T-54 내 편지가 있는 폰에서 남의 링크 → �
   expect(await res.json()).toEqual({ paired: true, alreadyPaired: true });
   await expect(page.getByRole("region", { name: "하늘 & 별" })).toHaveCount(1);
 
-  // T-27 ③-나에서 [내 영수증 보기] → 내 편지(③-가)
-  await page.getByRole("button", { name: "내 영수증 보기" }).click();
+  // T-27 ③-나에서 [내 기록 보기] → 내 편지(③-가)
+  await page.getByRole("button", { name: "내 기록 보기" }).click();
   await expect(page).toHaveURL(haneul.url);
-  await expect(page.getByRole("button", { name: "영수증 공유하기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "링크 보내기" })).toBeVisible();
 
   // T-54 결과가 없는 폰에서 하늘의 링크: 비교 상자도, 별의 답도 없다
   const stranger = await browser.newContext();
@@ -54,7 +54,7 @@ test("T-22·T-28·T-27·T-54 내 편지가 있는 폰에서 남의 링크 → �
   let pairCalls = 0;
   p3.on("request", (r) => r.url().endsWith("/api/pairs") && pairCalls++);
   await p3.goto(haneul.url);
-  await expect(p3.getByRole("button", { name: "나도 정산하기" })).toBeVisible();
+  await expect(p3.getByRole("button", { name: "나도 해 보기" })).toBeVisible();
   await expect(p3.getByRole("region", { name: /&/ })).toHaveCount(0);
   await expect(p3.getByText("별:")).toHaveCount(0);
   expect(pairCalls).toBe(0);
@@ -67,7 +67,7 @@ test("짝 만들기에 실패해도 남의 편지는 그대로 보이고 비교 
   const page = await haneul.ctx.newPage();
   await page.route("**/api/pairs", (route) => route.fulfill({ status: 500, body: "{}" }));
   await page.goto("/r/fake-byeol");
-  await expect(page.getByRole("article", { name: "별의 2026 영수증" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "별의 2026 기록" })).toBeVisible();
   await expect(page.getByText("비교를 불러오지 못했어요.")).toBeVisible();
   await haneul.ctx.close();
 });

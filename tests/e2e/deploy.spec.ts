@@ -7,9 +7,9 @@ const shots = "tests/e2e/__shots__/deploy";
 test.describe.configure({ mode: "serial", timeout: 180_000 });
 
 async function deleteMine(page: Page) {
-  await page.getByRole("button", { name: "내 영수증 지우기" }).click();
+  await page.getByRole("button", { name: "내 기록 지우기" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "지우기", exact: true }).click();
-  await expect(page.getByText("영수증을 지웠어요")).toBeVisible();
+  await expect(page.getByText("기록을 지웠어요")).toBeVisible();
 }
 
 for (const [label, size] of [
@@ -20,7 +20,7 @@ for (const [label, size] of [
   test(`T-29 시작 화면 ${label}px: 옆으로 밀리지 않음`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "올해의 나를 정산해요" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "올해의 나를 남겨요" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `${shots}/start-${label}.png`, fullPage: true });
   });
@@ -53,17 +53,17 @@ test("핵심 흐름: 하늘 저장 → 공유 창 → 별이 답장 → 서로�
   await h.getByRole("button", { name: "영수증 뽑기" }).click();
   await expect(h).toHaveURL(/\/r\/[a-z0-9]{12}$/);
   const haneulUrl = h.url();
-  await expect(h.getByRole("article", { name: "하늘의 2026 영수증" })).toBeVisible();
-  await h.getByRole("button", { name: "영수증 공유하기" }).click();
-  await expect(h.getByRole("dialog", { name: "영수증 공유하기" }).getByText(haneulUrl)).toBeVisible();
+  await expect(h.getByRole("article", { name: "하늘의 2026 기록" })).toBeVisible();
+  await h.getByRole("button", { name: "링크 보내기" }).click();
+  await expect(h.getByRole("dialog", { name: "링크 보내기" }).getByText(haneulUrl)).toBeVisible();
   await h.keyboard.press("Escape");
 
-  // 별: 하늘의 링크 → ③-다 → [나도 정산하기] → 저장
+  // 별: 하늘의 링크 → ③-다 → [나도 해 보기] → 저장
   const bctx = await browser.newContext();
   const b = await bctx.newPage();
   await b.goto(haneulUrl);
   await expect(b.getByRole("region", { name: "💬 하늘에게 물어봐 주세요" })).toBeVisible();
-  await b.getByRole("button", { name: "나도 정산하기" }).click();
+  await b.getByRole("button", { name: "나도 해 보기" }).click();
   await expect(b.getByText("하늘이 보낸 질문이에요")).toBeVisible();
   await answerAll(b, "별", 1);
   await b.getByRole("button", { name: "영수증 뽑기" }).click();
