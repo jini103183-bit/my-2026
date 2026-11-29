@@ -40,7 +40,7 @@ export function ShareDialog({ shareCode, nickname }: { shareCode: string; nickna
       <Button
         type="button"
         onClick={openDialog}
-        className="h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
+        className="h-13 w-full rounded-lg text-base font-bold"
       >
         함께 나누고 싶은 사람에게 보내기
       </Button>
@@ -74,7 +74,7 @@ export function ShareDialog({ shareCode, nickname }: { shareCode: string; nickna
             )}
             <p className="text-xs text-muted-foreground">결과는 만든 날로부터 30일 뒤 자동으로 지워져요</p>
             <div className="mt-1 flex gap-2">
-              <DialogClose render={<Button variant="outline" className="h-11 flex-1 rounded-lg bg-white font-bold" />}>
+              <DialogClose render={<Button variant="outline" className="h-11 flex-1 rounded-lg font-bold" />}>
                 취소
               </DialogClose>
               <Button type="button" onClick={send} disabled={busy} className="h-11 flex-1 rounded-lg font-bold">

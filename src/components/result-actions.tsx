@@ -10,6 +10,7 @@ import { TalkBox } from "@/components/talk-box";
 import { Button } from "@/components/ui/button";
 import { createPair, getComparisons, getResult } from "@/lib/api-client";
 import type { ResultView } from "@/lib/result-view";
+import type { PromptTheme } from "@/lib/prompt";
 import { loadMine, saveInvitedBy } from "@/lib/storage";
 import { decideView, type ResultViewKind } from "@/lib/view";
 
@@ -24,7 +25,7 @@ export function ResultActions({
   shareCode,
   nickname,
   talk,
-  prompt,
+  prompts,
   compare,
   letter,
   rest,
@@ -33,7 +34,7 @@ export function ResultActions({
   shareCode: string;
   nickname: string;
   talk: string[];
-  prompt: string;
+  prompts: Record<PromptTheme, string>;
   /** ③-가에서 보여줄 비교 상자 (없으면 빈 안내). 16단계에서 실제 비교 목록으로 바뀐다. */
   compare: ReactNode | null;
   /** 내가 볼 때(나에게 보내는 말)와 남이 볼 때(고른 답 목록) 다르게 보이는 영수증 */
@@ -86,7 +87,7 @@ export function ResultActions({
   return (
     <>
       {view === "mine" ? letter.mine : view ? letter.other : null}
-      {view === "mine" && <AiPromptButton prompt={prompt} />}
+      {view === "mine" && <AiPromptButton prompts={prompts} />}
       {view && (
         <TalkBox title={view === "mine" ? "💬 이런 이야기를 함께 나눠 봐요" : `💬 ${nickname}에게 물어봐 주세요`} questions={talk} />
       )}
@@ -111,7 +112,7 @@ export function ResultActions({
           type="button"
           variant="outline"
           onClick={() => router.push(`/r/${myCode}`)}
-          className="h-13 w-full rounded-lg bg-white text-base font-bold"
+          className="h-13 w-full rounded-lg text-base font-bold"
         >
           내 기록 보기
         </Button>
@@ -124,7 +125,7 @@ export function ResultActions({
             saveInvitedBy(shareCode);
             router.push("/");
           }}
-          className="h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
+          className="h-13 w-full rounded-lg text-base font-bold"
         >
           나도 해 보기
         </Button>

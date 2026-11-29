@@ -49,7 +49,7 @@ test("T-13 영수증 품목: 25개 질문의 답이 장별로 순서대로, 한�
   const items = page.getByTestId("receipt-items").getByRole("listitem");
   await expect(items).toHaveCount(25);
   await expect(items.first()).toContainText("01");
-  await expect(items.first()).toContainText("올해를 한 단어로 말하면");
+  await expect(items.first()).toContainText("2026년을 한 단어로 표현하면");
   await expect(items.first()).toContainText("성장, 롤러코스터");
   await expect(items.nth(11)).toContainText("“제주 한 달 살기!”");
   await expect(items.nth(19)).toContainText("내년에도 함께할 사람에게 하고 싶은 말");

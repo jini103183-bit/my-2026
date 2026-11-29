@@ -27,7 +27,7 @@ export function ChapterCard({ part, onOpen }: { part: Part; onOpen: () => void }
       <Button
         type="button"
         onClick={onOpen}
-        className="h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
+        className="h-13 w-full rounded-lg text-base font-bold"
       >
         펼치기
       </Button>

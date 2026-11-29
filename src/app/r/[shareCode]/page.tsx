@@ -6,7 +6,7 @@ import { ResultActions } from "@/components/result-actions";
 import { getDb } from "@/db/client";
 import { fakeResult } from "@/lib/fake-results";
 import { buildLetter } from "@/lib/letter";
-import { buildPrompt } from "@/lib/prompt";
+import { buildPrompts } from "@/lib/prompt";
 import { pickTalkQuestions } from "@/lib/talk";
 import { SHARE_CODE_RE } from "@/server/handlers/get-result";
 import { getResult } from "@/server/results";
@@ -40,7 +40,7 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
         shareCode={result.shareCode}
         nickname={result.nickname}
         talk={pickTalkQuestions(result)}
-        prompt={buildPrompt(result)}
+        prompts={buildPrompts(result)}
         compare={other ? <CompareBox a={result} b={other} /> : null}
         letter={{
           mine: <Letter result={result} letter={buildLetter(result)} view="mine" />,

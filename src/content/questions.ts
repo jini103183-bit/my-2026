@@ -26,8 +26,8 @@ export const QUESTIONS: Question[] = [
     "key": "y01_word",
     "part": "year",
     "kind": "word",
-    "title": "지나온 한 해를 한 단어로 말하면?",
-    "promptLabel": "올해를 한 단어로 말하면",
+    "title": "2026년을 한 단어로 표현한다면?",
+    "promptLabel": "2026년을 한 단어로 표현하면",
     "choices": [
       {
         "key": "c01",
@@ -871,8 +871,8 @@ export const QUESTIONS: Question[] = [
     "key": "y10_sentence",
     "part": "year",
     "kind": "option",
-    "title": "한 문장으로 끝낸다면?",
-    "promptLabel": "올해를 한 문장으로",
+    "title": "2026년을 한 문장으로 끝낸다면?",
+    "promptLabel": "2026년을 한 문장으로",
     "choices": [
       {
         "key": "c01",
@@ -1669,8 +1669,8 @@ export const QUESTIONS: Question[] = [
     "key": "n19_season",
     "part": "next",
     "kind": "word",
-    "title": "계절로 말하면?",
-    "promptLabel": "내년을 계절로 말하면",
+    "title": "2027년에 기다려지는 순간은?",
+    "promptLabel": "2027년에 기다려지는 순간",
     "choices": [
       {
         "key": "c01",
@@ -1769,8 +1769,8 @@ export const QUESTIONS: Question[] = [
         "label": "새해 첫날"
       }
     ],
-    "talk": "왜 그 계절이야?",
-    "commentTemplate": "너의 내년은 {단어} 같기를."
+    "talk": "왜 그 순간이 기다려져?",
+    "commentTemplate": "2027년의 {단어}, 그 순간이 너에게 꼭 오기를."
   },
   {
     "key": "n20_message",

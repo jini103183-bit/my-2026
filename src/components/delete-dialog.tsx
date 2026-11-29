@@ -66,7 +66,7 @@ export function DeleteDialog() {
               </p>
             )}
             <div className="mt-1 flex gap-2">
-              <AlertDialogCancel className="h-11 flex-1 rounded-lg bg-white font-bold">취소</AlertDialogCancel>
+              <AlertDialogCancel className="h-11 flex-1 rounded-lg font-bold">취소</AlertDialogCancel>
               <AlertDialogAction
                 type="button"
                 disabled={busy}

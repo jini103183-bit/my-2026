@@ -83,7 +83,7 @@ test("T-80 11번에서 [이전] → 장 넘김 카드 2가 아니라 10번, 고�
   await page.getByRole("button", { name: "펼치기" }).click();
   await page.getByRole("button", { name: "이전" }).click();
   await expect(page.getByText("올해 · 10 / 10")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "한 문장으로 끝낸다면?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "2026년을 한 문장으로 끝낸다면?" })).toBeVisible();
   await expect(page.getByRole("group").getByRole("button", { pressed: true })).toHaveCount(1);
 });
 

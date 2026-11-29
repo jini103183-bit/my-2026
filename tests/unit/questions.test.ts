@@ -58,8 +58,8 @@ describe("질문 25개 콘텐츠 (질문_초안.md)", () => {
     for (const q of QUESTIONS) expect(q.title).not.toMatch(/올해|내년/);
   });
 
-  test("첫 질문은 '지나온 한 해를 한 단어로 말하면?', 마지막은 '함께할 사람에게 하고 싶은 말은?'", () => {
-    expect(QUESTIONS[0].title).toBe("지나온 한 해를 한 단어로 말하면?");
+  test("첫 질문은 '2026년을 한 단어로 표현한다면?', 마지막은 '함께할 사람에게 하고 싶은 말은?'", () => {
+    expect(QUESTIONS[0].title.replace(/ /g, " ")).toBe("2026년을 한 단어로 표현한다면?");
     expect(QUESTIONS[19].title).toBe("함께할 사람에게 하고 싶은 말은?");
     expect(QUESTIONS[24].title).toBe("나를 지키는 단어 하나는?");
   });

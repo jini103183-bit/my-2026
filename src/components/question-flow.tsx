@@ -155,7 +155,7 @@ export function QuestionFlow() {
               type="button"
               variant="outline"
               onClick={() => go(prevStep(draft.step))}
-              className="h-13 rounded-lg bg-white px-6 text-base font-bold"
+              className="h-13 rounded-lg px-6 text-base font-bold"
             >
               이전
             </Button>
@@ -164,7 +164,7 @@ export function QuestionFlow() {
             type="button"
             disabled={saving || !canGoNext(draft)}
             onClick={() => (isLast ? finish() : go(nextStep(draft.step)))}
-            className="h-13 flex-1 rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
+            className="h-13 flex-1 rounded-lg text-base font-bold"
           >
             {!isLast ? "다음" : saving ? "영수증을 뽑고 있어요…" : saveError ? "다시 시도" : "영수증 뽑기"}
           </Button>

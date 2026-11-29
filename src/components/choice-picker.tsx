@@ -26,7 +26,7 @@ export function ChoicePicker({
       <div
         role="group"
         aria-label={label}
-        className={kind === "word" ? "flex flex-wrap justify-center gap-2" : "flex w-full flex-col gap-2"}
+        className={kind === "word" ? "flex flex-wrap justify-center gap-x-2 gap-y-3" : "flex w-full flex-col gap-3"}
       >
         {choices.map((c) => {
           const on = selected.includes(c.key);
@@ -37,11 +37,9 @@ export function ChoicePicker({
               aria-pressed={on}
               onClick={() => onToggle(c.key)}
               className={cn(
-                "rounded-md border-[1.5px] text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "key-light rounded-lg text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                 kind === "word" ? "px-3 py-1.5" : "w-full px-4 py-2.5 text-[15px]",
-                on
-                  ? "border-[var(--point)] bg-[var(--point-soft)] font-bold text-foreground"
-                  : "border-border bg-white text-foreground hover:border-foreground/50",
+                on && "font-bold",
               )}
             >
               {c.label}

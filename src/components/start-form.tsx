@@ -96,7 +96,7 @@ export function StartForm() {
               clearDraft();
               setHasDraft(false);
             }}
-            className="h-11 flex-1 rounded-lg bg-white font-bold"
+            className="h-11 flex-1 rounded-lg font-bold"
           >
             처음부터 쓰기
           </Button>
@@ -145,7 +145,7 @@ export function StartForm() {
       <Button
         type="submit"
         disabled={error === "EMPTY"}
-        className="mt-2 h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
+        className="mt-2 h-13 w-full rounded-lg text-base font-bold"
       >
         시작하기
       </Button>
@@ -154,7 +154,7 @@ export function StartForm() {
           type="button"
           variant="outline"
           onClick={() => router.push(`/r/${mineCode}`)}
-          className="h-12 w-full rounded-lg bg-white text-base font-bold"
+          className="h-12 w-full rounded-lg text-base font-bold"
         >
           내 기록 보기
         </Button>
