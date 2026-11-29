@@ -29,7 +29,7 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
   const other = typeof compare === "string" ? fakeResult(compare) : null;
 
   return (
-    <main className="flex flex-1 flex-col gap-6">
+    <main className="flex flex-1 flex-col gap-8">
       {remember === "no" && (
         <p role="alert" className="rounded-md border border-destructive/40 bg-white p-3 text-center text-xs text-destructive">
           이 브라우저에서는 내 결과를 기억하지 못해요. 링크를 꼭 저장해 두세요.

@@ -4,6 +4,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* 행간을 넉넉하게 (docs/디자인.md 0항) */
+@theme {
+  --text-xs--line-height: 1.7;
+  --text-sm--line-height: 1.75;
+  --text-base--line-height: 1.75;
+  --text-lg--line-height: 1.6;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -182,4 +190,11 @@
     var(--ink) 12px 13px,
     transparent 13px 17px
   );
+}
+
+/* 영어 제목: 도트 프린터 글씨 */
+@utility dot-print {
+  font-family: var(--font-dot), monospace;
+  font-weight: 900;
+  letter-spacing: 0.04em;
 }

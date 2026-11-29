@@ -29,7 +29,7 @@ test("T-18 [취소]를 누르면 창이 닫히고 결과 화면에 그대로", a
   const dialog = await openDialog(page);
   await dialog.getByRole("button", { name: "취소" }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByText("From. 나의 2026")).toBeVisible();
+  await expect(page.getByText("FROM. MY 2026")).toBeVisible();
 });
 
 test("T-18 바깥을 누르거나 Esc를 눌러도 닫힌다", async ({ page }) => {

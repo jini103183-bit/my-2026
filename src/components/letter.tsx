@@ -8,6 +8,7 @@ import { resolveAnswers, type ResultView } from "@/lib/result-view";
 // 머리(날짜·이름) → 품목(고른 답 25개, 한마디는 메모) → 올해의 한 단어 + 웃는 얼굴 도장 → 나에게 보내는 말(형광펜) → 바코드
 
 const PARTS: Part[] = ["year", "next", "me"];
+const PART_EN: Record<Part, string> = { year: "THIS YEAR", next: "NEXT YEAR", me: "WHO I AM" };
 
 function escapeRegExp(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -79,7 +80,7 @@ function SmileStamp() {
       aria-hidden="true"
       viewBox="-0.5 -0.5 12 12"
       shapeRendering="crispEdges"
-      className="absolute top-8 left-4 h-[72px] w-[72px] text-[var(--point)] opacity-85 mix-blend-multiply"
+      className="absolute top-10 left-4 h-[72px] w-[72px] text-[var(--point)] opacity-85 mix-blend-multiply"
     >
       {cells.map(([x, y]) => (
         <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="currentColor" />
@@ -93,24 +94,24 @@ export function Letter({ result, letter }: { result: ResultView; letter: LetterD
   const first = answers.get(QUESTIONS[0].key);
   let no = 0;
   return (
-    <article aria-label={`${letter.to}의 2026 기록`} className="flex flex-col gap-4 text-left text-sm">
-      <header className="flex flex-col items-center gap-1 text-center">
-        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">2026.12</p>
-        <p className="text-xl font-bold">나의 2026</p>
+    <article aria-label={`${letter.to}의 2026 기록`} className="flex flex-col gap-6 text-left text-sm">
+      <header className="flex flex-col items-center gap-1.5 text-center">
+        <p className="dot-print text-xs tracking-[0.3em] text-muted-foreground">2026.12</p>
+        <p className="dot-print text-2xl">MY 2026</p>
         <p className="text-xs text-muted-foreground">올해를 남긴 기록</p>
       </header>
 
       <div className="receipt-dash" />
-      <div className="flex flex-col gap-1 text-xs">
-        <Row left="일시" right={stampOf(result.createdAt)} />
-        <Row left="이름" right={<span className="text-base font-bold">{letter.to}</span>} />
+      <div className="flex flex-col gap-2 text-xs">
+        <Row left={<span className="dot-print text-sm text-muted-foreground">DATE</span>} right={stampOf(result.createdAt)} />
+        <Row left={<span className="dot-print text-sm text-muted-foreground">NAME</span>} right={<span className="text-base font-bold">{letter.to}</span>} />
       </div>
       <div className="receipt-dash" />
 
       {PARTS.map((part) => (
-        <section key={part} aria-label={CHAPTERS[part].title} className="flex flex-col gap-2.5">
-          <h3 className="text-xs font-bold text-[var(--point)]">[{CHAPTERS[part].title}]</h3>
-          <ol data-testid="receipt-items" className="flex flex-col gap-2.5">
+        <section key={part} aria-label={CHAPTERS[part].title} className="flex flex-col gap-3.5">
+          <h3 className="dot-print text-sm text-[var(--point)]">[ {PART_EN[part]} ]</h3>
+          <ol data-testid="receipt-items" className="flex flex-col gap-4">
             {QUESTIONS.filter((q) => q.part === part).map((q) => {
               no++;
               const a = answers.get(q.key);
@@ -134,20 +135,18 @@ export function Letter({ result, letter }: { result: ResultView; letter: LetterD
       ))}
 
       <div className="receipt-dash" />
-      <div className="relative min-h-32">
-        <Row
-          left={<span className="font-bold">올해의 한 단어</span>}
-          right={<span className="text-xl font-bold text-[var(--point)]">{first ? first.choices.map((c) => c.label).join(" + ") : "—"}</span>}
-        />
+      <div className="relative min-h-36">
+        <p className="dot-print text-base">WORD OF THE YEAR</p>
+        <p className="mt-1 text-right text-xl font-bold text-[var(--point)]">{first ? first.choices.map((c) => c.label).join(" + ") : "—"}</p>
         <SmileStamp />
       </div>
       <div className="receipt-dash" />
 
-      <section aria-label="나에게 보내는 말" className="flex flex-col gap-3">
-        <h3 className="text-xs font-bold text-[var(--point)]">[나에게 보내는 말]</h3>
+      <section aria-label="나에게 보내는 말" className="flex flex-col gap-4">
+        <h3 className="dot-print text-sm text-[var(--point)]">[ TO ME ]</h3>
         <p className="text-base font-bold">{letter.to}에게</p>
         {letter.paragraphs.map((p, i) => (
-          <p key={i} data-testid="letter-paragraph" className="leading-[1.9]">
+          <p key={i} data-testid="letter-paragraph" className="leading-[2]">
             {p.map((s, j) => (
               <Fragment key={s.questionKey}>
                 {j > 0 && " "}
@@ -159,10 +158,10 @@ export function Letter({ result, letter }: { result: ResultView; letter: LetterD
       </section>
 
       <div className="receipt-dash" />
-      <footer className="flex flex-col items-center gap-2 pt-1 text-center">
+      <footer className="flex flex-col items-center gap-2.5 pt-1 text-center">
         <div className="barcode w-full max-w-64" aria-hidden="true" />
         <p className="text-[11px] tracking-widest">#{result.shareCode}#</p>
-        <p className="text-xs font-bold">From. {letter.from}</p>
+        <p className="dot-print text-base">FROM. MY 2026</p>
       </footer>
     </article>
   );

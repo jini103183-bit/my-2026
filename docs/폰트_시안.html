@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>나의 2026 — 폰트 시안 (반영 전 미리보기)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Doto:wght@700;900&family=VT323&family=Nanum+Gothic+Coding:wght@400;700&display=swap" />
+<style>
+  :root { --paper:#fff; --sky:#9dd6e6; --ink:#1f2a44; --soft:#7a8499; --point:#4590ba; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: "Nanum Gothic Coding", monospace; color: var(--ink); padding: 28px 16px 60px;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.9) 1.2px, transparent 1.6px) 0 0/46px 46px,
+      radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1.4px) 23px 31px/73px 73px,
+      linear-gradient(180deg, #cfe7f2, #e3f0f6 45%, #f6fbfd);
+    min-height: 100vh;
+  }
+  h1.page { font-size: 18px; text-align: center; margin-bottom: 6px; }
+  p.page { font-size: 13px; text-align: center; color: var(--soft); margin-bottom: 24px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start; }
+  .col { width: 340px; }
+  .label { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .desc { font-size: 12px; color: var(--soft); margin-bottom: 12px; line-height: 1.6; min-height: 58px; }
+  .receipt { filter: drop-shadow(0 8px 18px rgba(69,144,186,.18)); }
+  .edge { height: 10px; background:
+      linear-gradient(135deg, var(--paper) 5px, transparent 0) 0 0/10px 10px repeat-x,
+      linear-gradient(-135deg, var(--paper) 5px, transparent 0) 0 0/10px 10px repeat-x; }
+  .edge.top { transform: rotate(180deg); }
+  .body { background: var(--paper); padding: 18px 22px 24px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+  .dash { border-top: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent); }
+  .eq { border-top: 3px double color-mix(in srgb, var(--ink) 55%, transparent); }
+  .center { text-align: center; }
+  .small { font-size: 11px; color: var(--soft); letter-spacing: .2em; }
+  .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .head { font-size: 11px; color: var(--point); font-weight: 700; }
+  .item { display: grid; grid-template-columns: 2.4ch 1fr; gap: 0 8px; }
+  .item .q { font-size: 11px; color: var(--soft); }
+  .item .a { text-align: right; font-weight: 700; }
+  .lead { display: flex; gap: 6px; align-items: baseline; }
+  .lead .dots { flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 40%, transparent); transform: translateY(-4px); }
+  mark { background: linear-gradient(transparent 55%, var(--sky) 55%); font-weight: 700; color: inherit; padding: 0 2px; }
+  .btn { margin-top: 6px; height: 46px; border-radius: 8px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; box-shadow: 3px 3px 0 var(--point); }
+  .stampwrap { position: relative; min-height: 96px; }
+  .stampwrap svg { position: absolute; top: 30px; left: 10px; width: 60px; height: 60px; color: var(--point); opacity: .85; }
+  .barcode { height: 38px; width: 220px; margin: 0 auto; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 17px); }
+
+  /* A: 한글까지 픽셀 (갈무리) */
+  .A, .A .body { font-family: "Galmuri11", monospace; }
+  .A .title { font-family: "Galmuri11"; font-weight: 700; font-size: 30px; line-height: 1.25; }
+  .A .brand { font-size: 18px; font-weight: 700; }
+  /* B: 영어 제목 도트 매트릭스(영수증 프린터) + 한글 코딩 글꼴 */
+  .B .en { font-family: "Doto", monospace; font-weight: 900; }
+  .B .title { font-size: 40px; line-height: 1; letter-spacing: .02em; }
+  .B .brand { font-size: 26px; }
+  .B .head.en, .B .en.small { font-weight: 900; font-size: 14px; letter-spacing: .08em; }
+  /* C: 영어 제목 타자기 + 한글 코딩 글꼴 */
+  .C .en { font-family: "Special Elite", "Courier Prime", monospace; }
+  .C .title { font-size: 36px; line-height: 1.1; }
+  .C .brand { font-size: 24px; }
+  .C .head.en { font-size: 13px; font-weight: 400; letter-spacing: .05em; }
+  .C .body .typed { font-family: "Courier Prime", monospace; }
+</style>
+</head>
+<body>
+<h1 class="page">폰트 시안 3가지 — 아직 반영 전이에요</h1>
+<p class="page">색·모양은 지금 그대로, 글꼴만 바꿔 본 미리보기 (가짜 데이터: 김이름)</p>
+
+<div class="grid">
+  <!-- A -->
+  <div class="col">
+    <p class="label">A. 한글까지 픽셀 글꼴 (갈무리)</p>
+    <p class="desc">첫 번째 레퍼런스처럼 한글도 네모난 픽셀로 찍혀요. 제목은 한글 그대로. 레트로 영수증 느낌이 가장 강해요.</p>
+    <div class="receipt A">
+      <div class="edge top"></div>
+      <div class="body">
+        <div class="center"><p class="small">2026.12</p><p class="brand">❄ 나의 2026 ❄</p></div>
+        <div class="eq"></div>
+        <p class="title center">올해의 나를<br />남겨요</p>
+        <div class="dash"></div>
+        <div class="row"><span>일시</span><span>2026.12.20 21:14</span></div>
+        <div class="row"><span>이름</span><b>김이름</b></div>
+        <div class="dash"></div>
+        <p class="head">[올해의 나]</p>
+        <div class="item"><span class="q">01</span><div><p class="q">올해를 한 단어로 말하면</p><p class="a">성장, 롤러코스터</p></div></div>
+        <div class="item"><span class="q">02</span><div><p class="q">올해 가장 많이 한 말</p><p class="a">일단 해보자</p></div></div>
+        <div class="dash"></div>
+        <div class="stampwrap"><div class="row"><b>올해의 한 단어</b><b style="color:var(--point);font-size:18px">성장 + 롤러코스터</b></div><svg viewBox="-0.5 -0.5 12 12" shape-rendering="crispEdges"><use href="#smile"/></svg></div>
+        <div class="dash"></div>
+        <p class="head">[나에게 보내는 말]</p>
+        <p style="line-height:1.9">올해를 <mark>성장</mark>과 <mark>롤러코스터</mark>로 기억하는 너는, 누구보다 진하게 한 해를 지나왔어.</p>
+        <div class="dash"></div>
+        <div class="barcode"></div>
+        <p class="center" style="font-weight:700">From. 나의 2026</p>
+        <div class="btn">시작하기</div>
+      </div>
+      <div class="edge"></div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="col">
+    <p class="label">B. 영어 제목 + 도트 프린터 글꼴</p>
+    <p class="desc">두 번째 레퍼런스(bitMatrix)처럼 점으로 찍힌 영수증 프린터 글씨. 제목·머리말만 영어, 질문과 답은 한글 코딩 글꼴.</p>
+    <div class="receipt B">
+      <div class="edge top"></div>
+      <div class="body">
+        <div class="center"><p class="small en">2026.12</p><p class="brand en">MY 2026</p></div>
+        <div class="eq"></div>
+        <p class="title center en">LEAVE<br />YOUR 2026</p>
+        <p class="center" style="color:var(--soft)">올해의 나를 남겨요</p>
+        <div class="dash"></div>
+        <div class="row"><span class="en small" style="letter-spacing:.05em">DATE</span><span>2026.12.20 21:14</span></div>
+        <div class="row"><span class="en small" style="letter-spacing:.05em">NAME</span><b>김이름</b></div>
+        <div class="dash"></div>
+        <p class="head en">[ THIS YEAR ]</p>
+        <div class="item"><span class="q">01</span><div><p class="q">올해를 한 단어로 말하면</p><p class="a">성장, 롤러코스터</p></div></div>
+        <div class="item"><span class="q">02</span><div><p class="q">올해 가장 많이 한 말</p><p class="a">일단 해보자</p></div></div>
+        <div class="dash"></div>
+        <div class="stampwrap"><div class="row"><b class="en" style="font-size:16px">WORD OF THE YEAR</b></div><p style="text-align:right;color:var(--point);font-weight:700;font-size:18px">성장 + 롤러코스터</p><svg viewBox="-0.5 -0.5 12 12" shape-rendering="crispEdges"><use href="#smile"/></svg></div>
+        <div class="dash"></div>
+        <p class="head en">[ TO ME ]</p>
+        <p style="line-height:1.9">올해를 <mark>성장</mark>과 <mark>롤러코스터</mark>로 기억하는 너는, 누구보다 진하게 한 해를 지나왔어.</p>
+        <div class="dash"></div>
+        <div class="barcode"></div>
+        <p class="center en" style="font-size:16px">FROM. MY 2026</p>
+        <div class="btn">시작하기</div>
+      </div>
+      <div class="edge"></div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="col">
+    <p class="label">C. 영어 제목 + 옛날 타자기 글꼴</p>
+    <p class="desc">타자기로 한 자씩 친 듯 잉크가 번진 글씨. 제목·머리말·숫자는 영어 타자기, 질문과 답은 한글 코딩 글꼴. 가장 감성적이에요.</p>
+    <div class="receipt C">
+      <div class="edge top"></div>
+      <div class="body">
+        <div class="center"><p class="small typed">2026.12</p><p class="brand en">My 2026</p><p class="en" style="font-size:12px;color:var(--soft)">a little record of the year</p></div>
+        <div class="eq"></div>
+        <p class="title center en">Leave your<br />2026</p>
+        <p class="center" style="color:var(--soft)">올해의 나를 남겨요</p>
+        <div class="dash"></div>
+        <div class="lead"><span class="en">Date</span><span class="dots"></span><span class="typed">2026.12.20 21:14</span></div>
+        <div class="lead"><span class="en">Name</span><span class="dots"></span><b>김이름</b></div>
+        <div class="dash"></div>
+        <p class="head en">[ This year ]</p>
+        <div class="item"><span class="q typed">01</span><div><p class="q">올해를 한 단어로 말하면</p><p class="a">성장, 롤러코스터</p></div></div>
+        <div class="item"><span class="q typed">02</span><div><p class="q">올해 가장 많이 한 말</p><p class="a">일단 해보자</p></div></div>
+        <div class="dash"></div>
+        <div class="stampwrap"><div class="row"><span class="en" style="font-size:16px">Word of the year</span></div><p style="text-align:right;color:var(--point);font-weight:700;font-size:18px">성장 + 롤러코스터</p><svg viewBox="-0.5 -0.5 12 12" shape-rendering="crispEdges"><use href="#smile"/></svg></div>
+        <div class="dash"></div>
+        <p class="head en">[ To me ]</p>
+        <p style="line-height:1.9">올해를 <mark>성장</mark>과 <mark>롤러코스터</mark>로 기억하는 너는, 누구보다 진하게 한 해를 지나왔어.</p>
+        <div class="dash"></div>
+        <div class="barcode"></div>
+        <p class="center en" style="font-size:16px">From. My 2026</p>
+        <div class="btn">시작하기</div>
+      </div>
+      <div class="edge"></div>
+    </div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="smile" fill="currentColor"></g>
+  </defs>
+</svg>
+<script>
+  const SMILE = ["...XXXXX...", ".XXXXXXXXX.", ".XXXXXXXXX.", "XXX.XXX.XXX", "XXX.XXX.XXX", "XXXXXXXXXXX", "X.XXXXXXX.X", "XX.XXXXX.XX", ".XX.....XX.", ".XXXXXXXXX.", "...XXXXX..."];
+  const WORN = new Set(["0,3", "9,9", "5,0", "10,6", "2,9"]);
+  const g = document.getElementById("smile");
+  SMILE.forEach((row, y) => [...row].forEach((c, x) => {
+    if (c !== "X" || WORN.has(`${y},${x}`)) return;
+    const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", 1); r.setAttribute("height", 1);
+    g.appendChild(r);
+  }));
+</script>
+</body>
+</html>

@@ -3,14 +3,14 @@ import { asOwnerOf } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
-test("T-13 결과 영수증: 손님 하늘, 정산 완료 도장, 점원 한마디 네 문단, 'From. 나의 2026'", async ({ page }) => {
+test("T-13 결과 영수증: 이름 하늘, 웃는 얼굴 도장, 나에게 보내는 말 네 문단, 'FROM. MY 2026'", async ({ page }) => {
   await page.goto("/r/fake-haneul");
   const letter = page.getByRole("article", { name: "하늘의 2026 기록" });
   await expect(letter).toBeVisible();
   await expect(letter.getByText("하늘에게", { exact: true })).toBeVisible();
   await expect(letter.getByTestId("letter-paragraph")).toHaveCount(4);
   await expect(letter.getByText("성장 + 롤러코스터")).toBeVisible(); // TOTAL
-  await expect(letter.getByText("From. 나의 2026")).toBeVisible();
+  await expect(letter.getByText("FROM. MY 2026")).toBeVisible();
   await expect(letter.getByTestId("stamp")).toBeVisible();
   await expect(letter).toContainText("올해를 성장과 롤러코스터로 기억하는 너는");
   await expect(letter).toContainText("일단 해 본 덕분에 올해의 이야기가 많아졌어.");
@@ -71,7 +71,7 @@ test("결과 화면을 열 때 콘솔 오류·경고가 없다", async ({ page }
   });
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
   await page.goto("/r/fake-haneul");
-  await expect(page.getByText("From. 나의 2026")).toBeVisible();
+  await expect(page.getByText("FROM. MY 2026")).toBeVisible();
   await page.waitForTimeout(1000);
   expect(problems).toEqual([]);
 });

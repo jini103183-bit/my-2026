@@ -17,7 +17,7 @@ test("T-11·T-51 20번까지 답하고 [영수증 뽑기] → 저장 중 안내 
 
   await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
   await expect(page.getByRole("article", { name: "하늘의 2026 기록" })).toBeVisible();
-  await expect(page.getByText("From. 나의 2026")).toBeVisible();
+  await expect(page.getByText("FROM. MY 2026")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${shots}/t11-saved-390.png` });
 });

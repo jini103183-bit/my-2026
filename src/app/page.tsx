@@ -10,28 +10,31 @@ const STATS = [
 export default function StartPage() {
   return (
     <main className="flex flex-1 flex-col items-center text-center">
-      <header className="flex w-full flex-col items-center gap-1">
-        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">2026.12</p>
-        <p className="text-sm font-bold">❄ 나의 2026 ❄</p>
-        <div className="receipt-dash mt-3 w-full" />
+      <header className="flex w-full flex-col items-center gap-1.5">
+        <p className="dot-print text-xs tracking-[0.3em] text-muted-foreground">2026.12</p>
+        <p className="dot-print text-xl">❄ MY 2026 ❄</p>
+        <div className="mt-3 w-full border-t-[3px] border-double border-foreground/50" />
       </header>
 
-      <div className="flex flex-1 flex-col items-center justify-center gap-5 pt-10">
-        <p className="rounded-sm bg-[var(--point)] px-2 py-0.5 text-xs font-bold text-white">연말 질문 · 약 18분</p>
-        <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight text-balance sm:text-4xl">
-          올해의 나를
-          <br />
-          남겨요
+      <div className="flex flex-1 flex-col items-center justify-center gap-6 pt-12">
+        <p className="rounded-sm bg-[var(--point)] px-2.5 py-0.5 text-xs font-bold text-white">연말 질문 · 약 18분</p>
+        <h1 className="flex flex-col items-center gap-3">
+          <span className="dot-print text-[1.9rem] leading-[1.15] sm:text-[2.25rem]">
+            LEAVE
+            <br />
+            YOUR 2026
+          </span>
+          <span className="text-base font-bold">올해의 나를 남겨요</span>
         </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-[1.9] text-muted-foreground">
           질문 25개에 고르기만 하면 돼요.
           <br />
           다 남기면 가까운 사람과 나눠 보세요.
         </p>
 
-        <dl data-testid="stats" className="mt-2 flex gap-2">
+        <dl data-testid="stats" className="mt-3 flex gap-2.5">
           {STATS.map((s) => (
-            <div key={s.label} className="flex min-w-16 flex-col-reverse rounded-md border border-dashed border-foreground/40 px-3 py-2">
+            <div key={s.label} className="flex min-w-16 flex-col-reverse rounded-md border border-dashed border-foreground/40 px-3.5 py-2.5">
               <dt className="text-[11px] text-muted-foreground">{s.label}</dt>
               <dd className="text-lg font-bold tabular-nums">{s.value}</dd>
             </div>

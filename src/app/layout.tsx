@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Nanum_Gothic_Coding } from "next/font/google";
+import { Doto, Nanum_Gothic_Coding } from "next/font/google";
 import { ReceiptPaper } from "@/components/receipt-paper";
 import "./globals.css";
 
@@ -8,6 +8,14 @@ const coding = Nanum_Gothic_Coding({
   weight: ["400", "700"],
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// 영어 제목용 도트 프린터 글꼴 (영수증 프린터로 찍힌 점 글씨)
+const dot = Doto({
+  weight: ["900"],
+  subsets: ["latin"],
+  variable: "--font-dot",
   display: "swap",
 });
 
@@ -22,7 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${coding.variable} min-h-full antialiased`}>
+    <html lang="ko" className={`${coding.variable} ${dot.variable} min-h-full antialiased`}>
       <body className="min-h-full">
         <ReceiptPaper>{children}</ReceiptPaper>
       </body>
