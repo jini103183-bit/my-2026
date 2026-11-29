@@ -11,7 +11,7 @@ import { josa } from "@/lib/josa";
 import { clearDraft, clearInvitedBy, loadDraft, loadInvitedBy, loadMine, saveDraft } from "@/lib/storage";
 
 // F-01 닉네임 입력하고 시작하기. 문구는 docs/기능명세서.md F-01 그대로.
-const HINT = "편지 제목에 쓰여요. 10자까지.";
+const HINT = "영수증에 손님 이름으로 찍혀요. 10자까지.";
 const MSG_EMPTY = "부를 이름을 적어 주세요";
 const MSG_TOO_LONG = "10자까지 적을 수 있어요";
 
@@ -32,10 +32,10 @@ export function StartForm() {
     setMineCode(loadMine()?.shareCode ?? null);
     // F-14: 편지를 지우고 돌아왔을 때 안내
     const deleted = new URLSearchParams(window.location.search).get("deleted");
-    if (deleted) setNotice(deleted === "already" ? "이미 지워진 편지예요" : "편지를 지웠어요");
+    if (deleted) setNotice(deleted === "already" ? "이미 지워진 영수증이에요" : "영수증을 지웠어요");
   }, []);
 
-  // F-12: [나도 답장 쓰기]로 왔으면 누가 보낸 질문인지 알려 준다. 그 편지가 없어졌으면 조용히 잊는다 (T-45).
+  // F-12: [나도 정산하기]로 왔으면 누가 보낸 질문인지 알려 준다. 그 편지가 없어졌으면 조용히 잊는다 (T-45).
   useEffect(() => {
     const code = loadInvitedBy();
     if (!code) return;
@@ -76,17 +76,17 @@ export function StartForm() {
   return (
     <>
     {notice && (
-      <p role="status" className="mt-8 w-full rounded-2xl border bg-white/90 px-4 py-3 text-center text-sm font-semibold">
+      <p role="status" className="mt-8 w-full rounded-md border bg-white/90 px-4 py-3 text-center text-sm font-semibold">
         {notice}
       </p>
     )}
     {inviter && (
-      <p className="mt-8 w-full rounded-2xl bg-[var(--ice)] px-4 py-3 text-center text-sm font-semibold">
+      <p className="mt-8 w-full rounded-md bg-[var(--ice)] px-4 py-3 text-center text-sm font-semibold">
         ✉ {josa(inviter, "이/가")} 보낸 질문이에요
       </p>
     )}
     {hasDraft && (
-      <div className="mt-8 flex w-full flex-col gap-3 rounded-2xl border bg-white/90 p-4 text-left">
+      <div className="mt-8 flex w-full flex-col gap-3 rounded-md border bg-white/90 p-4 text-left">
         <p className="text-sm font-semibold">하던 질문이 있어요.</p>
         <div className="flex gap-2">
           <Button
@@ -96,11 +96,11 @@ export function StartForm() {
               clearDraft();
               setHasDraft(false);
             }}
-            className="h-11 flex-1 rounded-full bg-white font-bold"
+            className="h-11 flex-1 rounded-lg bg-white font-bold"
           >
             처음부터 쓰기
           </Button>
-          <Button type="button" onClick={() => router.push("/q")} className="h-11 flex-1 rounded-full font-bold">
+          <Button type="button" onClick={() => router.push("/q")} className="h-11 flex-1 rounded-lg font-bold">
             이어서 쓰기
           </Button>
         </div>
@@ -133,7 +133,7 @@ export function StartForm() {
           accept(e.currentTarget.value);
         }}
         onBlur={(e) => accept(e.currentTarget.value)}
-        className="h-12 rounded-2xl bg-white px-4 text-base"
+        className="h-12 rounded-md bg-white px-4 text-base"
       />
       <p
         id="nickname-hint"
@@ -145,18 +145,18 @@ export function StartForm() {
       <Button
         type="submit"
         disabled={error === "EMPTY"}
-        className="mt-2 h-13 w-full rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
+        className="mt-2 h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
       >
-        편지 쓰기 시작
+        정산 시작하기
       </Button>
       {mineCode && (
         <Button
           type="button"
           variant="outline"
           onClick={() => router.push(`/r/${mineCode}`)}
-          className="h-12 w-full rounded-full bg-white text-base font-bold"
+          className="h-12 w-full rounded-lg bg-white text-base font-bold"
         >
-          내 편지 보기
+          내 영수증 보기
         </Button>
       )}
     </form>

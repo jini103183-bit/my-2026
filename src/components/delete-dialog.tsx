@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { deleteResult } from "@/lib/api-client";
 import { clearMine, loadMine } from "@/lib/storage";
 
-// 내 편지 지우기 (docs/기능명세서.md F-14). 문구는 기능명세서 그대로.
+// 내 영수증 지우기 (docs/기능명세서.md F-14). 문구는 기능명세서 그대로.
 const MSG_FAILED = "지우지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.";
 
 export function DeleteDialog() {
@@ -48,15 +48,15 @@ export function DeleteDialog() {
           setFailed(false);
           setOpen(true);
         }}
-        className="mx-auto h-10 rounded-full px-5 text-sm font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive"
+        className="mx-auto h-10 rounded-lg px-5 text-sm font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive"
       >
-        내 편지 지우기
+        내 영수증 지우기
       </Button>
       <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent className="gap-4 overflow-hidden rounded-3xl p-0">
-          <div aria-hidden="true" className="airmail-stripe" />
+        <AlertDialogContent className="gap-4 overflow-hidden rounded-lg p-0">
+          <div aria-hidden="true" className="receipt-dash mx-6 mt-6" />
           <div className="flex flex-col gap-3 px-6 pb-6">
-            <AlertDialogTitle className="text-lg font-extrabold">내 편지를 지울까요?</AlertDialogTitle>
+            <AlertDialogTitle className="text-lg font-extrabold">내 영수증을 지울까요?</AlertDialogTitle>
             <AlertDialogDescription className="text-sm break-keep text-foreground">
               지우면 링크와 비교가 모두 사라지고 되살릴 수 없어요.
             </AlertDialogDescription>
@@ -66,12 +66,12 @@ export function DeleteDialog() {
               </p>
             )}
             <div className="mt-1 flex gap-2">
-              <AlertDialogCancel className="h-11 flex-1 rounded-full bg-white font-bold">취소</AlertDialogCancel>
+              <AlertDialogCancel className="h-11 flex-1 rounded-lg bg-white font-bold">취소</AlertDialogCancel>
               <AlertDialogAction
                 type="button"
                 disabled={busy}
                 onClick={remove}
-                className="h-11 flex-1 rounded-full bg-[var(--danger)] font-bold text-white hover:bg-[var(--danger)]/90"
+                className="h-11 flex-1 rounded-lg bg-[var(--danger)] font-bold text-white hover:bg-[var(--danger)]/90"
               >
                 {failed ? "다시 시도" : "지우기"}
               </AlertDialogAction>

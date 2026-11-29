@@ -23,8 +23,8 @@ import {
 import { createResult } from "@/lib/api-client";
 import { clearDraft, clearInvitedBy, loadDraft, loadInvitedBy, saveDraft, saveMine } from "@/lib/storage";
 
-// ② 질문 화면 (기능명세서 F-03~F-06): 장 넘김 카드 2장 + 질문 20개, [이전]/[다음], 진행 막대, 자동 저장
-const PART_LABEL = { year: "올해", next: "내년" } as const;
+// ② 질문 화면 (기능명세서 F-03~F-06): 장 넘김 카드 3장 + 질문 25개, [이전]/[다음], 진행 막대, 자동 저장
+const PART_LABEL = { year: "올해", next: "내년", me: "나라는 사람" } as const;
 const MSG_NEED = "마음에 가까운 걸 하나 이상 골라 주세요";
 const MSG_FULL = `${MAX_CHOICES}개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요`;
 const LAST_STEP = STEPS.length - 1;
@@ -65,9 +65,9 @@ export function QuestionFlow() {
       aria-valuemin={0}
       aria-valuemax={QUESTIONS.length}
       aria-valuenow={done}
-      className="h-1 w-full overflow-hidden rounded-full bg-[var(--ice)]"
+      className="h-1 w-full overflow-hidden rounded-lg bg-[var(--ice)]"
     >
-      <div className="h-full rounded-full bg-[var(--sky)] transition-[width]" style={{ width: `${(done / QUESTIONS.length) * 100}%` }} />
+      <div className="h-full rounded-lg bg-[var(--point)] transition-[width]" style={{ width: `${(done / QUESTIONS.length) * 100}%` }} />
     </div>
   );
 
@@ -87,7 +87,7 @@ export function QuestionFlow() {
   const isFirst = prevStep(draft.step) === draft.step;
   const isLast = draft.step === LAST_STEP;
 
-  // F-07 [편지 완성하기]: 저장 → 이 폰에 내 결과 기억 → 쓰던 답 지우기 → 내 편지로
+  // F-07 [영수증 뽑기]: 저장 → 이 폰에 내 결과 기억 → 쓰던 답 지우기 → 내 편지로
   async function finish() {
     if (!draft || saving) return;
     setSaving(true);
@@ -99,7 +99,7 @@ export function QuestionFlow() {
         choiceKeys: draft.answers[q.key]?.choiceKeys ?? [],
         note: draft.answers[q.key]?.note ?? "",
       })),
-      // F-12: [나도 답장 쓰기]로 왔으면 그 편지와 비교 짝으로 연결한다
+      // F-12: [나도 정산하기]로 왔으면 그 편지와 비교 짝으로 연결한다
       ...(loadInvitedBy() ? { invitedByShareCode: loadInvitedBy()! } : {}),
     });
     if (!res.ok) {
@@ -155,7 +155,7 @@ export function QuestionFlow() {
               type="button"
               variant="outline"
               onClick={() => go(prevStep(draft.step))}
-              className="h-13 rounded-full bg-white px-6 text-base font-bold"
+              className="h-13 rounded-lg bg-white px-6 text-base font-bold"
             >
               이전
             </Button>
@@ -164,9 +164,9 @@ export function QuestionFlow() {
             type="button"
             disabled={saving || !canGoNext(draft)}
             onClick={() => (isLast ? finish() : go(nextStep(draft.step)))}
-            className="h-13 flex-1 rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
+            className="h-13 flex-1 rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
           >
-            {!isLast ? "다음" : saving ? "편지를 마무리하고 있어요…" : saveError ? "다시 시도" : "편지 완성하기"}
+            {!isLast ? "다음" : saving ? "영수증을 뽑고 있어요…" : saveError ? "다시 시도" : "영수증 뽑기"}
           </Button>
         </div>
       </div>

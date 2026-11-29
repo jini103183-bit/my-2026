@@ -14,7 +14,7 @@ export default function ResultError({ error, retry }: { error: unknown; retry: (
       <p className="text-base font-semibold" role="alert">
         결과를 불러오지 못했어요.
       </p>
-      <Button type="button" onClick={() => retry()} className="h-12 rounded-full px-8 text-base font-bold">
+      <Button type="button" onClick={() => retry()} className="h-12 rounded-lg px-8 text-base font-bold">
         다시 시도
       </Button>
     </main>

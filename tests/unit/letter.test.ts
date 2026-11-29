@@ -11,10 +11,10 @@ const withAnswer = (r: ResultView, questionKey: string, choiceKeys: string[], no
 describe("buildLetter (F-09)", () => {
   const letter = buildLetter(FAKE_HANEUL);
 
-  test("받는 사람은 닉네임, 보내는 사람은 '나의 2026', 세 문단", () => {
+  test("받는 사람은 닉네임, 보내는 사람은 '나의 2026', 네 문단", () => {
     expect(letter.to).toBe("하늘");
     expect(letter.from).toBe("나의 2026");
-    expect(letter.paragraphs).toHaveLength(3);
+    expect(letter.paragraphs).toHaveLength(4);
   });
 
   test("첫 문장은 1번 문장 틀에 고른 단어 두 개를 끼운 것", () => {
@@ -23,11 +23,12 @@ describe("buildLetter (F-09)", () => {
     expect(s.marks).toEqual(["성장", "롤러코스터"]);
   });
 
-  test("문단: ① 올해 1~5번 ② 올해 6~10번 ③ 내년 11·12·13·18·19번", () => {
+  test("문단: ① 올해 1~5번 ② 올해 6~10번 ③ 내년 11·12·13·18·19번 ④ 나라는 사람 21~25번", () => {
     expect(letter.paragraphs.map((p) => p.map((s) => s.questionKey))).toEqual([
       ["y01_word", "y02_words", "y03_support", "y04_myself", "y05_scene"],
       ["y06_tired", "y07_newme", "y08_quit", "y09_temp", "y10_sentence"],
       ["n11_bag", "n12_try", "n13_place", "n18_say", "n19_season"],
+      ["m21_energy", "m22_charge", "m23_drain", "m24_friends", "m25_value"],
     ]);
   });
 

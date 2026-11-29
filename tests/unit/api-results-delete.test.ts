@@ -39,7 +39,7 @@ describe("DELETE /api/results/{shareCode} (A-05)", () => {
     expect(await db.select().from(resultPairs)).toHaveLength(0);
     const left = await db.select().from(results);
     expect(left.map((r) => r.nickname)).toEqual(["별"]);
-    expect(await db.select().from(resultAnswers).where(eq(resultAnswers.resultId, left[0].id))).toHaveLength(20);
+    expect(await db.select().from(resultAnswers).where(eq(resultAnswers.resultId, left[0].id))).toHaveLength(25);
   });
 
   test("T-74 이미 지운 결과를 다시 지우면 404", async () => {

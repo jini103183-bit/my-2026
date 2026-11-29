@@ -6,9 +6,9 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("T-01 닉네임 입력 → [편지 쓰기 시작] → 장 넘김 카드 1 → [펼치기] → '올해 · 1 / 10'", async ({ page }) => {
+test("T-01 닉네임 입력 → [정산 시작하기] → 장 넘김 카드 1 → [펼치기] → '올해 · 1 / 10'", async ({ page }) => {
   await page.getByLabel("부를 이름").fill("별");
-  const start = page.getByRole("button", { name: "편지 쓰기 시작" });
+  const start = page.getByRole("button", { name: "정산 시작하기" });
   await expect(start).toBeEnabled();
   await start.click();
   await expect(page).toHaveURL(/\/q$/);
@@ -22,14 +22,14 @@ test("T-01 닉네임 입력 → [편지 쓰기 시작] → 장 넘김 카드 1 �
   await expect(page.getByRole("heading", { name: "지나온 한 해를 한 단어로 말하면?" })).toBeVisible();
 });
 
-test("T-31 닉네임이 비어 있으면 [편지 쓰기 시작]이 눌리지 않는다", async ({ page }) => {
+test("T-31 닉네임이 비어 있으면 [정산 시작하기]이 눌리지 않는다", async ({ page }) => {
   await expect(page.getByLabel("부를 이름")).toHaveValue("");
-  await expect(page.getByRole("button", { name: "편지 쓰기 시작" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "정산 시작하기" })).toBeDisabled();
 });
 
 test("T-32 공백만 적으면 눌리지 않고 '부를 이름을 적어 주세요'가 보인다", async ({ page }) => {
   await page.getByLabel("부를 이름").fill("   ");
-  await expect(page.getByRole("button", { name: "편지 쓰기 시작" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "정산 시작하기" })).toBeDisabled();
   await expect(page.getByText("부를 이름을 적어 주세요")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${shots}/t32-empty-390.png` });
@@ -64,6 +64,6 @@ test("한글 조합 중에는 자르지 않고, 조합이 끝나면 10자로 자
 test("<별>처럼 꺾쇠가 있는 닉네임도 그대로 받아서 시작할 수 있다", async ({ page }) => {
   await page.getByLabel("부를 이름").fill("<별>");
   await expect(page.getByLabel("부를 이름")).toHaveValue("<별>");
-  await page.getByRole("button", { name: "편지 쓰기 시작" }).click();
+  await page.getByRole("button", { name: "정산 시작하기" }).click();
   await expect(page).toHaveURL(/\/q$/);
 });

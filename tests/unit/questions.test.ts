@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 import { CHAPTERS, QUESTIONS } from "@/content/questions";
 
-describe("질문 20개 콘텐츠 (질문_초안.md)", () => {
-  test("20개: 1~10번 올해, 11~20번 내년", () => {
-    expect(QUESTIONS).toHaveLength(20);
-    QUESTIONS.forEach((q, i) => expect(q.part).toBe(i < 10 ? "year" : "next"));
+describe("질문 25개 콘텐츠 (질문_초안.md)", () => {
+  test("25개: 1~10번 올해, 11~20번 내년, 21~25번 나라는 사람", () => {
+    expect(QUESTIONS).toHaveLength(25);
+    QUESTIONS.forEach((q, i) => expect(q.part).toBe(i < 10 ? "year" : i < 20 ? "next" : "me"));
   });
 
   test("홀수 번호는 단어 질문, 짝수 번호는 보기 질문", () => {
@@ -21,12 +21,12 @@ describe("질문 20개 콘텐츠 (질문_초안.md)", () => {
     }
   });
 
-  test("질문 번호는 y01~y10, n11~n20으로 시작하고 모두 다르다", () => {
+  test("질문 번호는 y01~y10, n11~n20, m21~m25로 시작하고 모두 다르다", () => {
     const keys = QUESTIONS.map((q) => q.key);
-    expect(new Set(keys).size).toBe(20);
+    expect(new Set(keys).size).toBe(25);
     QUESTIONS.forEach((q, i) => {
       const n = String(i + 1).padStart(2, "0");
-      expect(q.key.startsWith(`${i < 10 ? "y" : "n"}${n}_`)).toBe(true);
+      expect(q.key.startsWith(`${i < 10 ? "y" : i < 20 ? "n" : "m"}${n}_`)).toBe(true);
     });
   });
 
@@ -61,6 +61,7 @@ describe("질문 20개 콘텐츠 (질문_초안.md)", () => {
   test("첫 질문은 '지나온 한 해를 한 단어로 말하면?', 마지막은 '함께할 사람에게 하고 싶은 말은?'", () => {
     expect(QUESTIONS[0].title).toBe("지나온 한 해를 한 단어로 말하면?");
     expect(QUESTIONS[19].title).toBe("함께할 사람에게 하고 싶은 말은?");
+    expect(QUESTIONS[24].title).toBe("나를 지키는 단어 하나는?");
   });
 
   test("장 넘김 카드 2장", () => {

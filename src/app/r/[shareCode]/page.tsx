@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { AllAnswers } from "@/components/all-answers";
 import { CompareBox } from "@/components/compare-box";
 import { Letter } from "@/components/letter";
 import { ResultActions } from "@/components/result-actions";
@@ -12,7 +11,7 @@ import { pickTalkQuestions } from "@/lib/talk";
 import { SHARE_CODE_RE } from "@/server/handlers/get-result";
 import { getResult } from "@/server/results";
 
-// ③ 결과 화면 (기능명세서 F-08~F-11, F-15). 편지와 답은 여기서, 보는 사람에 따라 달라지는 부분은 ResultActions에서.
+// ③ 결과 화면 (기능명세서 F-08~F-11, F-15). 영수증과 답은 여기서, 보는 사람에 따라 달라지는 부분은 ResultActions에서.
 export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
   const { shareCode } = await props.params;
   const { compare, remember } = await props.searchParams;
@@ -32,7 +31,7 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
   return (
     <main className="flex flex-1 flex-col gap-6">
       {remember === "no" && (
-        <p role="alert" className="rounded-2xl border border-destructive/40 bg-white p-3 text-center text-xs text-destructive">
+        <p role="alert" className="rounded-md border border-destructive/40 bg-white p-3 text-center text-xs text-destructive">
           이 브라우저에서는 내 결과를 기억하지 못해요. 링크를 꼭 저장해 두세요.
         </p>
       )}
@@ -43,12 +42,9 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
         talk={pickTalkQuestions(result)}
         prompt={buildPrompt(result)}
         compare={other ? <CompareBox a={result} b={other} /> : null}
-        letter={<Letter letter={buildLetter(result)} />}
+        letter={<Letter result={result} letter={buildLetter(result)} />}
         rest={
-          <>
-            <AllAnswers result={result} />
-            <p className="text-center text-xs text-muted-foreground">결과는 만든 날로부터 30일 뒤 자동으로 지워져요</p>
-          </>
+<p className="text-center text-xs text-muted-foreground">결과는 만든 날로부터 30일 뒤 자동으로 지워져요</p>
         }
       />
     </main>

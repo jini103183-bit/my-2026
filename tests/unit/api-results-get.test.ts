@@ -19,12 +19,12 @@ beforeEach(async () => {
 const get = (c: string) => getResultHandler(async () => db)(new Request(`http://localhost/api/results/${c}`), c);
 
 describe("GET /api/results/{shareCode} (A-02)", () => {
-  test("T-52 있는 결과 → 200, 닉네임·답 20개·한마디", async () => {
+  test("T-52 있는 결과 → 200, 닉네임·답 25개·한마디", async () => {
     const res = await get(code);
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.nickname).toBe("하늘");
-    expect(body.answers).toHaveLength(20);
+    expect(body.answers).toHaveLength(25);
     expect(body.answers.find((a: { questionKey: string }) => a.questionKey === "y01_word").note).toBe("첫눈 온 날");
     expect(body.createdAt).toBe("2026-12-20T12:14:00.000Z");
     expect(body.expiresAt).toBe("2027-01-19T12:14:00.000Z");

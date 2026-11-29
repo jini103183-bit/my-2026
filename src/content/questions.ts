@@ -2,7 +2,7 @@
 // 서버에는 질문 번호(key)와 선택지 번호(choice key)만 저장한다 (docs/erd.md).
 // 선택지 번호(c01~)는 자리 번호다. 실제 사용이 시작된 뒤에는 순서를 바꾸지 말고, 새 선택지는 새 번호로 덧붙인다.
 
-export type Part = "year" | "next";
+export type Part = "year" | "next" | "me";
 export type Choice = { key: string; label: string; comment?: string };
 export type Question = {
   key: string;
@@ -18,6 +18,7 @@ export type Question = {
 export const CHAPTERS: Record<Part, { label: string; title: string; desc: string }> = {
   year: { label: "첫 번째 장", title: "올해의 나", desc: "지나온 한 해를 천천히 돌아봐요" },
   next: { label: "두 번째 장", title: "내년의 나", desc: "다가올 한 해를 그려 봐요" },
+  me: { label: "세 번째 장", title: "나라는 사람", desc: "한 해를 지나온 나를 들여다봐요" },
 };
 
 export const QUESTIONS: Question[] = [
@@ -1840,6 +1841,467 @@ export const QUESTIONS: Question[] = [
       }
     ],
     "talk": "그 말, 누구한테 하고 싶어?"
+  },
+  {
+    "key": "m21_energy",
+    "part": "me",
+    "kind": "word",
+    "title": "나를 채우는 에너지는?",
+    "promptLabel": "나를 채우는 에너지",
+    "choices": [
+      {
+        "key": "c01",
+        "label": "몰입"
+      },
+      {
+        "key": "c02",
+        "label": "자유"
+      },
+      {
+        "key": "c03",
+        "label": "다정함"
+      },
+      {
+        "key": "c04",
+        "label": "호기심"
+      },
+      {
+        "key": "c05",
+        "label": "성취감"
+      },
+      {
+        "key": "c06",
+        "label": "평온"
+      },
+      {
+        "key": "c07",
+        "label": "모험"
+      },
+      {
+        "key": "c08",
+        "label": "연결"
+      },
+      {
+        "key": "c09",
+        "label": "창작"
+      },
+      {
+        "key": "c10",
+        "label": "배움"
+      },
+      {
+        "key": "c11",
+        "label": "유머"
+      },
+      {
+        "key": "c12",
+        "label": "질서"
+      },
+      {
+        "key": "c13",
+        "label": "고요"
+      },
+      {
+        "key": "c14",
+        "label": "열정"
+      },
+      {
+        "key": "c15",
+        "label": "감사"
+      },
+      {
+        "key": "c16",
+        "label": "영감"
+      },
+      {
+        "key": "c17",
+        "label": "여유"
+      },
+      {
+        "key": "c18",
+        "label": "설렘"
+      },
+      {
+        "key": "c19",
+        "label": "신뢰"
+      },
+      {
+        "key": "c20",
+        "label": "아름다움"
+      },
+      {
+        "key": "c21",
+        "label": "놀이"
+      },
+      {
+        "key": "c22",
+        "label": "소속감"
+      },
+      {
+        "key": "c23",
+        "label": "독립"
+      },
+      {
+        "key": "c24",
+        "label": "인정"
+      }
+    ],
+    "talk": "그 에너지는 언제 제일 차올라?",
+    "commentTemplate": "너를 채우는 건 {단어}. 그 에너지가 있는 곳으로 자주 가자."
+  },
+  {
+    "key": "m22_charge",
+    "part": "me",
+    "kind": "option",
+    "title": "방전됐을 때 나의 충전법은?",
+    "promptLabel": "방전됐을 때 나의 충전법",
+    "choices": [
+      {
+        "key": "c01",
+        "label": "혼자 푹 잔다",
+        "comment": "잘 자는 것만큼 확실한 충전은 없지."
+      },
+      {
+        "key": "c02",
+        "label": "사람을 만난다",
+        "comment": "사람에게서 힘을 얻는 너, 곁에 좋은 사람을 많이 두자."
+      },
+      {
+        "key": "c03",
+        "label": "맛있는 걸 먹는다",
+        "comment": "맛있는 한 끼로 다시 일어서는 너, 그거 진짜 능력이야."
+      },
+      {
+        "key": "c04",
+        "label": "몸을 움직인다",
+        "comment": "몸이 움직이면 마음도 따라 움직이는 사람이구나."
+      },
+      {
+        "key": "c05",
+        "label": "멀리 떠난다",
+        "comment": "떠날 줄 아는 사람은 돌아올 힘도 가지고 와."
+      },
+      {
+        "key": "c06",
+        "label": "방을 정리한다",
+        "comment": "주변을 정리하며 마음까지 정리하는 너, 단정하고 멋져."
+      },
+      {
+        "key": "c07",
+        "label": "아무 생각 없이 영상을 본다",
+        "comment": "아무 생각 없는 시간도 너에겐 꼭 필요한 쉼이야."
+      },
+      {
+        "key": "c08",
+        "label": "누군가에게 털어놓는다",
+        "comment": "털어놓을 사람이 있다는 건 큰 복이야."
+      },
+      {
+        "key": "c09",
+        "label": "글로 적는다",
+        "comment": "적으면서 너를 들여다보는 사람, 그래서 단단한가 봐."
+      },
+      {
+        "key": "c10",
+        "label": "음악을 크게 듣는다",
+        "comment": "좋아하는 노래 하나면 다시 힘이 나는 너."
+      },
+      {
+        "key": "c11",
+        "label": "나에게 선물을 산다",
+        "comment": "스스로를 챙길 줄 아는 것, 잘하고 있어."
+      },
+      {
+        "key": "c12",
+        "label": "그냥 버틴다",
+        "comment": "버티는 것도 힘이지만, 내년엔 기대는 법도 하나 챙기자."
+      }
+    ],
+    "talk": "제일 최근에 충전한 건 언제야?"
+  },
+  {
+    "key": "m23_drain",
+    "part": "me",
+    "kind": "word",
+    "title": "나를 닳게 하는 것은?",
+    "promptLabel": "나를 닳게 하는 것",
+    "choices": [
+      {
+        "key": "c01",
+        "label": "무례함"
+      },
+      {
+        "key": "c02",
+        "label": "소음"
+      },
+      {
+        "key": "c03",
+        "label": "재촉"
+      },
+      {
+        "key": "c04",
+        "label": "거짓말"
+      },
+      {
+        "key": "c05",
+        "label": "무관심"
+      },
+      {
+        "key": "c06",
+        "label": "반복"
+      },
+      {
+        "key": "c07",
+        "label": "간섭"
+      },
+      {
+        "key": "c08",
+        "label": "애매함"
+      },
+      {
+        "key": "c09",
+        "label": "갈등"
+      },
+      {
+        "key": "c10",
+        "label": "혼잡"
+      },
+      {
+        "key": "c11",
+        "label": "불공평"
+      },
+      {
+        "key": "c12",
+        "label": "통제"
+      },
+      {
+        "key": "c13",
+        "label": "지루함"
+      },
+      {
+        "key": "c14",
+        "label": "허세"
+      },
+      {
+        "key": "c15",
+        "label": "뒷말"
+      },
+      {
+        "key": "c16",
+        "label": "무책임"
+      },
+      {
+        "key": "c17",
+        "label": "어색한 침묵"
+      },
+      {
+        "key": "c18",
+        "label": "경쟁"
+      },
+      {
+        "key": "c19",
+        "label": "완벽 강요"
+      },
+      {
+        "key": "c20",
+        "label": "시간 낭비"
+      },
+      {
+        "key": "c21",
+        "label": "약속 어김"
+      },
+      {
+        "key": "c22",
+        "label": "감정 소모"
+      },
+      {
+        "key": "c23",
+        "label": "잔소리"
+      },
+      {
+        "key": "c24",
+        "label": "기다림"
+      }
+    ],
+    "talk": "그럴 땐 어떻게 버텨?",
+    "commentTemplate": "{단어} 앞에서 닳는 너를 알게 된 것만으로, 너를 지키는 법을 하나 배운 거야."
+  },
+  {
+    "key": "m24_friends",
+    "part": "me",
+    "kind": "option",
+    "title": "친구들이 말하는 나는?",
+    "promptLabel": "친구들이 말하는 나",
+    "choices": [
+      {
+        "key": "c01",
+        "label": "듬직한 사람",
+        "comment": "다들 너에게 기대는 이유가 있었네. 가끔은 너도 기대."
+      },
+      {
+        "key": "c02",
+        "label": "웃긴 사람",
+        "comment": "네가 있는 자리는 늘 조금 더 밝아져."
+      },
+      {
+        "key": "c03",
+        "label": "다정한 사람",
+        "comment": "너의 다정함은 생각보다 멀리까지 닿아."
+      },
+      {
+        "key": "c04",
+        "label": "엉뚱한 사람",
+        "comment": "엉뚱함은 남이 못 보는 걸 보는 눈이야."
+      },
+      {
+        "key": "c05",
+        "label": "똑 부러지는 사람",
+        "comment": "믿고 맡길 수 있는 사람, 그게 너야."
+      },
+      {
+        "key": "c06",
+        "label": "조용한데 깊은 사람",
+        "comment": "말수가 적어도 네 마음의 깊이는 다 전해져."
+      },
+      {
+        "key": "c07",
+        "label": "분위기 메이커",
+        "comment": "너 덕분에 웃은 사람이 올해 참 많았을 거야."
+      },
+      {
+        "key": "c08",
+        "label": "고민 상담소",
+        "comment": "남의 이야기를 들어 준 만큼, 네 이야기도 들려줘."
+      },
+      {
+        "key": "c09",
+        "label": "계획 담당",
+        "comment": "네 계획 덕분에 다들 편하게 따라왔을 거야."
+      },
+      {
+        "key": "c10",
+        "label": "즉흥 담당",
+        "comment": "네가 던진 \"가자!\"가 누군가의 최고의 하루가 됐을지도 몰라."
+      },
+      {
+        "key": "c11",
+        "label": "맛집 지도",
+        "comment": "맛있는 걸 나눌 줄 아는 사람은 늘 환영받아."
+      },
+      {
+        "key": "c12",
+        "label": "잘 모르겠다",
+        "comment": "모르겠다는 건 아직 보여 줄 모습이 많다는 거야."
+      }
+    ],
+    "talk": "너도 그 말에 동의해?"
+  },
+  {
+    "key": "m25_value",
+    "part": "me",
+    "kind": "word",
+    "title": "나를 지키는 단어 하나는?",
+    "promptLabel": "나를 지키는 단어",
+    "choices": [
+      {
+        "key": "c01",
+        "label": "정직"
+      },
+      {
+        "key": "c02",
+        "label": "사랑"
+      },
+      {
+        "key": "c03",
+        "label": "성실"
+      },
+      {
+        "key": "c04",
+        "label": "균형"
+      },
+      {
+        "key": "c05",
+        "label": "존중"
+      },
+      {
+        "key": "c06",
+        "label": "책임"
+      },
+      {
+        "key": "c07",
+        "label": "겸손"
+      },
+      {
+        "key": "c08",
+        "label": "진심"
+      },
+      {
+        "key": "c09",
+        "label": "배려"
+      },
+      {
+        "key": "c10",
+        "label": "꾸준함"
+      },
+      {
+        "key": "c11",
+        "label": "낙관"
+      },
+      {
+        "key": "c12",
+        "label": "공정"
+      },
+      {
+        "key": "c13",
+        "label": "건강"
+      },
+      {
+        "key": "c14",
+        "label": "가족"
+      },
+      {
+        "key": "c15",
+        "label": "우정"
+      },
+      {
+        "key": "c16",
+        "label": "자존감"
+      },
+      {
+        "key": "c17",
+        "label": "감사"
+      },
+      {
+        "key": "c18",
+        "label": "호기심"
+      },
+      {
+        "key": "c19",
+        "label": "인내"
+      },
+      {
+        "key": "c20",
+        "label": "여유"
+      },
+      {
+        "key": "c21",
+        "label": "신념"
+      },
+      {
+        "key": "c22",
+        "label": "유연함"
+      },
+      {
+        "key": "c23",
+        "label": "용기"
+      },
+      {
+        "key": "c24",
+        "label": "다정"
+      }
+    ],
+    "talk": "그 단어가 왜 중요해?",
+    "commentTemplate": "그리고 너를 지키는 단어, {단어}. 어떤 해가 와도 그 단어는 네 편이야."
   }
 ];
 

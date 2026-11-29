@@ -6,13 +6,13 @@ const shots = "tests/e2e/__shots__";
 async function openDialog(page: Page) {
   await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
-  await page.getByRole("button", { name: "편지 부치기" }).click();
-  const dialog = page.getByRole("dialog", { name: "편지 부치기" });
+  await page.getByRole("button", { name: "영수증 공유하기" }).click();
+  const dialog = page.getByRole("dialog", { name: "영수증 공유하기" });
   await expect(dialog).toBeVisible();
   return dialog;
 }
 
-test("T-16 [편지 부치기] → 안내 창: '이 링크를 받은 사람은 내 답을 볼 수 있어요.'와 결과 주소", async ({ page }) => {
+test("T-16 [영수증 공유하기] → 안내 창: '이 링크를 받은 사람은 내 답을 볼 수 있어요.'와 결과 주소", async ({ page }) => {
   const dialog = await openDialog(page);
   await expect(dialog.getByText("이 링크를 받은 사람은 내 답을 볼 수 있어요.")).toBeVisible();
   await expect(dialog.getByText(/\/r\/fake-haneul$/)).toBeVisible();
@@ -36,8 +36,8 @@ test("T-18 바깥을 누르거나 Esc를 눌러도 닫힌다", async ({ page }) 
   let dialog = await openDialog(page);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
-  await page.getByRole("button", { name: "편지 부치기" }).click();
-  dialog = page.getByRole("dialog", { name: "편지 부치기" });
+  await page.getByRole("button", { name: "영수증 공유하기" }).click();
+  dialog = page.getByRole("dialog", { name: "영수증 공유하기" });
   await expect(dialog).toBeVisible();
   await page.mouse.click(5, 5);
   await expect(dialog).toHaveCount(0);
@@ -54,11 +54,11 @@ test("폰 공유 기능이 있으면 [부치기]로 공유 문구와 주소를 �
     });
   });
   const dialog = await openDialog(page);
-  await dialog.getByRole("button", { name: "부치기", exact: true }).click();
+  await dialog.getByRole("button", { name: "공유하기", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   const shared = await page.evaluate(() => (window as unknown as { __shared: Array<Record<string, string>> }).__shared);
   expect(shared).toHaveLength(1);
-  expect(shared[0].text).toBe("하늘의 2026 편지가 도착했어요. 나도 답장 쓰고 같이 이야기해요.");
+  expect(shared[0].text).toBe("하늘의 2026 영수증이 나왔어요. 나도 정산해 보고 같이 이야기해요.");
   expect(shared[0].url).toMatch(/\/r\/fake-haneul$/);
 });
 
@@ -68,7 +68,7 @@ test("T-43 공유 기능이 없으면(PC) 링크를 복사하고 안내한다", 
     Object.defineProperty(navigator, "share", { configurable: true, value: undefined });
   });
   const dialog = await openDialog(page);
-  await dialog.getByRole("button", { name: "부치기", exact: true }).click();
+  await dialog.getByRole("button", { name: "공유하기", exact: true }).click();
   await expect(page.getByText("링크를 복사했어요. 카톡에 붙여넣어 보내 주세요")).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/r\/fake-haneul$/);
   await page.screenshot({ path: `${shots}/t43-copied-pc.png` });
@@ -83,12 +83,12 @@ test("T-44 복사도 막히면 주소를 보여주고 '아래 주소를 길게 �
     });
   });
   const dialog = await openDialog(page);
-  await dialog.getByRole("button", { name: "부치기", exact: true }).click();
+  await dialog.getByRole("button", { name: "공유하기", exact: true }).click();
   await expect(dialog.getByText("아래 주소를 길게 눌러 복사해 주세요")).toBeVisible();
-  await expect(dialog.getByRole("textbox", { name: "편지 주소" })).toHaveValue(/\/r\/fake-haneul$/);
+  await expect(dialog.getByRole("textbox", { name: "영수증 주소" })).toHaveValue(/\/r\/fake-haneul$/);
 });
 
-test("남이 볼 때는 [편지 부치기]가 없다", async ({ page }) => {
+test("남이 볼 때는 [영수증 공유하기]가 없다", async ({ page }) => {
   await page.goto("/r/fake-haneul"); // 주인이 아닌 폰
-  await expect(page.getByRole("button", { name: "편지 부치기" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "영수증 공유하기" })).toHaveCount(0);
 });

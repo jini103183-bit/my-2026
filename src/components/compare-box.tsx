@@ -15,8 +15,8 @@ export function CompareBox({ a, b }: { a: ResultView; b: ResultView }) {
   const title = `${a.nickname} & ${b.nickname}`;
   return (
     <div className="relative">
-      <div aria-hidden="true" className="absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-1 rounded-2xl border bg-[var(--ice)]" />
-      <section aria-label={title} className="relative flex flex-col gap-4 rounded-2xl border bg-white p-5 text-left">
+      <div aria-hidden="true" className="absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-1 rounded-md border bg-[var(--ice)]" />
+      <section aria-label={title} className="relative flex flex-col gap-4 rounded-md border bg-white p-5 text-left">
         <h2 className="text-lg font-extrabold">{title}</h2>
 
         {same.length > 0 ? (
@@ -63,7 +63,7 @@ export function CompareBox({ a, b }: { a: ResultView; b: ResultView }) {
 /** 비교한 사람이 아직 없을 때 (T-26) */
 export function CompareEmpty() {
   return (
-    <p className="rounded-2xl border border-dashed bg-white/80 p-5 text-center text-sm text-muted-foreground">
+    <p className="rounded-md border border-dashed bg-white/80 p-5 text-center text-sm text-muted-foreground">
       링크를 보내서 같이 해보면 여기에 비교가 생겨요
     </p>
   );

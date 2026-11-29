@@ -33,6 +33,11 @@ export const FAKE_HANEUL: ResultView = {
     a("n18_say", ["c02"]), // 쉬어도 돼
     a("n19_season", ["c01"]), // 이른 봄
     a("n20_message", ["c01"]), // 고마워
+    a("m21_energy", ["c03"]), // 다정함
+    a("m22_charge", ["c01"]), // 혼자 푹 잔다
+    a("m23_drain", ["c01"]), // 무례함
+    a("m24_friends", ["c03"]), // 다정한 사람
+    a("m25_value", ["c09"]), // 배려
   ],
 };
 
@@ -61,6 +66,11 @@ export const FAKE_BYEOL: ResultView = {
     a("n18_say", ["c04"]), // 같이 하자
     a("n19_season", ["c02"]), // 한여름 바다
     a("n20_message", ["c06"]), // 같이 가자
+    a("m21_energy", ["c07"]), // 모험
+    a("m22_charge", ["c02"]), // 사람을 만난다
+    a("m23_drain", ["c03"]), // 재촉
+    a("m24_friends", ["c07"]), // 분위기 메이커
+    a("m25_value", ["c09"]), // 배려
   ],
 };
 

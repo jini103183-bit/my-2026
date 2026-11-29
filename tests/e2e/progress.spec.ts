@@ -21,10 +21,10 @@ test("T-08 1번 질문에서는 [이전]이 보이지 않는다", async ({ page 
   await expect(page.getByRole("button", { name: "이전" })).toHaveCount(0);
 });
 
-test("진행 막대는 20칸 기준으로 지나온 질문 수를 보여준다", async ({ page }) => {
+test("진행 막대는 25칸 기준으로 지나온 질문 수를 보여준다", async ({ page }) => {
   await startLetter(page);
   const bar = page.getByRole("progressbar");
-  await expect(bar).toHaveAttribute("aria-valuemax", "20");
+  await expect(bar).toHaveAttribute("aria-valuemax", "25");
   await expect(bar).toHaveAttribute("aria-valuenow", "1");
   await answerAndNext(page);
   await expect(bar).toHaveAttribute("aria-valuenow", "2");
@@ -59,7 +59,7 @@ test("T-10 [처음부터 쓰기]를 누르면 장 넘김 카드 1부터, 고른 
   await again.getByRole("button", { name: "처음부터 쓰기" }).click();
   await expect(again.getByText("하던 질문이 있어요.")).toHaveCount(0);
   await again.getByLabel("부를 이름").fill("하늘");
-  await again.getByRole("button", { name: "편지 쓰기 시작" }).click();
+  await again.getByRole("button", { name: "정산 시작하기" }).click();
   await expect(again.getByText("첫 번째 장")).toBeVisible();
   await again.getByRole("button", { name: "펼치기" }).click();
   await expect(again.getByRole("group").getByRole("button", { pressed: true })).toHaveCount(0);
@@ -87,14 +87,21 @@ test("T-80 11번에서 [이전] → 장 넘김 카드 2가 아니라 10번, 고�
   await expect(page.getByRole("group").getByRole("button", { pressed: true })).toHaveCount(1);
 });
 
-test("20번에서는 [다음] 대신 [편지 완성하기]가 보인다 (저장은 12단계)", async ({ page }) => {
+test("20번 다음은 장 넘김 카드 3 '나라는 사람', 25번에서는 [다음] 대신 [영수증 뽑기]", async ({ page }) => {
   await startLetter(page);
   for (let i = 0; i < 10; i++) await answerAndNext(page);
   await page.getByRole("button", { name: "펼치기" }).click();
-  for (let i = 0; i < 9; i++) await answerAndNext(page);
-  await expect(page.getByText("내년 · 10 / 10")).toBeVisible();
+  for (let i = 0; i < 10; i++) await answerAndNext(page);
+  await expect(page.getByText("세 번째 장")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "나라는 사람" })).toBeVisible();
+  await page.screenshot({ path: `${shots}/chapter3-pc.png` });
+  await page.getByRole("button", { name: "펼치기" }).click();
+  await expect(page.getByText("나라는 사람 · 1 / 5")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "나를 채우는 에너지는?" })).toBeVisible();
+  for (let i = 0; i < 4; i++) await answerAndNext(page);
+  await expect(page.getByText("나라는 사람 · 5 / 5")).toBeVisible();
   await expect(page.getByRole("button", { name: "다음" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "편지 완성하기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "영수증 뽑기" })).toBeVisible();
 });
 
 test("T-42 브라우저 저장이 막혀도 화면이 멈추지 않고 질문을 이어 간다", async ({ browser }) => {

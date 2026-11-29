@@ -30,7 +30,7 @@ describe("deleteExpired (F-14 30일 뒤 자동 삭제)", () => {
     expect(await getResult(db, old.shareCode)).toBeNull();
     expect(await getResult(db, fresh.shareCode)).not.toBeNull();
     expect(await db.select().from(results)).toHaveLength(1);
-    expect(await db.select().from(resultAnswers)).toHaveLength(20);
+    expect(await db.select().from(resultAnswers)).toHaveLength(25);
     expect(await db.select().from(resultPairs)).toHaveLength(0);
   });
 

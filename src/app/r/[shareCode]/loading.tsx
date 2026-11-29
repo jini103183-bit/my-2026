@@ -3,7 +3,7 @@ export default function Loading() {
   return (
     <main className="flex flex-1 items-center justify-center">
       <p className="text-sm text-muted-foreground" role="status">
-        편지를 펼치고 있어요…
+        영수증을 불러오고 있어요…
       </p>
     </main>
   );

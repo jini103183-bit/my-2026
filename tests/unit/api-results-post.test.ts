@@ -33,13 +33,13 @@ describe("POST /api/results (A-01)", () => {
     expect(body.pairedWith).toEqual([]);
   });
 
-  test("DB에는 비밀값 원문 대신 해시만, 답 20줄", async () => {
+  test("DB에는 비밀값 원문 대신 해시만, 답 25줄", async () => {
     const body = await (await post(validInput("하늘"))).json();
     const [row] = await db.select().from(results).where(eq(results.shareCode, body.shareCode));
     expect(row.nickname).toBe("하늘");
     expect(row.ownerTokenHash).toBe(hashToken(body.ownerToken));
     expect(JSON.stringify(row)).not.toContain(body.ownerToken);
-    expect(await db.select().from(resultAnswers).where(eq(resultAnswers.resultId, row.id))).toHaveLength(20);
+    expect(await db.select().from(resultAnswers).where(eq(resultAnswers.resultId, row.id))).toHaveLength(25);
   });
 
   test("T-72 2026-12-20 21:14에 저장 → expires_at 2027-01-19 21:14", async () => {

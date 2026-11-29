@@ -12,6 +12,7 @@ describe("compareResults (F-13)", () => {
       { questionKey: "y09_temp", choiceKeys: ["c04"] }, // 포근함
       { questionKey: "n11_bag", choiceKeys: ["c03"] }, // 필름 카메라
       { questionKey: "n12_try", choiceKeys: ["c01"] }, // 긴 여행
+      { questionKey: "m25_value", choiceKeys: ["c09"] }, // 배려
     ]);
   });
 
@@ -43,6 +44,6 @@ describe("compareResults (F-13)", () => {
   });
 
   test("같은 결과끼리면 모든 질문이 same", () => {
-    expect(compareResults(FAKE_HANEUL, FAKE_HANEUL).same).toHaveLength(20);
+    expect(compareResults(FAKE_HANEUL, FAKE_HANEUL).same).toHaveLength(25);
   });
 });

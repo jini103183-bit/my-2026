@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-sans);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -48,13 +48,16 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* 편지 컨셉 팔레트 (docs/디자인.md 2항) */
+/* 영수증 컨셉 팔레트 (docs/디자인.md 2항): 회색 책상 위 흰 감열지, 검은 잉크, 포인트 컬러 1개, 하늘색 형광펜 */
 :root {
+  --desk: #e4e3de;
   --paper: #ffffff;
-  --ice: #e6f4fa;
+  --ice: #f4f3ef;
   --sky: #9dd6e6;
-  --ink: #1f2a44;
-  --ink-soft: #7a8499;
+  --ink: #1c1c1c;
+  --ink-soft: #6e6e6e;
+  --point: #ff5b26;
+  --point-soft: #fff0e9;
   --danger: #d14343;
 
   --background: var(--paper);
@@ -72,9 +75,9 @@
   --accent: var(--ice);
   --accent-foreground: var(--ink);
   --destructive: var(--danger);
-  --border: #d3e7ef;
-  --input: #d3e7ef;
-  --ring: var(--sky);
+  --border: #d9d7d0;
+  --input: #cfcdc6;
+  --ring: var(--point);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -130,29 +133,46 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[var(--desk)] text-foreground;
   }
   html {
     @apply font-sans;
   }
 }
 
-/* 편지지 바탕: 26px 간격 하늘색 가로줄 + 맨 위 항공우편 줄무늬 (docs/디자인.md 3항) */
-.letter-paper {
-  background-color: var(--paper);
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0 25px,
-    color-mix(in srgb, var(--sky) 45%, transparent) 25px 26px
-  );
+/* 영수증 종이: 위아래 톱니 모양으로 찢긴 감열지 (docs/디자인.md 3항) */
+.receipt {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
 }
-.airmail-stripe {
-  height: 8px;
+.receipt-body {
+  background: var(--paper);
+}
+.receipt-edge {
+  height: 10px;
+  background:
+    linear-gradient(135deg, var(--paper) 5px, transparent 0) 0 0 / 10px 10px repeat-x,
+    linear-gradient(-135deg, var(--paper) 5px, transparent 0) 0 0 / 10px 10px repeat-x;
+}
+.receipt-edge.top {
+  transform: rotate(180deg);
+}
+/* 점선 구분선 */
+.receipt-dash {
+  height: 0;
+  border-top: 1.5px dashed var(--ink);
+}
+/* 바코드 (장식) */
+.barcode {
+  height: 44px;
   background: repeating-linear-gradient(
-    135deg,
-    var(--sky) 0 10px,
-    var(--paper) 10px 16px,
-    var(--ink) 16px 26px,
-    var(--paper) 26px 32px
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 11px,
+    transparent 11px 12px,
+    var(--ink) 12px 13px,
+    transparent 13px 17px
   );
 }

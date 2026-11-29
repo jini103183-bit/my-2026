@@ -48,7 +48,7 @@ describe("GET /api/results/{shareCode}/comparisons (A-03)", () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.partners.map((p: { nickname: string }) => p.nickname)).toEqual(["별"]);
-    expect(body.partners[0].answers).toHaveLength(20);
+    expect(body.partners[0].answers).toHaveLength(25);
     expect(Object.keys(body.partners[0]).sort()).toEqual(["answers", "createdAt", "expiresAt", "nickname", "pairedAt", "shareCode"]);
   });
 

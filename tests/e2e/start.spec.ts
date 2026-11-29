@@ -12,16 +12,16 @@ for (const [label, size] of [
     await page.goto("/");
     await expect(page).toHaveTitle(/나의 2026/);
     await expect(page.locator("html")).toHaveAttribute("lang", "ko");
-    await expect(page.getByRole("heading", { name: "올해의 나에게 편지를 써요" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "올해의 나를 정산해요" })).toBeVisible();
     await expect(page.getByLabel("부를 이름")).toBeVisible();
     await expect(page.getByLabel("부를 이름")).toHaveAttribute("placeholder", "예: 하늘");
-    await expect(page.getByRole("button", { name: "편지 쓰기 시작" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "정산 시작하기" })).toBeVisible();
     const stats = page.getByTestId("stats");
-    for (const [value, label] of [["20", "질문"], ["15분", "정도"], ["2명", "비교"]]) {
+    for (const [value, label] of [["25", "질문"], ["18분", "정도"], ["2명", "비교"]]) {
       await expect(stats.getByText(value, { exact: true })).toBeVisible();
       await expect(stats.getByText(label, { exact: true })).toBeVisible();
     }
-    await expect(page.getByText("질문 20개에 고르기만 하면 돼요.")).toBeVisible();
+    await expect(page.getByText("질문 25개에 고르기만 하면 돼요.")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `${shots}/t29-start-${label}.png`, fullPage: true });
   });

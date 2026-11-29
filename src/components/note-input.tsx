@@ -55,7 +55,7 @@ export function NoteInput({
           accept(e.currentTarget.value);
         }}
         onBlur={(e) => accept(e.currentTarget.value)}
-        className="h-11 rounded-2xl bg-white px-4 text-sm"
+        className="h-11 rounded-md bg-white px-4 text-sm"
       />
       <p
         id="note-hint"

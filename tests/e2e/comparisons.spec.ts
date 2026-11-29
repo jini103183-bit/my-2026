@@ -8,7 +8,7 @@ test.describe.configure({ timeout: 240_000 });
 
 test("T-21·T-23·T-24 내 편지(③-가)에 짝인 사람마다 비교 상자", async ({ browser }) => {
   const haneul = await writeLetter(browser, "하늘", 0);
-  // 별은 하늘의 링크에서 [나도 답장 쓰기]로 (초대로 짝), 모두 두 번째 선택지 → 하늘과 하나도 안 겹침
+  // 별은 하늘의 링크에서 [나도 정산하기]로 (초대로 짝), 모두 두 번째 선택지 → 하늘과 하나도 안 겹침
   const byeol = await writeLetter(browser, "별", 1, haneul.url);
 
   // T-21 별이 저장하면 바로 내 편지에 "별 & 하늘"

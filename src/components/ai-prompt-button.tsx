@@ -26,7 +26,7 @@ export function AiPromptButton({ prompt }: { prompt: string }) {
         type="button"
         variant="outline"
         onClick={copy}
-        className="h-10 rounded-full bg-white px-5 text-sm font-semibold"
+        className="h-10 rounded-lg bg-white px-5 text-sm font-semibold"
       >
         ✦ 내 AI에게 더 물어보기
       </Button>
@@ -44,7 +44,7 @@ export function AiPromptButton({ prompt }: { prompt: string }) {
             value={prompt}
             rows={12}
             onFocus={(e) => e.currentTarget.select()}
-            className="w-full rounded-xl border bg-[var(--ice)] p-3 text-xs leading-relaxed"
+            className="w-full rounded-md border bg-[var(--ice)] p-3 text-xs leading-relaxed"
           />
         </div>
       )}

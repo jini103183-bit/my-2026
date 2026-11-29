@@ -23,12 +23,14 @@ function pick(d: Draft, qKey: string, choiceKeys: string[]): Draft {
 }
 
 describe("STEPS (질문 화면 순서)", () => {
-  test("22칸: 장 넘김 카드 1 → 올해 10 → 장 넘김 카드 2 → 내년 10", () => {
-    expect(STEPS).toHaveLength(22);
+  test("28칸: 카드 1 → 올해 10 → 카드 2 → 내년 10 → 카드 3 → 나라는 사람 5", () => {
+    expect(STEPS).toHaveLength(28);
     expect(STEPS[0]).toEqual({ kind: "chapter", part: "year" });
     expect(STEPS.slice(1, 11)).toEqual(QUESTIONS.slice(0, 10).map((q) => ({ kind: "question", questionKey: q.key })));
     expect(STEPS[11]).toEqual({ kind: "chapter", part: "next" });
-    expect(STEPS.slice(12)).toEqual(QUESTIONS.slice(10).map((q) => ({ kind: "question", questionKey: q.key })));
+    expect(STEPS.slice(12, 22)).toEqual(QUESTIONS.slice(10, 20).map((q) => ({ kind: "question", questionKey: q.key })));
+    expect(STEPS[22]).toEqual({ kind: "chapter", part: "me" });
+    expect(STEPS.slice(23)).toEqual(QUESTIONS.slice(20).map((q) => ({ kind: "question", questionKey: q.key })));
   });
 });
 
@@ -154,8 +156,8 @@ describe("nextStep / prevStep (F-06)", () => {
     expect(nextStep(11)).toBe(12);
   });
 
-  test("마지막(20번) 다음은 그대로", () => {
-    expect(nextStep(21)).toBe(21);
+  test("마지막(25번) 다음은 그대로", () => {
+    expect(nextStep(27)).toBe(27);
   });
 
   test("이전은 장 넘김 카드를 건너뛴다: 11번(칸 12) → 10번(칸 10)", () => {

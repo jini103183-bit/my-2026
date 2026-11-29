@@ -98,7 +98,7 @@ export function ResultActions({
           )))}
       {view === "other-with-mine" && myResult && <CompareBox a={myResult} b={result} />}
       {view !== "other-only" && view !== null && pairFailed && (
-        <p className="rounded-2xl border border-dashed bg-white/80 p-5 text-center text-sm text-muted-foreground">
+        <p className="rounded-md border border-dashed bg-white/80 p-5 text-center text-sm text-muted-foreground">
           비교를 불러오지 못했어요.
         </p>
       )}
@@ -110,9 +110,9 @@ export function ResultActions({
           type="button"
           variant="outline"
           onClick={() => router.push(`/r/${myCode}`)}
-          className="h-13 w-full rounded-full bg-white text-base font-bold"
+          className="h-13 w-full rounded-lg bg-white text-base font-bold"
         >
-          내 편지 보기
+          내 영수증 보기
         </Button>
       )}
       {view === "other-only" && (
@@ -123,9 +123,9 @@ export function ResultActions({
             saveInvitedBy(shareCode);
             router.push("/");
           }}
-          className="h-13 w-full rounded-full text-base font-bold shadow-[0_6px_14px_rgba(31,42,68,0.18)]"
+          className="h-13 w-full rounded-lg text-base font-bold shadow-[3px_3px_0_var(--point)]"
         >
-          나도 답장 쓰기
+          나도 정산하기
         </Button>
       )}
     </>

@@ -4,7 +4,7 @@ import type { Choice } from "@/content/questions";
 import { MAX_CHOICES } from "@/lib/draft";
 import { cn } from "@/lib/utils";
 
-// F-03 단어 질문(라벨 스티커) / F-04 보기 질문(둥근 알약 목록). 둘 다 1~3개 (docs/디자인.md 3·4항)
+// F-03 단어 질문(태그) / F-04 보기 질문(세로 목록). 고르면 포인트 컬러. 둘 다 1~3개 (docs/디자인.md 3·4항)
 export function ChoicePicker({
   label,
   kind,
@@ -37,11 +37,11 @@ export function ChoicePicker({
               aria-pressed={on}
               onClick={() => onToggle(c.key)}
               className={cn(
-                "rounded-full border-[1.5px] text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                kind === "word" ? "px-3.5 py-1.5" : "w-full px-5 py-3 text-base",
+                "rounded-md border-[1.5px] text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                kind === "word" ? "px-3 py-1.5" : "w-full px-4 py-2.5 text-[15px]",
                 on
-                  ? "border-primary bg-accent font-extrabold text-foreground"
-                  : "border-border bg-white font-semibold text-foreground hover:border-primary/40",
+                  ? "border-[var(--point)] bg-[var(--point-soft)] font-bold text-foreground"
+                  : "border-border bg-white text-foreground hover:border-foreground/50",
               )}
             >
               {c.label}

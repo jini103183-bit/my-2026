@@ -20,8 +20,8 @@ const asSteps = (part: Part): Step[] => [
   ...QUESTIONS.filter((q) => q.part === part).map((q): Step => ({ kind: "question", questionKey: q.key })),
 ];
 
-/** 질문 화면 순서: 장 넘김 카드 1 → 올해 10 → 장 넘김 카드 2 → 내년 10 (22칸) */
-export const STEPS: Step[] = [...asSteps("year"), ...asSteps("next")];
+/** 질문 화면 순서: 카드 1 → 올해 10 → 카드 2 → 내년 10 → 카드 3 → 나라는 사람 5 (28칸) */
+export const STEPS: Step[] = [...asSteps("year"), ...asSteps("next"), ...asSteps("me")];
 
 export function emptyDraft(nickname: string): Draft {
   return { nickname, step: 0, answers: {} };
@@ -82,16 +82,17 @@ export function prevStep(step: number): number {
   return step;
 }
 
-/** 지금까지 지나온 질문 수 (진행 막대용, 0~20) */
+/** 지금까지 지나온 질문 수 (진행 막대용, 0~25) */
 export function questionsBefore(step: number): number {
   return STEPS.slice(0, step).filter((s) => s.kind === "question").length;
 }
 
 /** "올해 · 3 / 10" 라벨. 장 넘김 카드 칸은 null */
-export function stepLabel(step: number): { part: Part; index: number; total: 10 } | null {
+export function stepLabel(step: number): { part: Part; index: number; total: number } | null {
   const s = STEPS[step];
   if (!s || s.kind === "chapter") return null;
   const q = questionByKey(s.questionKey)!;
-  const index = QUESTIONS.filter((x) => x.part === q.part).findIndex((x) => x.key === q.key) + 1;
-  return { part: q.part, index, total: 10 };
+  const same = QUESTIONS.filter((x) => x.part === q.part);
+  const index = same.findIndex((x) => x.key === q.key) + 1;
+  return { part: q.part, index, total: same.length };
 }

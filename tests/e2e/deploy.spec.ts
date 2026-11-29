@@ -7,9 +7,9 @@ const shots = "tests/e2e/__shots__/deploy";
 test.describe.configure({ mode: "serial", timeout: 180_000 });
 
 async function deleteMine(page: Page) {
-  await page.getByRole("button", { name: "내 편지 지우기" }).click();
+  await page.getByRole("button", { name: "내 영수증 지우기" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "지우기", exact: true }).click();
-  await expect(page.getByText("편지를 지웠어요")).toBeVisible();
+  await expect(page.getByText("영수증을 지웠어요")).toBeVisible();
 }
 
 for (const [label, size] of [
@@ -20,13 +20,13 @@ for (const [label, size] of [
   test(`T-29 시작 화면 ${label}px: 옆으로 밀리지 않음`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "올해의 나에게 편지를 써요" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "올해의 나를 정산해요" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `${shots}/start-${label}.png`, fullPage: true });
   });
 }
 
-test("T-30 다크 모드 폰에서도 밝은 편지지 바탕에 남색 글씨로 읽힌다", async ({ page }) => {
+test("T-30 다크 모드 폰에서도 회색 바탕 위 흰 영수증에 검은 글씨로 읽힌다", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -35,8 +35,8 @@ test("T-30 다크 모드 폰에서도 밝은 편지지 바탕에 남색 글씨�
     const h1 = getComputedStyle(document.querySelector("h1")!);
     return { bg: body.backgroundColor, text: h1.color };
   });
-  expect(colors.bg).toBe("rgb(255, 255, 255)");
-  expect(colors.text).toBe("rgb(31, 42, 68)");
+  expect(colors.bg).toBe("rgb(228, 227, 222)");
+  expect(colors.text).toBe("rgb(28, 28, 28)");
   await page.screenshot({ path: `${shots}/dark-390.png` });
 });
 
@@ -45,28 +45,28 @@ test("배포에서는 가짜 편지(fake-*)가 열리지 않는다", async ({ pa
   await expect(page.getByText("이 링크를 찾을 수 없어요. 받은 링크를 다시 확인해 주세요.")).toBeVisible();
 });
 
-test("핵심 흐름: 하늘 저장 → 부치기 창 → 별이 답장 → 서로의 비교 → 둘 다 지우기", async ({ browser }) => {
+test("핵심 흐름: 하늘 저장 → 공유 창 → 별이 답장 → 서로의 비교 → 둘 다 지우기", async ({ browser }) => {
   // 하늘
   const hctx = await browser.newContext();
   const h = await hctx.newPage();
   await answerAll(h, "하늘");
-  await h.getByRole("button", { name: "편지 완성하기" }).click();
+  await h.getByRole("button", { name: "영수증 뽑기" }).click();
   await expect(h).toHaveURL(/\/r\/[a-z0-9]{12}$/);
   const haneulUrl = h.url();
-  await expect(h.getByRole("article", { name: "하늘에게 온 편지" })).toBeVisible();
-  await h.getByRole("button", { name: "편지 부치기" }).click();
-  await expect(h.getByRole("dialog", { name: "편지 부치기" }).getByText(haneulUrl)).toBeVisible();
+  await expect(h.getByRole("article", { name: "하늘의 2026 영수증" })).toBeVisible();
+  await h.getByRole("button", { name: "영수증 공유하기" }).click();
+  await expect(h.getByRole("dialog", { name: "영수증 공유하기" }).getByText(haneulUrl)).toBeVisible();
   await h.keyboard.press("Escape");
 
-  // 별: 하늘의 링크 → ③-다 → [나도 답장 쓰기] → 저장
+  // 별: 하늘의 링크 → ③-다 → [나도 정산하기] → 저장
   const bctx = await browser.newContext();
   const b = await bctx.newPage();
   await b.goto(haneulUrl);
   await expect(b.getByRole("region", { name: "💬 하늘에게 물어봐 주세요" })).toBeVisible();
-  await b.getByRole("button", { name: "나도 답장 쓰기" }).click();
+  await b.getByRole("button", { name: "나도 정산하기" }).click();
   await expect(b.getByText("하늘이 보낸 질문이에요")).toBeVisible();
   await answerAll(b, "별", 1);
-  await b.getByRole("button", { name: "편지 완성하기" }).click();
+  await b.getByRole("button", { name: "영수증 뽑기" }).click();
   await expect(b).toHaveURL(/\/r\/[a-z0-9]{12}$/);
   await expect(b.getByRole("region", { name: "별 & 하늘" })).toBeVisible();
   await b.setViewportSize({ width: 390, height: 844 });

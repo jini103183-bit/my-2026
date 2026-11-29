@@ -3,12 +3,13 @@ import { asOwnerOf } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
-test("T-13 코멘트 편지: 우표, '하늘에게', 세 문단, 'From. 나의 2026'", async ({ page }) => {
+test("T-13 결과 영수증: 손님 하늘, 정산 완료 도장, 점원 한마디 네 문단, 'From. 나의 2026'", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  const letter = page.getByRole("article", { name: "하늘에게 온 편지" });
+  const letter = page.getByRole("article", { name: "하늘의 2026 영수증" });
   await expect(letter).toBeVisible();
   await expect(letter.getByText("하늘에게", { exact: true })).toBeVisible();
-  await expect(letter.getByTestId("letter-paragraph")).toHaveCount(3);
+  await expect(letter.getByTestId("letter-paragraph")).toHaveCount(4);
+  await expect(letter.getByText("성장 + 롤러코스터")).toBeVisible(); // TOTAL
   await expect(letter.getByText("From. 나의 2026")).toBeVisible();
   await expect(letter.getByTestId("stamp")).toBeVisible();
   await expect(letter).toContainText("올해를 성장과 롤러코스터로 기억하는 너는");
@@ -21,22 +22,23 @@ test("T-13 코멘트 편지: 우표, '하늘에게', 세 문단, 'From. 나의 2
   await page.screenshot({ path: `${shots}/t13-letter-390.png`, fullPage: true });
 });
 
-test("T-05 한마디는 편지에 사진 메모로 붙는다", async ({ page }) => {
+test("T-05 한마디는 영수증 품목 아래 메모로 붙는다", async ({ page }) => {
   await page.goto("/r/fake-haneul");
   await expect(page.getByTestId("photo-note").filter({ hasText: "제주 한 달 살기!" })).toBeVisible();
   await expect(page.getByTestId("photo-note").filter({ hasText: "회사 앞에서 받은 문자 한 통" })).toBeVisible();
 });
 
-test("T-13 '답 모두 보기'를 펼치면 20개 질문의 답이 순서대로, 한마디는 따옴표로", async ({ page }) => {
+test("T-13 영수증 품목: 25개 질문의 답이 장별로 순서대로, 한마디는 따옴표로", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  const all = page.getByTestId("all-answers");
-  await expect(all.locator("li").first()).not.toBeVisible();
-  await page.getByText("답 모두 보기").click();
-  await expect(all.getByRole("listitem")).toHaveCount(20);
-  await expect(all.getByRole("listitem").first()).toContainText("올해를 한 단어로 말하면");
-  await expect(all.getByRole("listitem").first()).toContainText("성장, 롤러코스터");
-  await expect(all.getByRole("listitem").nth(11)).toContainText("“제주 한 달 살기!”");
-  await expect(all.getByRole("listitem").last()).toContainText("내년에도 함께할 사람에게 하고 싶은 말");
+  const items = page.getByTestId("receipt-items").getByRole("listitem");
+  await expect(items).toHaveCount(25);
+  await expect(items.first()).toContainText("01");
+  await expect(items.first()).toContainText("올해를 한 단어로 말하면");
+  await expect(items.first()).toContainText("성장, 롤러코스터");
+  await expect(items.nth(11)).toContainText("“제주 한 달 살기!”");
+  await expect(items.nth(19)).toContainText("내년에도 함께할 사람에게 하고 싶은 말");
+  await expect(items.last()).toContainText("나를 지키는 단어");
+  await expect(items.last()).toContainText("배려");
 });
 
 test("T-14 내가 볼 때는 '💬 이런 질문을 받을 수 있어요' 아래 질문 3개", async ({ page }) => {
