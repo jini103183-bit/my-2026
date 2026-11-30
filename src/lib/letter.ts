@@ -18,7 +18,7 @@ export function buildLetter(r: ResultView): Letter {
   const paragraphs = LETTER_PARAGRAPHS.map((keys) =>
     keys.flatMap((key): Sentence[] => {
       const a = answers.get(key);
-      if (!a) return [];
+      if (!a || a.choices.length === 0) return []; // 한마디만 쓴 질문은 편지 문장 없이 건너뛴다
       const marks = a.choices.map((c) => c.label);
       const text =
         a.question.kind === "word"

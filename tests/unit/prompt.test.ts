@@ -63,4 +63,9 @@ describe("buildPrompt (F-15)", () => {
     };
     expect(buildPrompt(r)).not.toContain("올해 가장 많이 한 말");
   });
+
+  test("고르지 않고 한마디만 쓴 답은 따옴표로 그대로", () => {
+    const r = { ...FAKE_HANEUL, answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_words" ? { ...a, choiceKeys: [], note: "말로 다 못 해" } : a)) };
+    expect(buildPrompt(r).split(String.fromCharCode(10))).toContain('- 올해 가장 많이 한 말: "말로 다 못 해"');
+  });
 });

@@ -33,9 +33,9 @@ test("T-03 고른 단어를 다시 누르면 풀리고 '선택 2 / 3'이 된다"
   await expect(page.getByText("선택 2 / 3")).toBeVisible();
 });
 
-test("T-34 하나도 안 고르면 [다음]이 흐리고 '마음에 가까운 걸 하나 이상 골라 주세요'", async ({ page }) => {
+test("T-34 하나도 안 고르고 한마디도 없으면 [다음]이 흐리고 '하나 이상 고르거나 한마디를 적어 주세요'", async ({ page }) => {
   await expect(page.getByRole("button", { name: "다음" })).toBeDisabled();
-  await expect(page.getByText("마음에 가까운 걸 하나 이상 골라 주세요")).toBeVisible();
+  await expect(page.getByText("하나 이상 고르거나 한마디를 적어 주세요")).toBeVisible();
   await choice(page, "성장").click();
   await expect(page.getByRole("button", { name: "다음" })).toBeEnabled();
 });
@@ -54,4 +54,12 @@ test("[다음]을 누르면 2번 '가장 많이 한 말은?'과 '올해 · 2 / 1
   await page.getByRole("button", { name: "다음" }).click();
   await expect(page.getByRole("heading", { name: "가장 많이 한 말은?" })).toBeVisible();
   await expect(page.getByText("올해 · 2 / 10")).toBeVisible();
+});
+
+test("고르지 않고 한마디만 적어도 [다음]으로 넘어간다", async ({ page }) => {
+  await expect(page.getByRole("button", { name: "다음" })).toBeDisabled();
+  await page.getByLabel("한마디 덧붙이기").fill("말로 다 못 해");
+  await expect(page.getByText("하나 이상 고르거나 한마디를 적어 주세요")).toHaveCount(0);
+  await page.getByRole("button", { name: "다음" }).click();
+  await expect(page.getByRole("heading", { name: "가장 많이 한 말은?" })).toBeVisible();
 });

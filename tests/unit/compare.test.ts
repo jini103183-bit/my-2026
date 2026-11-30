@@ -46,4 +46,11 @@ describe("compareResults (F-13)", () => {
   test("같은 결과끼리면 모든 질문이 same", () => {
     expect(compareResults(FAKE_HANEUL, FAKE_HANEUL).same).toHaveLength(25);
   });
+
+  test("한마디만 쓴 질문은 same에도 diffs에도 넣지 않는다", () => {
+    const b: ResultView = { ...FAKE_BYEOL, answers: FAKE_BYEOL.answers.map((x) => (x.questionKey === "y02_words" ? { ...x, choiceKeys: [], note: "말로 다 못 해" } : x)) };
+    const r = compareResults(FAKE_HANEUL, b);
+    expect(r.same.map((s) => s.questionKey)).not.toContain("y02_words");
+    expect(r.diffs.map((d) => d.questionKey)).not.toContain("y02_words");
+  });
 });

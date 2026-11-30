@@ -29,9 +29,15 @@ describe("validateResultInput (A-01 보내는 데이터)", () => {
     expect(validateResultInput({ ...v, answers: v.answers.slice(1) })).toEqual({ ok: false, error: "INVALID_ANSWERS" });
   });
 
-  test("T-47 한 질문에 4개, 0개 → INVALID_ANSWERS", () => {
+  test("T-47 한 질문에 4개, 또는 0개인데 한마디도 없으면 → INVALID_ANSWERS", () => {
     expect(validateResultInput(withAnswer(0, { choiceKeys: ["c01", "c02", "c03", "c04"] })).ok).toBe(false);
-    expect(validateResultInput(withAnswer(0, { choiceKeys: [] })).ok).toBe(false);
+    expect(validateResultInput(withAnswer(0, { choiceKeys: [], note: "" })).ok).toBe(false);
+    expect(validateResultInput(withAnswer(0, { choiceKeys: [], note: "  " + String.fromCharCode(10) + " " })).ok).toBe(false);
+  });
+
+  test("고르지 않고 한마디만 쓴 답은 받는다", () => {
+    const r = validateResultInput(withAnswer(0, { choiceKeys: [], note: "말로 다 못 해" }));
+    expect(r.ok && r.data.answers[0]).toEqual(expect.objectContaining({ choiceKeys: [], note: "말로 다 못 해" }));
   });
 
   test("T-48 그 질문에 없는 번호, 같은 번호 두 번, 없는 질문 번호 → INVALID_ANSWERS", () => {

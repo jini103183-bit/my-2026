@@ -50,8 +50,9 @@ export function buildPrompt(r: ResultView, theme: PromptTheme = "comfort"): stri
     ...QUESTIONS.filter((q) => q.part === part).flatMap((q) => {
       const a = answers.get(q.key);
       if (!a) return [];
-      const note = a.note.trim() ? ` ("${a.note.trim()}")` : "";
-      return [`- ${q.promptLabel}: ${a.choices.map((c) => c.label).join(", ")}${note}`];
+      const note = a.note.trim();
+      if (a.choices.length === 0) return [`- ${q.promptLabel}: "${note}"`]; // 고르지 않고 직접 쓴 답
+      return [`- ${q.promptLabel}: ${a.choices.map((c) => c.label).join(", ")}${note ? ` ("${note}")` : ""}`];
     }),
   ];
   return [

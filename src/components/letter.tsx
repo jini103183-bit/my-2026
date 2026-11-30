@@ -134,6 +134,8 @@ export function Letter({
 }) {
   const answers = resolveAnswers(result);
   const first = answers.get(QUESTIONS[0].key);
+  // 1번을 고르지 않고 한마디만 썼으면 그 말이 올해의 한 단어
+  const wordOfYear = !first ? "—" : first.choices.length > 0 ? first.choices.map((c) => c.label).join(" + ") : `“${first.note}”`;
   let no = 0;
   return (
     <article
@@ -193,7 +195,7 @@ export function Letter({
           <div className="relative min-h-36">
             <p className="dot-print text-base">WORD OF THE YEAR</p>
             <p className="mt-1 text-right text-xl font-bold text-[var(--point)]">
-              {first ? first.choices.map((c) => c.label).join(" + ") : "—"}
+              {wordOfYear}
             </p>
             <SmileStamp />
           </div>
@@ -226,9 +228,13 @@ export function Letter({
                           {q.promptLabel}
                         </span>
                         <span className="self-end text-right font-bold">
-                          {a ? a.choices.map((c) => c.label).join(", ") : "—"}
+                          {!a
+                            ? "—"
+                            : a.choices.length > 0
+                              ? a.choices.map((c) => c.label).join(", ")
+                              : `“${a.note}”` /* 고르지 않고 한마디만 쓴 답 */}
                         </span>
-                        {a?.note && (
+                        {a?.note && a.choices.length > 0 && (
                           <span
                             data-testid="photo-note"
                             className="self-end text-right text-xs text-[var(--point)]"
@@ -248,7 +254,7 @@ export function Letter({
           <div className="relative min-h-36">
             <p className="dot-print text-base">WORD OF THE YEAR</p>
             <p className="mt-1 text-right text-xl font-bold text-[var(--point)]">
-              {first ? first.choices.map((c) => c.label).join(" + ") : "—"}
+              {wordOfYear}
             </p>
             <SmileStamp />
           </div>

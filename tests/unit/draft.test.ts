@@ -137,10 +137,11 @@ describe("setNote (F-05)", () => {
     expect(setNote(emptyDraft("별"), q1.key, "").draft.answers[q1.key]).toEqual({ choiceKeys: [], note: "" });
   });
 
-  test("아직 고르지 않은 질문에도 한마디를 먼저 적을 수 있다", () => {
+  test("고르지 않고 한마디만 적어도 넘어갈 수 있다 (공백뿐이면 안 됨)", () => {
     const r = setNote(emptyDraft("별"), q1.key, "먼저 적기");
     expect(r.draft.answers[q1.key]).toEqual({ choiceKeys: [], note: "먼저 적기" });
-    expect(canGoNext({ ...r.draft, step: 1 })).toBe(false);
+    expect(canGoNext({ ...r.draft, step: 1 })).toBe(true);
+    expect(canGoNext({ ...setNote(emptyDraft("별"), q1.key, "   ").draft, step: 1 })).toBe(false);
   });
 
   test("없는 질문은 무시한다", () => {

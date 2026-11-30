@@ -61,4 +61,9 @@ describe("buildLetter (F-09)", () => {
     const r = { ...FAKE_HANEUL, answers: [...FAKE_HANEUL.answers, { questionKey: "zz99_old", choiceKeys: ["c01"], note: "" }] };
     expect(() => buildLetter(r)).not.toThrow();
   });
+
+  test("한마디만 쓴 질문은 편지 문장 없이 건너뛴다", () => {
+    const r = { ...FAKE_HANEUL, answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_words" ? { ...a, choiceKeys: [], note: "말로 다 못 해" } : a)) };
+    expect(buildLetter(r).paragraphs[0].map((s) => s.questionKey)).not.toContain("y02_words");
+  });
 });

@@ -25,7 +25,7 @@ import { clearDraft, clearInvitedBy, loadDraft, loadInvitedBy, saveDraft, saveMi
 
 // ② 질문 화면 (기능명세서 F-03~F-06): 장 넘김 카드 3장 + 질문 25개, [이전]/[다음], 진행 막대, 자동 저장
 const PART_LABEL = { year: "올해", next: "내년", me: "나라는 사람" } as const;
-const MSG_NEED = "마음에 가까운 걸 하나 이상 골라 주세요";
+const MSG_NEED = "하나 이상 고르거나 한마디를 적어 주세요";
 const MSG_FULL = `${MAX_CHOICES}개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요`;
 const LAST_STEP = STEPS.length - 1;
 
@@ -83,7 +83,8 @@ export function QuestionFlow() {
   const q = questionByKey(step.questionKey)!;
   const label = stepLabel(draft.step)!;
   const selected = choicesOf(draft, q.key);
-  const message = full ? MSG_FULL : selected.length === 0 ? MSG_NEED : null;
+  const hasNote = (draft.answers[q.key]?.note ?? "").trim() !== "";
+  const message = full ? MSG_FULL : selected.length === 0 && !hasNote ? MSG_NEED : null;
   const isFirst = prevStep(draft.step) === draft.step;
   const isLast = draft.step === LAST_STEP;
 

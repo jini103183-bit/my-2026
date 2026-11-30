@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { answerAll } from "./helpers";
+import { answerAll, answerAndNext, startLetter } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
@@ -88,3 +88,19 @@ test("T-42 브라우저 저장이 막혀도 편지는 만들어지고, 기억하
 });
 
 // 없는 결과 주소의 안내는 result-view.spec.ts의 T-40에서 확인한다.
+
+test("1번을 고르지 않고 한마디만 써도 저장되고, 영수증 'WORD OF THE YEAR'에 그 말이 나온다", async ({ page }) => {
+  await startLetter(page, "하늘");
+  await page.getByLabel("한마디 덧붙이기").fill("말로 다 못 해");
+  await page.getByRole("button", { name: "다음" }).click();
+  for (let i = 0; i < 9; i++) await answerAndNext(page);
+  await page.getByRole("button", { name: "펼치기" }).click();
+  for (let i = 0; i < 10; i++) await answerAndNext(page);
+  await page.getByRole("button", { name: "펼치기" }).click();
+  for (let i = 0; i < 4; i++) await answerAndNext(page);
+  await page.getByRole("group").getByRole("button").first().click();
+  await page.getByRole("button", { name: "영수증 뽑기" }).click();
+  await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
+  const receipt = page.getByRole("article", { name: "하늘의 2026 기록" });
+  await expect(receipt.getByText("“말로 다 못 해”")).toBeVisible();
+});

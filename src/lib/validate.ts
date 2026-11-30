@@ -47,7 +47,7 @@ export function validateResultInput(
   const answers = input.answers.map((a) => ({ ...a, note: cleanNote(a.note ?? "") }));
   if (answers.some((a) => Array.from(a.note).length > NOTE_MAX)) return { ok: false, error: "NOTE_TOO_LONG" };
 
-  // 질문 20개 모두, 질문마다 한 번, 그 질문의 선택지 1~3개, 중복 없음
+  // 질문 25개 모두, 질문마다 한 번, 그 질문의 선택지 0~3개(0개면 한마디 필수), 중복 없음
   if (answers.length !== QUESTIONS.length) return { ok: false, error: "INVALID_ANSWERS" };
   const seen = new Set<string>();
   for (const a of answers) {
@@ -55,7 +55,8 @@ export function validateResultInput(
     if (!q || seen.has(a.questionKey)) return { ok: false, error: "INVALID_ANSWERS" };
     seen.add(a.questionKey);
     const n = a.choiceKeys.length;
-    if (n < 1 || n > MAX_CHOICES || new Set(a.choiceKeys).size !== n) return { ok: false, error: "INVALID_ANSWERS" };
+    if (n > MAX_CHOICES || new Set(a.choiceKeys).size !== n) return { ok: false, error: "INVALID_ANSWERS" };
+    if (n === 0 && a.note === "") return { ok: false, error: "INVALID_ANSWERS" };
     if (!a.choiceKeys.every((k) => q.choices.some((c) => c.key === k))) return { ok: false, error: "INVALID_ANSWERS" };
   }
 

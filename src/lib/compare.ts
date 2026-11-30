@@ -20,7 +20,7 @@ export function compareResults(a: ResultView, b: ResultView): Comparison {
   for (const q of QUESTIONS) {
     const x = ra.get(q.key);
     const y = rb.get(q.key);
-    if (!x || !y) continue;
+    if (!x || !y || x.choices.length === 0 || y.choices.length === 0) continue; // 한마디만 쓴 답은 비교하지 않는다
     const xs = x.choices.map((c) => c.key);
     const ys = y.choices.map((c) => c.key);
     const both = xs.filter((k) => ys.includes(k));

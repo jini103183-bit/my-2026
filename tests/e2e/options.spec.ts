@@ -35,9 +35,9 @@ test("T-04 보기 2개를 고르면 둘 다 강조되고 '선택 2 / 3', 하나�
   await expect(page.getByText("선택 1 / 3")).toBeVisible();
 });
 
-test("T-36 보기를 하나도 안 고르면 [다음]이 흐리고 '마음에 가까운 걸 하나 이상 골라 주세요'", async ({ page }) => {
+test("T-36 보기를 하나도 안 고르면 [다음]이 흐리고 '하나 이상 고르거나 한마디를 적어 주세요'", async ({ page }) => {
   await expect(page.getByRole("button", { name: "다음" })).toBeDisabled();
-  await expect(page.getByText("마음에 가까운 걸 하나 이상 골라 주세요")).toBeVisible();
+  await expect(page.getByText("하나 이상 고르거나 한마디를 적어 주세요")).toBeVisible();
 });
 
 test("T-35 보기 질문에서도 4번째는 거절하고 안내한다", async ({ page }) => {

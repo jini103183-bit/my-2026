@@ -68,7 +68,8 @@ export function canGoNext(d: Draft): boolean {
   const step = STEPS[d.step];
   if (!step) return false;
   if (step.kind === "chapter") return true;
-  return choicesOf(d, step.questionKey).length > 0;
+  // 하나 이상 고르거나, 고르지 않았어도 한마디를 적었으면 넘어간다
+  return choicesOf(d, step.questionKey).length > 0 || (d.answers[step.questionKey]?.note ?? "").trim() !== "";
 }
 
 /** 다음 칸. 마지막 칸에서는 그대로 (F-06) */
