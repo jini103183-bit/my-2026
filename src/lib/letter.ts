@@ -5,12 +5,12 @@ import { resolveAnswers, type ResultView } from "@/lib/result-view";
 export type Sentence = { questionKey: string; text: string; marks: string[]; note?: string };
 export type Letter = { to: string; paragraphs: Sentence[][]; from: "나의 2026" };
 
-/** 문단: ① 올해 돌아보기 ② 올해의 나 ③ 내년 (단어 3 + 보기 2) ④ 나라는 사람 */
+/** 문단: ① 올해의 기록 1~5 ② 6~10 ③ 나를 이해하는 시간 11~15 ④ 내년의 약속 16·17·21·22·24 (docs/질문_초안.md 0항) */
 export const LETTER_PARAGRAPHS: string[][] = [
-  ["y01_word", "y02_words", "y03_support", "y04_myself", "y05_scene"],
+  ["y01_word", "y02_self", "y03_support", "y04_myself", "y05_scene"],
   ["y06_tired", "y07_newme", "y08_quit", "y09_temp", "y10_sentence"],
-  ["n11_bag", "n12_try", "n13_place", "n18_say", "n19_season"],
-  ["m21_energy", "m22_charge", "m23_drain", "m24_friends", "m25_value"],
+  ["m11_energy", "m12_charge", "m13_drain", "m14_value", "m15_cheer"],
+  ["n16_bag", "n17_try", "n21_hope", "n22_allow", "n24_moment"],
 ];
 
 export function buildLetter(r: ResultView): Letter {

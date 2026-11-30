@@ -1,4 +1,4 @@
-import { QUESTIONS, type Part } from "@/content/questions";
+import { CHAPTERS, PART_ORDER, QUESTIONS, type Part } from "@/content/questions";
 import { resolveAnswers, type ResultView } from "@/lib/result-view";
 
 // 내 AI에게 더 물어보기 프롬프트 (docs/기능명세서.md F-15, 질문_초안.md 3항)
@@ -12,7 +12,7 @@ export const PROMPT_THEMES: { key: PromptTheme; label: string; desc: string }[] 
   { key: "cheer", label: "응원받기", desc: "몰랐던 내 강점과 2027년의 응원" },
 ];
 
-const INTRO = "나는 연말을 맞아 올해, 내년, 그리고 나라는 사람에 대한 질문 25개에 답했어. 내 답은 아래와 같아.";
+const INTRO = "나는 연말을 맞아 올해를 돌아보고, 나를 이해하고, 내년을 약속하는 질문 25개에 답했어. 내 답은 아래와 같아.";
 
 const COMMON = [
   "내 답을 정리하거나 요약하지는 마. 내가 이미 아는 이야기 말고, 내가 미처 보지 못한 새로운 관점에서 이야기해 줘.",
@@ -41,12 +41,11 @@ const ASKS: Record<PromptTheme, string[]> = {
 
 const TONE = "말투는 다정하지만 과장하지 않게, 반말로 써 줘.";
 
-const PART_HEAD: Record<Part, string> = { year: "[올해]", next: "[내년]", me: "[나라는 사람]" };
 
 export function buildPrompt(r: ResultView, theme: PromptTheme = "comfort"): string {
   const answers = resolveAnswers(r);
   const section = (part: Part) => [
-    PART_HEAD[part],
+    `[${CHAPTERS[part].title}]`,
     ...QUESTIONS.filter((q) => q.part === part).flatMap((q) => {
       const a = answers.get(q.key);
       if (!a) return [];
@@ -58,12 +57,7 @@ export function buildPrompt(r: ResultView, theme: PromptTheme = "comfort"): stri
   return [
     INTRO,
     "",
-    ...section("year"),
-    "",
-    ...section("next"),
-    "",
-    ...section("me"),
-    "",
+    ...PART_ORDER.flatMap((p) => [...section(p), ""]),
     ...COMMON,
     "",
     ...ASKS[theme],

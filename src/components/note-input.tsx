@@ -15,9 +15,12 @@ const MSG_TOO_LONG = "한 줄(40자)까지 적을 수 있어요";
 export function NoteInput({
   initial,
   onCommit,
+  writeOnly = false,
 }: {
   initial: string;
   onCommit: (raw: string) => { value: string; tooLong: boolean };
+  /** 고르는 답 없이 직접 쓰기만 하는 질문 (25번) */
+  writeOnly?: boolean;
 }) {
   const [text, setText] = useState(initial);
   const [tooLong, setTooLong] = useState(false);
@@ -36,7 +39,8 @@ export function NoteInput({
   return (
     <div className="flex w-full flex-col gap-1.5 text-left">
       <label htmlFor="note" className="text-sm font-semibold">
-        한마디 덧붙이기 <span className="font-normal text-muted-foreground">(선택)</span>
+        {writeOnly ? "직접 적어 주세요" : "한마디 덧붙이기"}{" "}
+        {!writeOnly && <span className="font-normal text-muted-foreground">(선택)</span>}
       </label>
       <Input
         id="note"

@@ -14,30 +14,30 @@ export const FAKE_HANEUL: ResultView = {
   ...DATES,
   answers: [
     a("y01_word", ["c01", "c03"]), // 성장, 롤러코스터
-    a("y02_words", ["c02"]), // 일단 해보자
+    a("y02_self", ["c02"]), // 일단 해보자
     a("y03_support", ["c01"]), // 새벽 산책
     a("y04_myself", ["c06"]), // 끝까지 해냈을 때
     a("y05_scene", ["c01"], "회사 앞에서 받은 문자 한 통"), // 막차 창밖
-    a("y06_tired", ["c02"]), // 관계
+    a("y06_tired", ["c02"]), // 관계에서의 눈치
     a("y07_newme", ["c02"]), // 숨은 다정함
     a("y08_quit", ["c01"]), // 남과 비교하기
     a("y09_temp", ["c04"]), // 포근함
     a("y10_sentence", ["c01"]), // 그래도 잘 버텼다
-    a("n11_bag", ["c03"]), // 필름 카메라
-    a("n12_try", ["c01"], "제주 한 달 살기!"), // 긴 여행
-    a("n13_place", ["c01"]), // 바다
-    a("n14_time", ["c06"]), // 쉼
-    a("n15_lessen", ["c01"]), // 걱정
-    a("n16_hope", ["c01"]), // 덜 애쓰는 나
-    a("n17_gift", ["c01"]), // 손편지
-    a("n18_say", ["c02"]), // 쉬어도 돼
-    a("n19_season", ["c01"]), // 이른 봄
-    a("n20_message", ["c01"]), // 고마워
-    a("m21_energy", ["c03"]), // 다정함
-    a("m22_charge", ["c01"]), // 혼자 푹 잔다
-    a("m23_drain", ["c01"]), // 무례함
-    a("m24_friends", ["c03"]), // 다정한 사람
-    a("m25_value", ["c09"]), // 배려
+    a("m11_energy", ["c05"]), // 좋아하는 사람과 대화할 때
+    a("m12_charge", ["c01"]), // 혼자 푹 잔다
+    a("m13_drain", ["c01"]), // 무례함
+    a("m14_value", ["c09"]), // 배려
+    a("m15_cheer", ["c01"]), // 내 이야기를 들어주기
+    a("n16_bag", ["c03"]), // 필름 카메라
+    a("n17_try", ["c01"], "제주 한 달 살기!"), // 긴 여행
+    a("n18_habit", ["c03"]), // 가볍게 산책하기
+    a("n19_time", ["c06"]), // 휴식
+    a("n20_declutter", ["c01"]), // 안 쓰는 물건
+    a("n21_hope", ["c01"]), // 덜 애쓰는 나
+    a("n22_allow", ["c01"]), // 죄책감 없이 쉬기
+    a("n23_letgo", ["c01"]), // 습관적으로 휴대폰 확인하기
+    a("n24_moment", ["c01"]), // 기다리던 여행의 출발일
+    a("n25_song", [], "다 괜찮아질 거야"), // 직접 쓰기
   ],
 };
 
@@ -47,30 +47,30 @@ export const FAKE_BYEOL: ResultView = {
   ...DATES,
   answers: [
     a("y01_word", ["c01", "c09"]), // 성장, 시작
-    a("y02_words", ["c04"]), // 고마워
+    a("y02_self", ["c07"]), // 할 수 있어
     a("y03_support", ["c06", "c04"]), // 단톡방, 낮잠
     a("y04_myself", ["c03"]), // 좋아하는 걸 할 때
     a("y05_scene", ["c09"]), // 공항 출국장
-    a("y06_tired", ["c01"]), // 일
+    a("y06_tired", ["c01"]), // 끝이 보이지 않는 일
     a("y07_newme", ["c08"]), // 혼자 노는 힘
     a("y08_quit", ["c02"]), // 무리한 약속
     a("y09_temp", ["c04"]), // 포근함
     a("y10_sentence", ["c02"]), // 생각보다 많이 웃었다
-    a("n11_bag", ["c01", "c03"]), // 여권, 필름 카메라
-    a("n12_try", ["c01"], "오사카 같이 가자"), // 긴 여행
-    a("n13_place", ["c03"]), // 처음 가는 도시
-    a("n14_time", ["c03"]), // 친구
-    a("n15_lessen", ["c02"]), // 야근
-    a("n16_hope", ["c02"]), // 더 용감한 나
-    a("n17_gift", ["c07"]), // 여행 티켓
-    a("n18_say", ["c04"]), // 같이 하자
-    a("n19_season", ["c02"]), // 한여름 바다
-    a("n20_message", ["c06"]), // 같이 가자
-    a("m21_energy", ["c07"]), // 모험
-    a("m22_charge", ["c02"]), // 사람을 만난다
-    a("m23_drain", ["c03"]), // 재촉
-    a("m24_friends", ["c07"]), // 분위기 메이커
-    a("m25_value", ["c09"]), // 배려
+    a("m11_energy", ["c03"]), // 무언가를 만들 때
+    a("m12_charge", ["c02"]), // 사람을 만난다
+    a("m13_drain", ["c03"]), // 재촉
+    a("m14_value", ["c09"]), // 배려
+    a("m15_cheer", ["c07"]), // 잘할 수 있다고 응원해 주기
+    a("n16_bag", ["c01", "c03"]), // 여권, 필름 카메라
+    a("n17_try", ["c01"], "오사카 같이 가자"), // 긴 여행
+    a("n18_habit", ["c05"]), // 정기적으로 운동하기
+    a("n19_time", ["c03"]), // 친구와의 관계
+    a("n20_declutter", ["c02"]), // 옷장 속 짐
+    a("n21_hope", ["c02"]), // 더 용감한 나
+    a("n22_allow", ["c03"]), // 도움 요청하기
+    a("n23_letgo", ["c04"]), // 잠을 줄여 일하기
+    a("n24_moment", ["c03"]), // 오랜만의 재회
+    a("n25_song", [], "새해 복 많이 받아"), // 직접 쓰기
   ],
 };
 
@@ -84,6 +84,7 @@ export const FAKE_DAL: ResultView = {
   nickname: "달",
   answers: FAKE_HANEUL.answers.map((x) => {
     const q = QUESTIONS.find((q) => q.key === x.questionKey)!;
+    if (q.choices.length === 0) return a(x.questionKey, [], ""); // 직접 쓰기 질문은 건너뜀
     const other = [...q.choices].reverse().find((c) => !x.choiceKeys.includes(c.key))!;
     return a(x.questionKey, [other.key]);
   }),

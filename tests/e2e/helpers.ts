@@ -5,7 +5,7 @@ export async function startLetter(page: Page, nickname = "별") {
   await page.goto("/");
   await page.getByLabel("부를 이름").fill(nickname);
   await page.getByRole("button", { name: "시작하기" }).click();
-  await expect(page.getByText("첫 번째 장")).toBeVisible();
+  await expect(page.getByText("CHAPTER 01")).toBeVisible();
   await page.getByRole("button", { name: "펼치기" }).click();
   await expect(page.getByRole("heading", { name: "2026년을 한 단어로 표현한다면?" })).toBeVisible();
 }
@@ -18,16 +18,16 @@ export async function answerAndNext(page: Page, pick = 0) {
 
 export const choice = (page: Page, label: string) => page.getByRole("button", { name: label, exact: true });
 
-/** 시작부터 25번까지 모두 답하고, 25번에서 [영수증 뽑기]를 누르기 직전에서 멈춘다 */
+/** 시작부터 25번까지 모두 답하고, 25번(직접 쓰기)에 한마디를 적은 뒤 [영수증 뽑기]를 누르기 직전에서 멈춘다 */
 export async function answerAll(page: Page, nickname = "별", pick = 0) {
   await startLetter(page, nickname);
-  for (let i = 0; i < 10; i++) await answerAndNext(page, pick);
+  for (let i = 0; i < 10; i++) await answerAndNext(page, pick); // CHAPTER 01 올해의 기록
   await page.getByRole("button", { name: "펼치기" }).click();
-  for (let i = 0; i < 10; i++) await answerAndNext(page, pick);
+  for (let i = 0; i < 5; i++) await answerAndNext(page, pick); // CHAPTER 02 나를 이해하는 시간
   await page.getByRole("button", { name: "펼치기" }).click();
-  for (let i = 0; i < 4; i++) await answerAndNext(page, pick);
-  await expect(page.getByText("나라는 사람 · 5 / 5")).toBeVisible();
-  await page.getByRole("group").getByRole("button").nth(pick).click();
+  for (let i = 0; i < 9; i++) await answerAndNext(page, pick); // CHAPTER 03 내년의 약속 16~24
+  await expect(page.getByText("내년의 약속 · 10 / 10")).toBeVisible();
+  await page.getByLabel("직접 적어 주세요").fill("새해 복 많이 받아");
 }
 
 /** 새 폰(브라우저)에서 편지를 끝까지 써서 저장한다. 그 폰과 기록 주소를 돌려준다. */

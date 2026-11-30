@@ -6,25 +6,28 @@ describe("buildPrompt (F-15)", () => {
   const p = buildPrompt(FAKE_HANEUL, "comfort");
   const lines = p.split("\n");
 
-  test("첫 줄은 소개, 그다음 [올해] 10줄, [내년] 10줄, [나라는 사람] 5줄", () => {
-    expect(lines[0]).toBe("나는 연말을 맞아 올해, 내년, 그리고 나라는 사람에 대한 질문 25개에 답했어. 내 답은 아래와 같아.");
-    const y = lines.indexOf("[올해]");
-    const n = lines.indexOf("[내년]");
-    const m = lines.indexOf("[나라는 사람]");
+  test("첫 줄은 소개, 그다음 [올해의 기록] 10줄, [나를 이해하는 시간] 5줄, [내년의 약속] 10줄", () => {
+    expect(lines[0]).toBe("나는 연말을 맞아 올해를 돌아보고, 나를 이해하고, 내년을 약속하는 질문 25개에 답했어. 내 답은 아래와 같아.");
+    const y = lines.indexOf("[올해의 기록]");
+    const m = lines.indexOf("[나를 이해하는 시간]");
+    const n = lines.indexOf("[내년의 약속]");
+    expect(y).toBeLessThan(m);
+    expect(m).toBeLessThan(n);
     expect(lines.slice(y + 1, y + 11).every((l) => l.startsWith("- "))).toBe(true);
     expect(lines[y + 11]).toBe("");
-    expect(lines.slice(n + 1, n + 11).every((l) => l.startsWith("- "))).toBe(true);
     expect(lines.slice(m + 1, m + 6).every((l) => l.startsWith("- "))).toBe(true);
+    expect(lines.slice(n + 1, n + 11).every((l) => l.startsWith("- "))).toBe(true);
     expect(lines).toContain("- 방전됐을 때 나의 충전법: 혼자 푹 잔다");
   });
 
   test("줄마다 '- 프롬프트 이름: 고른 답들', 여러 개는 쉼표로", () => {
     expect(lines).toContain("- 2026년을 한 단어로 표현하면: 성장, 롤러코스터");
-    expect(lines).toContain("- 2027년에 기다려지는 순간: 이른 봄");
+    expect(lines).toContain("- 2027년에 기다려지는 순간: 기다리던 여행의 출발일");
+    expect(lines).toContain('- 2027년 새해에 듣고 싶은 노래나 말: "다 괜찮아질 거야"'); // 직접 쓰기
   });
 
   test("한마디는 괄호와 따옴표로", () => {
-    expect(lines).toContain('- 내년에 꼭 해 보고 싶은 것: 긴 여행 ("제주 한 달 살기!")');
+    expect(lines).toContain('- 내년에 꼭 경험하거나 도전해 보고 싶은 것: 긴 여행 ("제주 한 달 살기!")');
   });
 
   test("요약하지 말고 새로운 관점에서 — 세 테마 모두 같은 당부와 말투", () => {
@@ -59,13 +62,13 @@ describe("buildPrompt (F-15)", () => {
   test("모르는 번호뿐인 질문은 줄이 빠진다", () => {
     const r = {
       ...FAKE_HANEUL,
-      answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_words" ? { ...a, choiceKeys: ["c99"] } : a)),
+      answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_self" ? { ...a, choiceKeys: ["c99"] } : a)),
     };
-    expect(buildPrompt(r)).not.toContain("올해 가장 많이 한 말");
+    expect(buildPrompt(r)).not.toContain("올해 스스로에게 가장 자주 했던 말");
   });
 
   test("고르지 않고 한마디만 쓴 답은 따옴표로 그대로", () => {
-    const r = { ...FAKE_HANEUL, answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_words" ? { ...a, choiceKeys: [], note: "말로 다 못 해" } : a)) };
-    expect(buildPrompt(r).split(String.fromCharCode(10))).toContain('- 올해 가장 많이 한 말: "말로 다 못 해"');
+    const r = { ...FAKE_HANEUL, answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_self" ? { ...a, choiceKeys: [], note: "말로 다 못 해" } : a)) };
+    expect(buildPrompt(r).split(String.fromCharCode(10))).toContain('- 올해 스스로에게 가장 자주 했던 말: "말로 다 못 해"');
   });
 });

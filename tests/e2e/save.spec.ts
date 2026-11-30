@@ -45,8 +45,8 @@ test("T-38 인터넷이 끊기면 안내, 답은 그대로, 다시 연결하고 
   await context.setOffline(true);
   await page.getByRole("button", { name: "영수증 뽑기" }).click();
   await expect(page.getByText("저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.")).toBeVisible();
-  await expect(page.getByText("나라는 사람 · 5 / 5")).toBeVisible();
-  await expect(page.getByRole("group").getByRole("button", { pressed: true })).toHaveCount(1);
+  await expect(page.getByText("내년의 약속 · 10 / 10")).toBeVisible();
+  await expect(page.getByLabel("직접 적어 주세요")).toHaveValue("새해 복 많이 받아"); // 25번에 적은 말 그대로
   await page.screenshot({ path: `${shots}/t38-offline-pc.png` });
 
   await context.setOffline(false);
@@ -89,18 +89,24 @@ test("T-42 브라우저 저장이 막혀도 편지는 만들어지고, 기억하
 
 // 없는 결과 주소의 안내는 result-view.spec.ts의 T-40에서 확인한다.
 
-test("1번을 고르지 않고 한마디만 써도 저장되고, 영수증 'WORD OF THE YEAR'에 그 말이 나온다", async ({ page }) => {
+test("1번은 한마디만, 15번·25번은 건너뛰어도 저장되고, 영수증에 그 말과 PASS가 나온다", async ({ page }) => {
   await startLetter(page, "하늘");
   await page.getByLabel("한마디 덧붙이기").fill("말로 다 못 해");
   await page.getByRole("button", { name: "다음" }).click();
   for (let i = 0; i < 9; i++) await answerAndNext(page);
   await page.getByRole("button", { name: "펼치기" }).click();
-  for (let i = 0; i < 10; i++) await answerAndNext(page);
-  await page.getByRole("button", { name: "펼치기" }).click();
   for (let i = 0; i < 4; i++) await answerAndNext(page);
-  await page.getByRole("group").getByRole("button").first().click();
-  await page.getByRole("button", { name: "영수증 뽑기" }).click();
+  // 15번은 건너뛰기 → 영수증에 PASS
+  await page.getByRole("button", { name: "이 질문은 건너뛸래요" }).click();
+  await page.getByRole("button", { name: "펼치기" }).click();
+  for (let i = 0; i < 9; i++) await answerAndNext(page);
+  // 25번(직접 쓰기)도 건너뛰면 바로 영수증을 뽑는다
+  await page.getByRole("button", { name: "이 질문은 건너뛸래요" }).click();
   await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
   const receipt = page.getByRole("article", { name: "하늘의 2026 기록" });
   await expect(receipt.getByText("“말로 다 못 해”")).toBeVisible();
+  const other = await page.context().browser()!.newPage();
+  await other.goto(page.url());
+  await expect(other.getByRole("article", { name: "하늘의 2026 기록" }).getByText("PASS")).toHaveCount(2); // 15번·25번
+  await other.close();
 });

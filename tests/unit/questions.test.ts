@@ -1,33 +1,30 @@
 import { describe, expect, test } from "vitest";
-import { CHAPTERS, QUESTIONS } from "@/content/questions";
+import { CHAPTERS, PART_ORDER, QUESTIONS } from "@/content/questions";
 
-describe("질문 25개 콘텐츠 (질문_초안.md)", () => {
-  test("25개: 1~10번 올해, 11~20번 내년, 21~25번 나라는 사람", () => {
+const plain = (t: string) => t.replace(/ /g, " ");
+
+describe("질문 25개 콘텐츠 (질문_초안.md v7)", () => {
+  test("25개: 1~10 올해의 기록, 11~15 나를 이해하는 시간, 16~25 내년의 약속", () => {
     expect(QUESTIONS).toHaveLength(25);
-    QUESTIONS.forEach((q, i) => expect(q.part).toBe(i < 10 ? "year" : i < 20 ? "next" : "me"));
+    expect(PART_ORDER).toEqual(["year", "me", "next"]);
+    QUESTIONS.forEach((q, i) => expect(q.part).toBe(i < 10 ? "year" : i < 15 ? "me" : "next"));
   });
 
-  test("홀수 번호는 단어 질문, 짝수 번호는 보기 질문", () => {
-    QUESTIONS.forEach((q, i) => expect(q.kind).toBe(i % 2 === 0 ? "word" : "option"));
-  });
-
-  test("단어 질문은 선택지 24개, 보기 질문은 12~14개 (v4에서 2배)", () => {
-    for (const q of QUESTIONS) {
-      if (q.kind === "word") expect(q.choices).toHaveLength(24);
-      else {
-        expect(q.choices.length).toBeGreaterThanOrEqual(12);
-        expect(q.choices.length).toBeLessThanOrEqual(14);
-      }
-    }
-  });
-
-  test("질문 번호는 y01~y10, n11~n20, m21~m25로 시작하고 모두 다르다", () => {
+  test("질문 번호는 y01~y10, m11~m15, n16~n25로 시작하고 모두 다르다", () => {
     const keys = QUESTIONS.map((q) => q.key);
     expect(new Set(keys).size).toBe(25);
     QUESTIONS.forEach((q, i) => {
       const n = String(i + 1).padStart(2, "0");
-      expect(q.key.startsWith(`${i < 10 ? "y" : i < 20 ? "n" : "m"}${n}_`)).toBe(true);
+      expect(q.key.startsWith(`${i < 10 ? "y" : i < 15 ? "m" : "n"}${n}_`)).toBe(true);
     });
+  });
+
+  test("종류: 단어 8개 · 보기 16개 · 직접 쓰기 1개(25번), 직접 쓰기는 고르는 답이 없다", () => {
+    const count = (k: string) => QUESTIONS.filter((q) => q.kind === k).length;
+    expect([count("word"), count("option"), count("text")]).toEqual([8, 16, 1]);
+    expect(QUESTIONS[24].kind).toBe("text");
+    expect(QUESTIONS[24].choices).toEqual([]);
+    for (const q of QUESTIONS.filter((q) => q.kind !== "text")) expect(q.choices.length).toBeGreaterThanOrEqual(10);
   });
 
   test("한 질문 안에서 선택지 번호와 문구가 겹치지 않는다", () => {
@@ -54,18 +51,33 @@ describe("질문 25개 콘텐츠 (질문_초안.md)", () => {
     }
   });
 
-  test("T-81 질문 제목에는 '올해'·'내년'이 없다", () => {
+  test("T-81 질문 제목에는 '올해'·'내년'이 없다 (시점은 위 작은 라벨로)", () => {
     for (const q of QUESTIONS) expect(q.title).not.toMatch(/올해|내년/);
   });
 
-  test("첫 질문은 '2026년을 한 단어로 표현한다면?', 마지막은 '함께할 사람에게 하고 싶은 말은?'", () => {
-    expect(QUESTIONS[0].title.replace(/ /g, " ")).toBe("2026년을 한 단어로 표현한다면?");
-    expect(QUESTIONS[19].title).toBe("함께할 사람에게 하고 싶은 말은?");
-    expect(QUESTIONS[24].title).toBe("나를 지키는 단어 하나는?");
+  test("사용자가 정한 질문 문장", () => {
+    expect(plain(QUESTIONS[0].title)).toBe("2026년을 한 단어로 표현한다면?");
+    expect(QUESTIONS[1].title).toBe("스스로에게 가장 자주 했던 말은?");
+    expect(QUESTIONS[10].title).toBe("나는 어떤 순간에 에너지를 얻을까?");
+    expect(QUESTIONS[15].title).toBe("새해를 위해 챙겨 가고 싶은 것은?");
+    expect(QUESTIONS[19].title).toBe("덜어내고 싶은 물건은?");
+    expect(QUESTIONS[24].title).toBe("2027년의 새해, 듣고 싶은 노래나 말은?");
   });
 
-  test("장 넘김 카드 2장", () => {
-    expect(CHAPTERS.year).toEqual({ label: "첫 번째 장", title: "올해의 나", desc: "지나온 한 해를 천천히 돌아봐요" });
-    expect(CHAPTERS.next).toEqual({ label: "두 번째 장", title: "내년의 나", desc: "다가올 한 해를 그려 봐요" });
+  test("2번 답은 중복 없이 12개, 17번 마지막은 '새로운 취미 시작하기', 22번에 '혼자만의 여행 떠나기'", () => {
+    expect(QUESTIONS[1].choices.map((c) => c.label)).toEqual([
+      "괜찮아", "일단 해보자", "피곤해", "조금만 더 버티자", "나중에 생각하자", "어떡하지",
+      "할 수 있어", "그럴 수 있지", "왜 이렇게 바쁘지", "오늘은 쉬자", "이 정도면 잘했어", "다시 해보자",
+    ]);
+    expect(QUESTIONS[16].choices.at(-1)!.label).toBe("새로운 취미 시작하기");
+    expect(QUESTIONS[21].choices.map((c) => c.label)).toContain("혼자만의 여행 떠나기");
+  });
+
+  test("장 넘김 카드 3장: CHAPTER 01 올해의 기록 · 02 나를 이해하는 시간 · 03 내년의 약속", () => {
+    expect(CHAPTERS.year).toEqual({ label: "CHAPTER 01", title: "올해의 기록", desc: "내가 보낸 한 해의 장면, 감정, 경험을 돌아봅니다." });
+    expect(CHAPTERS.me.label).toBe("CHAPTER 02");
+    expect(CHAPTERS.me.title).toBe("나를 이해하는 시간");
+    expect(CHAPTERS.next.label).toBe("CHAPTER 03");
+    expect(CHAPTERS.next.title).toBe("내년의 약속");
   });
 });

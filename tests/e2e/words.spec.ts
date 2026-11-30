@@ -10,8 +10,8 @@ test.beforeEach(async ({ page }) => {
   await startLetter(page);
 });
 
-test("1번 질문 위에 '올해 · 1 / 10' 라벨, 제목에는 '올해'가 없다 (T-81)", async ({ page }) => {
-  await expect(page.getByText("올해 · 1 / 10")).toBeVisible();
+test("1번 질문 위에 '올해의 기록 · 1 / 10' 라벨, 제목에는 '올해'가 없다 (T-81)", async ({ page }) => {
+  await expect(page.getByText("올해의 기록 · 1 / 10")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).not.toContainText(/올해|내년/);
   await expect(page.getByText("최대 3개")).toBeVisible();
 });
@@ -49,11 +49,11 @@ test("T-35 3개 고른 뒤 4번째를 누르면 선택되지 않고 안내가 �
   await page.screenshot({ path: `${shots}/t35-full-pc.png` });
 });
 
-test("[다음]을 누르면 2번 '가장 많이 한 말은?'과 '올해 · 2 / 10'", async ({ page }) => {
+test("[다음]을 누르면 2번 '스스로에게 가장 자주 했던 말은?'과 '올해의 기록 · 2 / 10'", async ({ page }) => {
   await choice(page, "성장").click();
   await page.getByRole("button", { name: "다음" }).click();
-  await expect(page.getByRole("heading", { name: "가장 많이 한 말은?" })).toBeVisible();
-  await expect(page.getByText("올해 · 2 / 10")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "스스로에게 가장 자주 했던 말은?" })).toBeVisible();
+  await expect(page.getByText("올해의 기록 · 2 / 10")).toBeVisible();
 });
 
 test("고르지 않고 한마디만 적어도 [다음]으로 넘어간다", async ({ page }) => {
@@ -61,5 +61,5 @@ test("고르지 않고 한마디만 적어도 [다음]으로 넘어간다", asyn
   await page.getByLabel("한마디 덧붙이기").fill("말로 다 못 해");
   await expect(page.getByText("하나 이상 고르거나 한마디를 적어 주세요")).toHaveCount(0);
   await page.getByRole("button", { name: "다음" }).click();
-  await expect(page.getByRole("heading", { name: "가장 많이 한 말은?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "스스로에게 가장 자주 했던 말은?" })).toBeVisible();
 });

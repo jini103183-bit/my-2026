@@ -10,16 +10,16 @@ describe("compareResults (F-13)", () => {
     expect(c.same).toEqual([
       { questionKey: "y01_word", choiceKeys: ["c01"] }, // 성장
       { questionKey: "y09_temp", choiceKeys: ["c04"] }, // 포근함
-      { questionKey: "n11_bag", choiceKeys: ["c03"] }, // 필름 카메라
-      { questionKey: "n12_try", choiceKeys: ["c01"] }, // 긴 여행
-      { questionKey: "m25_value", choiceKeys: ["c09"] }, // 배려
+      { questionKey: "m14_value", choiceKeys: ["c09"] }, // 배려
+      { questionKey: "n16_bag", choiceKeys: ["c03"] }, // 필름 카메라
+      { questionKey: "n17_try", choiceKeys: ["c01"] }, // 긴 여행
     ]);
   });
 
   test("서로 다른 것: 하나도 안 겹친 질문, 질문 순서대로 최대 3개", () => {
     expect(DIFF_MAX).toBe(3);
     expect(c.diffs).toEqual([
-      { questionKey: "y02_words", a: ["c02"], b: ["c04"] },
+      { questionKey: "y02_self", a: ["c02"], b: ["c07"] },
       { questionKey: "y03_support", a: ["c01"], b: ["c06", "c04"] },
       { questionKey: "y04_myself", a: ["c06"], b: ["c03"] },
     ]);
@@ -35,22 +35,22 @@ describe("compareResults (F-13)", () => {
     const b: ResultView = {
       ...FAKE_BYEOL,
       answers: FAKE_BYEOL.answers
-        .filter((x) => x.questionKey !== "y02_words")
+        .filter((x) => x.questionKey !== "y02_self")
         .map((x) => (x.questionKey === "y01_word" ? { ...x, choiceKeys: ["c01", "c99"] } : x)),
     };
     const r = compareResults(FAKE_HANEUL, b);
     expect(r.same[0]).toEqual({ questionKey: "y01_word", choiceKeys: ["c01"] });
-    expect(r.diffs.map((d) => d.questionKey)).not.toContain("y02_words");
+    expect(r.diffs.map((d) => d.questionKey)).not.toContain("y02_self");
   });
 
-  test("같은 결과끼리면 모든 질문이 same", () => {
-    expect(compareResults(FAKE_HANEUL, FAKE_HANEUL).same).toHaveLength(25);
+  test("같은 결과끼리면 고른 답이 있는 모든 질문이 same (직접 쓰기 25번은 비교하지 않음)", () => {
+    expect(compareResults(FAKE_HANEUL, FAKE_HANEUL).same).toHaveLength(24);
   });
 
   test("한마디만 쓴 질문은 same에도 diffs에도 넣지 않는다", () => {
-    const b: ResultView = { ...FAKE_BYEOL, answers: FAKE_BYEOL.answers.map((x) => (x.questionKey === "y02_words" ? { ...x, choiceKeys: [], note: "말로 다 못 해" } : x)) };
+    const b: ResultView = { ...FAKE_BYEOL, answers: FAKE_BYEOL.answers.map((x) => (x.questionKey === "y02_self" ? { ...x, choiceKeys: [], note: "말로 다 못 해" } : x)) };
     const r = compareResults(FAKE_HANEUL, b);
-    expect(r.same.map((s) => s.questionKey)).not.toContain("y02_words");
-    expect(r.diffs.map((d) => d.questionKey)).not.toContain("y02_words");
+    expect(r.same.map((s) => s.questionKey)).not.toContain("y02_self");
+    expect(r.diffs.map((d) => d.questionKey)).not.toContain("y02_self");
   });
 });

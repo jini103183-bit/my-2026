@@ -26,7 +26,7 @@ test("T-05 '제주 한 달 살기!'를 적으면 '10 / 40' (띄어쓰기 포함)
 test("T-06 한마디를 비워도 [다음]으로 넘어가고, 다음 질문의 한마디 칸은 비어 있다", async ({ page }) => {
   await page.getByRole("button", { name: "성장", exact: true }).click();
   await page.getByRole("button", { name: "다음" }).click();
-  await expect(page.getByRole("heading", { name: "가장 많이 한 말은?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "스스로에게 가장 자주 했던 말은?" })).toBeVisible();
   await expect(page.getByLabel("한마디 덧붙이기")).toHaveValue("");
 });
 

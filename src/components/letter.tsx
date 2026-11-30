@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { CHAPTERS, QUESTIONS, type Part } from "@/content/questions";
+import { CHAPTERS, PART_ORDER, QUESTIONS, type Part } from "@/content/questions";
 import type { Letter as LetterData } from "@/lib/letter";
 import { resolveAnswers, type ResultView } from "@/lib/result-view";
 
@@ -7,11 +7,11 @@ import { resolveAnswers, type ResultView } from "@/lib/result-view";
 // 영수증은 모양만 빌린다. 말은 상업적이지 않게 (상점·손님·TOTAL 같은 말은 쓰지 않음)
 // 머리(날짜·이름) → 품목(고른 답 25개, 한마디는 메모) → 올해의 한 단어 + 웃는 얼굴 도장 → 나에게 보내는 말(형광펜) → 바코드
 
-const PARTS: Part[] = ["year", "next", "me"];
+const PARTS: Part[] = PART_ORDER;
 const PART_EN: Record<Part, string> = {
-  year: "THIS YEAR",
-  next: "NEXT YEAR",
-  me: "WHO I AM",
+  year: "CHAPTER 01",
+  me: "CHAPTER 02",
+  next: "CHAPTER 03",
 };
 
 function escapeRegExp(s: string) {
@@ -228,11 +228,12 @@ export function Letter({
                           {q.promptLabel}
                         </span>
                         <span className="self-end text-right font-bold">
-                          {!a
-                            ? "—"
-                            : a.choices.length > 0
+                          {!a ? (
+                            <span className="dot-print text-sm text-muted-foreground">PASS</span> /* 건너뛴 질문 */
+                          ) : a.choices.length > 0
                               ? a.choices.map((c) => c.label).join(", ")
-                              : `“${a.note}”` /* 고르지 않고 한마디만 쓴 답 */}
+                              : `“${a.note}”` /* 고르지 않고 한마디만 쓴 답 */
+                          }
                         </span>
                         {a?.note && a.choices.length > 0 && (
                           <span

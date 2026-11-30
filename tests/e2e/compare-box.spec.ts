@@ -18,9 +18,9 @@ test("T-25 '하늘 & 별' 상자: 둘 다 고른 것은 질문 이름과 함께,
 
   const diff = box.getByRole("list", { name: "↔ 서로 다른 것" });
   await expect(diff.getByRole("listitem")).toHaveCount(3);
-  await expect(diff.getByRole("listitem").first()).toContainText("올해 가장 많이 한 말");
+  await expect(diff.getByRole("listitem").first()).toContainText("올해 스스로에게 가장 자주 했던 말");
   await expect(diff.getByRole("listitem").first()).toContainText("하늘: 일단 해보자");
-  await expect(diff.getByRole("listitem").first()).toContainText("별: 고마워");
+  await expect(diff.getByRole("listitem").first()).toContainText("별: 할 수 있어");
   await expect(diff.getByRole("listitem").nth(1)).toContainText("별: 단톡방, 낮잠");
 
   await page.setViewportSize({ width: 390, height: 844 });

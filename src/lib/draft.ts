@@ -1,4 +1,4 @@
-import { QUESTIONS, questionByKey, type Part } from "@/content/questions";
+import { PART_ORDER, QUESTIONS, questionByKey, type Part } from "@/content/questions";
 import { limitLength } from "@/lib/text";
 
 // 답하는 중인 상태 (docs/plan.md Task 4 Interfaces)
@@ -20,8 +20,8 @@ const asSteps = (part: Part): Step[] => [
   ...QUESTIONS.filter((q) => q.part === part).map((q): Step => ({ kind: "question", questionKey: q.key })),
 ];
 
-/** 질문 화면 순서: 카드 1 → 올해 10 → 카드 2 → 내년 10 → 카드 3 → 나라는 사람 5 (28칸) */
-export const STEPS: Step[] = [...asSteps("year"), ...asSteps("next"), ...asSteps("me")];
+/** 질문 화면 순서: 카드 1 → 올해의 기록 10 → 카드 2 → 나를 이해하는 시간 5 → 카드 3 → 내년의 약속 10 (28칸) */
+export const STEPS: Step[] = PART_ORDER.flatMap(asSteps);
 
 export function emptyDraft(nickname: string): Draft {
   return { nickname, step: 0, answers: {} };
@@ -61,6 +61,12 @@ export function setNote(d: Draft, questionKey: string, note: string): { draft: D
     draft: { ...d, answers: { ...d.answers, [questionKey]: { ...prev, note: value } } },
     error: cut ? "TOO_LONG" : null,
   };
+}
+
+/** [이 질문은 건너뛸래요]: 고른 것과 한마디를 비우고 넘어간다 (영수증엔 PASS로 남는다) */
+export function skipQuestion(d: Draft, questionKey: string): Draft {
+  if (!questionByKey(questionKey)) return d;
+  return { ...d, answers: { ...d.answers, [questionKey]: { choiceKeys: [], note: "" } } };
 }
 
 /** 지금 칸에서 [다음]/[펼치기]를 눌러도 되는지 */

@@ -9,6 +9,7 @@ import {
   nextStep,
   prevStep,
   setNote,
+  skipQuestion,
   stepLabel,
   toggleChoice,
   type Draft,
@@ -23,14 +24,15 @@ function pick(d: Draft, qKey: string, choiceKeys: string[]): Draft {
 }
 
 describe("STEPS (질문 화면 순서)", () => {
-  test("28칸: 카드 1 → 올해 10 → 카드 2 → 내년 10 → 카드 3 → 나라는 사람 5", () => {
+  test("28칸: 카드 1 → 올해의 기록 10 → 카드 2 → 나를 이해하는 시간 5 → 카드 3 → 내년의 약속 10", () => {
+    const asQ = (qs: typeof QUESTIONS) => qs.map((q) => ({ kind: "question", questionKey: q.key }));
     expect(STEPS).toHaveLength(28);
     expect(STEPS[0]).toEqual({ kind: "chapter", part: "year" });
-    expect(STEPS.slice(1, 11)).toEqual(QUESTIONS.slice(0, 10).map((q) => ({ kind: "question", questionKey: q.key })));
-    expect(STEPS[11]).toEqual({ kind: "chapter", part: "next" });
-    expect(STEPS.slice(12, 22)).toEqual(QUESTIONS.slice(10, 20).map((q) => ({ kind: "question", questionKey: q.key })));
-    expect(STEPS[22]).toEqual({ kind: "chapter", part: "me" });
-    expect(STEPS.slice(23)).toEqual(QUESTIONS.slice(20).map((q) => ({ kind: "question", questionKey: q.key })));
+    expect(STEPS.slice(1, 11)).toEqual(asQ(QUESTIONS.slice(0, 10)));
+    expect(STEPS[11]).toEqual({ kind: "chapter", part: "me" });
+    expect(STEPS.slice(12, 17)).toEqual(asQ(QUESTIONS.slice(10, 15)));
+    expect(STEPS[17]).toEqual({ kind: "chapter", part: "next" });
+    expect(STEPS.slice(18)).toEqual(asQ(QUESTIONS.slice(15)));
   });
 });
 
@@ -101,13 +103,16 @@ describe("canGoNext", () => {
 });
 
 describe("stepLabel", () => {
-  test("올해 1번, 내년 1번, 장 넘김 카드는 null", () => {
+  test("장별 순서와 개수, 장 넘김 카드는 null", () => {
     expect(stepLabel(1)).toEqual({ part: "year", index: 1, total: 10 });
     expect(stepLabel(10)).toEqual({ part: "year", index: 10, total: 10 });
-    expect(stepLabel(12)).toEqual({ part: "next", index: 1, total: 10 });
-    expect(stepLabel(21)).toEqual({ part: "next", index: 10, total: 10 });
+    expect(stepLabel(12)).toEqual({ part: "me", index: 1, total: 5 });
+    expect(stepLabel(16)).toEqual({ part: "me", index: 5, total: 5 });
+    expect(stepLabel(18)).toEqual({ part: "next", index: 1, total: 10 });
+    expect(stepLabel(27)).toEqual({ part: "next", index: 10, total: 10 });
     expect(stepLabel(0)).toBeNull();
     expect(stepLabel(11)).toBeNull();
+    expect(stepLabel(17)).toBeNull();
   });
 });
 
@@ -173,5 +178,12 @@ describe("nextStep / prevStep (F-06)", () => {
 
   test("장 넘김 카드 2(칸 11)에서 이전은 10번", () => {
     expect(prevStep(11)).toBe(10);
+  });
+});
+
+describe("skipQuestion (이 질문은 건너뛸래요)", () => {
+  test("고른 것과 한마디를 비운다", () => {
+    const d = setNote(pick({ ...emptyDraft("별"), step: 1 }, q1.key, [keys[0]]), q1.key, "메모").draft;
+    expect(skipQuestion(d, q1.key).answers[q1.key]).toEqual({ choiceKeys: [], note: "" });
   });
 });

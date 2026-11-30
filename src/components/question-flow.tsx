@@ -6,7 +6,7 @@ import { ChapterCard } from "@/components/chapter-card";
 import { ChoicePicker } from "@/components/choice-picker";
 import { NoteInput } from "@/components/note-input";
 import { Button } from "@/components/ui/button";
-import { QUESTIONS, questionByKey } from "@/content/questions";
+import { CHAPTERS, QUESTIONS, questionByKey } from "@/content/questions";
 import {
   MAX_CHOICES,
   STEPS,
@@ -16,6 +16,7 @@ import {
   prevStep,
   questionsBefore,
   setNote,
+  skipQuestion,
   stepLabel,
   toggleChoice,
   type Draft,
@@ -24,7 +25,6 @@ import { createResult } from "@/lib/api-client";
 import { clearDraft, clearInvitedBy, loadDraft, loadInvitedBy, saveDraft, saveMine } from "@/lib/storage";
 
 // ② 질문 화면 (기능명세서 F-03~F-06): 장 넘김 카드 3장 + 질문 25개, [이전]/[다음], 진행 막대, 자동 저장
-const PART_LABEL = { year: "올해", next: "내년", me: "나라는 사람" } as const;
 const MSG_NEED = "하나 이상 고르거나 한마디를 적어 주세요";
 const MSG_FULL = `${MAX_CHOICES}개까지 고를 수 있어요. 바꾸려면 하나를 먼저 빼 주세요`;
 const LAST_STEP = STEPS.length - 1;
@@ -50,11 +50,13 @@ export function QuestionFlow() {
     setDraftState(d);
     saveDraft(d);
   };
-  const go = (step: number) => {
+  /** 이 draft(가려는 칸 포함)로 화면을 옮긴다 */
+  const moveTo = (d: Draft) => {
     setFull(false);
-    setDraft({ ...draft, step });
+    setDraft(d);
     window.scrollTo({ top: 0 });
   };
+  const go = (step: number) => moveTo({ ...draft, step });
 
   const step = STEPS[draft.step];
   const done = questionsBefore(draft.step) + (step.kind === "question" ? 1 : 0);
@@ -89,16 +91,16 @@ export function QuestionFlow() {
   const isLast = draft.step === LAST_STEP;
 
   // F-07 [영수증 뽑기]: 저장 → 이 폰에 내 결과 기억 → 쓰던 답 지우기 → 내 편지로
-  async function finish() {
-    if (!draft || saving) return;
+  async function finish(d: Draft = draft!) {
+    if (saving) return;
     setSaving(true);
     setSaveError(null);
     const res = await createResult({
-      nickname: draft.nickname,
+      nickname: d.nickname,
       answers: QUESTIONS.map((q) => ({
         questionKey: q.key,
-        choiceKeys: draft.answers[q.key]?.choiceKeys ?? [],
-        note: draft.answers[q.key]?.note ?? "",
+        choiceKeys: d.answers[q.key]?.choiceKeys ?? [],
+        note: d.answers[q.key]?.note ?? "",
       })),
       // F-12: [나도 해 보기]로 왔으면 그 편지와 비교 짝으로 연결한다
       ...(loadInvitedBy() ? { invitedByShareCode: loadInvitedBy()! } : {}),
@@ -118,23 +120,28 @@ export function QuestionFlow() {
     <main className="flex flex-1 flex-col items-center gap-6 text-center">
       {progress}
       <p className="text-xs font-semibold tracking-wider text-muted-foreground tabular-nums">
-        {PART_LABEL[label.part]} · {label.index} / {label.total}
+        {CHAPTERS[label.part].title} · {label.index} / {label.total}
       </p>
       <h1 className="text-2xl leading-snug font-extrabold tracking-tight text-balance">{q.title}</h1>
-      <p className="-mt-3 text-xs text-muted-foreground">최대 {MAX_CHOICES}개</p>
-      <ChoicePicker
-        label={q.title}
-        kind={q.kind}
-        choices={q.choices}
-        selected={selected}
-        onToggle={(key) => {
-          const r = toggleChoice(draft, q.key, key);
-          setDraft(r.draft);
-          setFull(r.error === "FULL");
-        }}
-      />
+      {q.kind !== "text" && (
+        <>
+          <p className="-mt-3 text-xs text-muted-foreground">최대 {MAX_CHOICES}개</p>
+          <ChoicePicker
+            label={q.title}
+            kind={q.kind}
+            choices={q.choices}
+            selected={selected}
+            onToggle={(key) => {
+              const r = toggleChoice(draft, q.key, key);
+              setDraft(r.draft);
+              setFull(r.error === "FULL");
+            }}
+          />
+        </>
+      )}
       <NoteInput
         key={q.key}
+        writeOnly={q.kind === "text"}
         initial={draft.answers[q.key]?.note ?? ""}
         onCommit={(raw) => {
           const r = setNote(draft, q.key, raw);
@@ -150,6 +157,21 @@ export function QuestionFlow() {
         >
           {saveError ?? message ?? " "}
         </p>
+        <button
+          type="button"
+          disabled={saving}
+          onClick={() => {
+            // 고른 것·한마디를 비우고 넘어간다. 마지막 질문이면 바로 영수증을 뽑는다
+            const d = skipQuestion(draft, q.key);
+            if (isLast) {
+              setDraft(d);
+              void finish(d);
+            } else moveTo({ ...d, step: nextStep(draft.step) });
+          }}
+          className="mx-auto mb-1 text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          이 질문은 건너뛸래요
+        </button>
         <div className="flex w-full gap-2">
           {!isFirst && (
             <Button

@@ -29,10 +29,13 @@ describe("validateResultInput (A-01 보내는 데이터)", () => {
     expect(validateResultInput({ ...v, answers: v.answers.slice(1) })).toEqual({ ok: false, error: "INVALID_ANSWERS" });
   });
 
-  test("T-47 한 질문에 4개, 또는 0개인데 한마디도 없으면 → INVALID_ANSWERS", () => {
+  test("T-47 한 질문에 4개 → INVALID_ANSWERS", () => {
     expect(validateResultInput(withAnswer(0, { choiceKeys: ["c01", "c02", "c03", "c04"] })).ok).toBe(false);
-    expect(validateResultInput(withAnswer(0, { choiceKeys: [], note: "" })).ok).toBe(false);
-    expect(validateResultInput(withAnswer(0, { choiceKeys: [], note: "  " + String.fromCharCode(10) + " " })).ok).toBe(false);
+  });
+
+  test("건너뛴 질문(0개, 한마디 없음)도 받는다", () => {
+    expect(validateResultInput(withAnswer(0, { choiceKeys: [], note: "" })).ok).toBe(true);
+    expect(validateResultInput(withAnswer(0, { choiceKeys: [], note: "  " + String.fromCharCode(10) + " " })).ok).toBe(true);
   });
 
   test("고르지 않고 한마디만 쓴 답은 받는다", () => {

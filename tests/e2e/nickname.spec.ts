@@ -6,19 +6,20 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("T-01 닉네임 입력 → [시작하기] → 장 넘김 카드 1 → [펼치기] → '올해 · 1 / 10'", async ({ page }) => {
+test("T-01 닉네임 입력 → [시작하기] → 장 넘김 카드 1 → [펼치기] → '올해의 기록 · 1 / 10'", async ({ page }) => {
   await page.getByLabel("부를 이름").fill("별");
   const start = page.getByRole("button", { name: "시작하기" });
   await expect(start).toBeEnabled();
   await start.click();
   await expect(page).toHaveURL(/\/q$/);
-  await expect(page.getByText("첫 번째 장")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "올해의 나" })).toBeVisible();
-  await expect(page.getByText("지나온 한 해를 천천히 돌아봐요")).toBeVisible();
+  await expect(page.getByText("CHAPTER 01")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "올해의 기록" })).toBeVisible();
+  await expect(page.getByText("10 Questions")).toBeVisible();
+  await expect(page.getByText("내가 보낸 한 해의 장면, 감정, 경험을 돌아봅니다.")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${shots}/t01-chapter1-390.png` });
   await page.getByRole("button", { name: "펼치기" }).click();
-  await expect(page.getByText("올해 · 1 / 10")).toBeVisible();
+  await expect(page.getByText("올해의 기록 · 1 / 10")).toBeVisible();
   await expect(page.getByRole("heading", { name: "2026년을 한 단어로 표현한다면?" })).toBeVisible();
 });
 

@@ -23,31 +23,31 @@ describe("buildLetter (F-09)", () => {
     expect(s.marks).toEqual(["성장", "롤러코스터"]);
   });
 
-  test("문단: ① 올해 1~5번 ② 올해 6~10번 ③ 내년 11·12·13·18·19번 ④ 나라는 사람 21~25번", () => {
+  test("문단: ① 1~5번 ② 6~10번 ③ 나를 이해하는 시간 11~15번 ④ 내년의 약속 16·17·21·22·24번", () => {
     expect(letter.paragraphs.map((p) => p.map((s) => s.questionKey))).toEqual([
-      ["y01_word", "y02_words", "y03_support", "y04_myself", "y05_scene"],
+      ["y01_word", "y02_self", "y03_support", "y04_myself", "y05_scene"],
       ["y06_tired", "y07_newme", "y08_quit", "y09_temp", "y10_sentence"],
-      ["n11_bag", "n12_try", "n13_place", "n18_say", "n19_season"],
-      ["m21_energy", "m22_charge", "m23_drain", "m24_friends", "m25_value"],
+      ["m11_energy", "m12_charge", "m13_drain", "m14_value", "m15_cheer"],
+      ["n16_bag", "n17_try", "n21_hope", "n22_allow", "n24_moment"],
     ]);
   });
 
   test("보기 질문은 고른 보기의 코멘트, 한마디는 그 문장에 붙는다", () => {
-    const s = letter.paragraphs[2][1];
+    const s = letter.paragraphs[3][1];
     expect(s.text).toBe("내년엔 멀리 떠나 보자. 돌아올 곳이 있으니까.");
     expect(s.marks).toEqual(["긴 여행"]);
     expect(s.note).toBe("제주 한 달 살기!");
   });
 
-  test("T-82 여러 개를 고르면 처음 고른 보기의 코멘트 ('고마워' → '괜찮아' 순서)", () => {
-    const r = withAnswer(FAKE_HANEUL, "y02_words", ["c04", "c01"]);
+  test("T-82 여러 개를 고르면 처음 고른 보기의 코멘트 ('할 수 있어' → '괜찮아' 순서)", () => {
+    const r = withAnswer(FAKE_HANEUL, "y02_self", ["c07", "c01"]);
     const s = buildLetter(r).paragraphs[0][1];
-    expect(s.text).toBe("고맙다는 말이 입에 붙은 해였다니, 좋은 사람들 곁에 있었구나.");
-    expect(s.marks).toEqual(["고마워", "괜찮아"]);
+    expect(s.text).toBe("스스로에게 건넨 그 말이 너를 여기까지 데려왔어.");
+    expect(s.marks).toEqual(["할 수 있어", "괜찮아"]);
   });
 
   test("T-83 모르는 선택지 번호만 있는 질문은 문장 없이 건너뛴다", () => {
-    const r = withAnswer(FAKE_HANEUL, "y02_words", ["c99"]);
+    const r = withAnswer(FAKE_HANEUL, "y02_self", ["c99"]);
     const keys = buildLetter(r).paragraphs[0].map((s) => s.questionKey);
     expect(keys).toEqual(["y01_word", "y03_support", "y04_myself", "y05_scene"]);
   });
@@ -63,7 +63,7 @@ describe("buildLetter (F-09)", () => {
   });
 
   test("한마디만 쓴 질문은 편지 문장 없이 건너뛴다", () => {
-    const r = { ...FAKE_HANEUL, answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_words" ? { ...a, choiceKeys: [], note: "말로 다 못 해" } : a)) };
-    expect(buildLetter(r).paragraphs[0].map((s) => s.questionKey)).not.toContain("y02_words");
+    const r = { ...FAKE_HANEUL, answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_self" ? { ...a, choiceKeys: [], note: "말로 다 못 해" } : a)) };
+    expect(buildLetter(r).paragraphs[0].map((s) => s.questionKey)).not.toContain("y02_self");
   });
 });

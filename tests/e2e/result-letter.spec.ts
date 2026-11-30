@@ -51,10 +51,11 @@ test("T-13 영수증 품목: 25개 질문의 답이 장별로 순서대로, 한�
   await expect(items.first()).toContainText("01");
   await expect(items.first()).toContainText("2026년을 한 단어로 표현하면");
   await expect(items.first()).toContainText("성장, 롤러코스터");
-  await expect(items.nth(11)).toContainText("“제주 한 달 살기!”");
-  await expect(items.nth(19)).toContainText("내년에도 함께할 사람에게 하고 싶은 말");
-  await expect(items.last()).toContainText("나를 지키는 단어");
-  await expect(items.last()).toContainText("배려");
+  await expect(items.nth(13)).toContainText("나를 지키는 단어"); // CHAPTER 02
+  await expect(items.nth(13)).toContainText("배려");
+  await expect(items.nth(16)).toContainText("“제주 한 달 살기!”"); // CHAPTER 03 17번
+  await expect(items.last()).toContainText("2027년 새해에 듣고 싶은 노래나 말");
+  await expect(items.last()).toContainText("“다 괜찮아질 거야”"); // 직접 쓰기
 });
 
 test("T-14 내가 볼 때는 '💬 이런 이야기를 함께 나눠 봐요' 아래 질문 3개", async ({ page }) => {

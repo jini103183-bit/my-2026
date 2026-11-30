@@ -14,14 +14,14 @@ test("T-84 [내 AI에게 더 물어보기] 위로받기 → 위로 프롬프트 
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   // Windows 클립보드는 줄바꿈을 \r\n으로 바꿔 돌려준다
   const lines = copied.split(/\r?\n/);
-  expect(lines[0]).toBe("나는 연말을 맞아 올해, 내년, 그리고 나라는 사람에 대한 질문 25개에 답했어. 내 답은 아래와 같아.");
-  const y = lines.indexOf("[올해]");
-  const n = lines.indexOf("[내년]");
-  const m = lines.indexOf("[나라는 사람]");
-  expect(n - y - 2).toBe(10);
-  expect(m - n - 2).toBe(10);
-  expect(lines.slice(m + 1).filter((l) => l.startsWith("- "))).toHaveLength(5);
-  expect(copied).toContain('- 내년에 꼭 해 보고 싶은 것: 긴 여행 ("제주 한 달 살기!")');
+  expect(lines[0]).toBe("나는 연말을 맞아 올해를 돌아보고, 나를 이해하고, 내년을 약속하는 질문 25개에 답했어. 내 답은 아래와 같아.");
+  const y = lines.indexOf("[올해의 기록]");
+  const m = lines.indexOf("[나를 이해하는 시간]");
+  const n = lines.indexOf("[내년의 약속]");
+  expect(m - y - 2).toBe(10);
+  expect(n - m - 2).toBe(5);
+  expect(lines.slice(n + 1).filter((l) => l.startsWith("- "))).toHaveLength(10);
+  expect(copied).toContain('- 내년에 꼭 경험하거나 도전해 보고 싶은 것: 긴 여행 ("제주 한 달 살기!")');
   expect(copied).not.toContain("하늘");
   expect(copied).toContain("[부탁: 위로]");
 
