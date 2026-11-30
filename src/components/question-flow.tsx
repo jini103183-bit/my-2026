@@ -142,6 +142,7 @@ export function QuestionFlow() {
       <NoteInput
         key={q.key}
         writeOnly={q.kind === "text"}
+        placeholder={q.notePlaceholder}
         initial={draft.answers[q.key]?.note ?? ""}
         onCommit={(raw) => {
           const r = setNote(draft, q.key, raw);

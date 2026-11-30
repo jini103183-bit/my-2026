@@ -88,7 +88,7 @@ test("T-80 11번에서 [이전] → 장 넘김 카드 2가 아니라 10번, 고�
   await expect(page.getByRole("group").getByRole("button", { pressed: true })).toHaveCount(1);
 });
 
-test("15번 다음은 CHAPTER 03 내년의 약속, 25번은 직접 쓰기만 — 적어야 [영수증 뽑기]", async ({ page }) => {
+test("15번 다음은 CHAPTER 03 내년의 약속, 25번은 추천곡 6곡 + 목록에 없는 노래는 한마디 칸에", async ({ page }) => {
   await startLetter(page);
   for (let i = 0; i < 10; i++) await answerAndNext(page);
   await page.getByRole("button", { name: "펼치기" }).click();
@@ -101,16 +101,17 @@ test("15번 다음은 CHAPTER 03 내년의 약속, 25번은 직접 쓰기만 —
   await expect(page.getByRole("heading", { name: "2027년을 위해 챙겨 가고 싶은 것은?" })).toBeVisible();
   for (let i = 0; i < 9; i++) await answerAndNext(page);
   await expect(page.getByText("내년의 약속 · 10 / 10")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "2027년, 듣고 싶은 노래나 말은?" })).toBeVisible();
-  await expect(page.getByRole("group")).toHaveCount(0); // 고르는 답 없음
-  await expect(page.getByText("최대 3개")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "1월 1일 0시에 듣고 싶은 노래는?" })).toBeVisible();
+  await expect(page.getByRole("group").getByRole("button")).toHaveCount(6);
+  await expect(page.getByLabel("한마디 덧붙이기")).toHaveAttribute("placeholder", "목록에 없는 노래를 적어도 좋아요");
   await expect(page.getByRole("button", { name: "다음" })).toHaveCount(0);
   const done = page.getByRole("button", { name: "영수증 뽑기" });
   await expect(done).toBeDisabled();
-  await page.getByLabel("직접 적어 주세요").fill("새해 복 많이 받아");
+  await page.getByLabel("한마디 덧붙이기").fill("아이유 - 마음");
   await expect(done).toBeEnabled();
+  await page.getByRole("button", { name: "백예린 - Rest", exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${shots}/q25-write-390.png` });
+  await page.screenshot({ path: `${shots}/q25-song-390.png`, fullPage: true });
 });
 
 test("[이 질문은 건너뛸래요]: 고른 답을 비우고 다음 질문으로", async ({ page }) => {

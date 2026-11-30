@@ -16,11 +16,14 @@ export function NoteInput({
   initial,
   onCommit,
   writeOnly = false,
+  placeholder,
 }: {
   initial: string;
   onCommit: (raw: string) => { value: string; tooLong: boolean };
-  /** 고르는 답 없이 직접 쓰기만 하는 질문 (25번) */
+  /** 고르는 답 없이 직접 쓰기만 하는 질문 */
   writeOnly?: boolean;
+  /** 이 질문만의 칸 안내 (없으면 기본 문구) */
+  placeholder?: string;
 }) {
   const [text, setText] = useState(initial);
   const [tooLong, setTooLong] = useState(false);
@@ -46,7 +49,7 @@ export function NoteInput({
         id="note"
         name="note"
         autoComplete="off"
-        placeholder={writeOnly ? "듣고 싶은 노래나 말을 적어 보세요" : "나에게 남기고 싶은 한마디를 적어 보세요"}
+        placeholder={placeholder ?? (writeOnly ? "직접 적어 보세요" : "나에게 남기고 싶은 한마디를 적어 보세요")}
         value={text}
         aria-invalid={tooLong || undefined}
         aria-describedby="note-hint"

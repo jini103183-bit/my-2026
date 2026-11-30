@@ -46,7 +46,7 @@ test("T-38 인터넷이 끊기면 안내, 답은 그대로, 다시 연결하고 
   await page.getByRole("button", { name: "영수증 뽑기" }).click();
   await expect(page.getByText("저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.")).toBeVisible();
   await expect(page.getByText("내년의 약속 · 10 / 10")).toBeVisible();
-  await expect(page.getByLabel("직접 적어 주세요")).toHaveValue("새해 복 많이 받아"); // 25번에 적은 말 그대로
+  await expect(page.getByRole("group").getByRole("button", { pressed: true })).toHaveCount(1); // 25번에 고른 노래 그대로
   await page.screenshot({ path: `${shots}/t38-offline-pc.png` });
 
   await context.setOffline(false);

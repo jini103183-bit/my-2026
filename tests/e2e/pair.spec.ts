@@ -30,7 +30,7 @@ test("T-22·T-28·T-27·T-54 내 편지가 있는 폰에서 남의 링크 → �
   await expect(page.getByRole("article", { name: "별의 2026 기록" })).toBeVisible();
   const box = page.getByRole("region", { name: "하늘 & 별" });
   await expect(box).toBeVisible();
-  await expect(box.getByRole("list", { name: "🤝 둘 다 고른 것" }).getByRole("listitem")).toHaveCount(24); // 둘 다 첫 번째 선택지 (25번 직접 쓰기는 비교하지 않음)
+  await expect(box.getByRole("list", { name: "🤝 둘 다 고른 것" }).getByRole("listitem")).toHaveCount(25); // 둘 다 첫 번째 선택지
   await page.setViewportSize({ width: 390, height: 844 });
   await box.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${shots}/t22-pair-390.png` });

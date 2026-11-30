@@ -23,7 +23,7 @@ describe("buildPrompt (F-15)", () => {
   test("줄마다 '- 프롬프트 이름: 고른 답들', 여러 개는 쉼표로", () => {
     expect(lines).toContain("- 2026년을 한 단어로 표현하면: 성장, 롤러코스터");
     expect(lines).toContain("- 2027년에 기다려지는 순간: 기다리던 여행의 출발일");
-    expect(lines).toContain('- 2027년에 듣고 싶은 노래나 말: "다 괜찮아질 거야"'); // 직접 쓰기
+    expect(lines).toContain('- 2027년 1월 1일 0시에 듣고 싶은 노래: "다 괜찮아질 거야"'); // 직접 쓰기
   });
 
   test("한마디는 괄호와 따옴표로", () => {

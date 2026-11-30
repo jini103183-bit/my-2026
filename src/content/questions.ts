@@ -16,6 +16,8 @@ export type Question = {
   choices: Choice[];
   commentTemplate?: string;
   talk: string;
+  /** 한마디 칸 안내를 이 질문만 바꿀 때 (25번: 목록에 없는 노래 적기) */
+  notePlaceholder?: string;
 };
 
 export const CHAPTERS: Record<Part, { label: string; title: string; desc: string }> = {
@@ -1962,11 +1964,43 @@ export const QUESTIONS: Question[] = [
   {
     "key": "n25_song",
     "part": "next",
-    "kind": "text",
-    "title": "2027년, 듣고 싶은 노래나 말은?",
-    "promptLabel": "2027년에 듣고 싶은 노래나 말",
-    "choices": [],
-    "talk": "그 노래(말)를 고른 이유가 뭐야?"
+    "kind": "option",
+    "title": "1월 1일 0시에 듣고 싶은 노래는?",
+    "promptLabel": "2027년 1월 1일 0시에 듣고 싶은 노래",
+    "choices": [
+      {
+        "key": "c01",
+        "label": "원필 - 행운을 빌어 줘",
+        "comment": "새해 첫 곡으로 행운을 빌어 줄게. 2027년의 너에게."
+      },
+      {
+        "key": "c02",
+        "label": "백예린 - Rest",
+        "comment": "새해 첫 순간을 쉼으로 여는 너, 그 여유가 한 해를 지켜 줄 거야."
+      },
+      {
+        "key": "c03",
+        "label": "페퍼톤스 - 행운을 빌어요",
+        "comment": "힘차게 행운을 빌며 여는 한 해, 좋은 일이 많을 거야."
+      },
+      {
+        "key": "c04",
+        "label": "최유리 - 방황하는 젊음",
+        "comment": "방황도 젊음의 한 부분이야. 2027년에도 천천히 길을 찾자."
+      },
+      {
+        "key": "c05",
+        "label": "소수빈 - 잘 되길 바랄게",
+        "comment": "잘 되길 바라는 마음, 내가 먼저 너에게 보낼게."
+      },
+      {
+        "key": "c06",
+        "label": "제이레빗 - 좋은 일이 있을 거야",
+        "comment": "정말로, 좋은 일이 있을 거야."
+      }
+    ],
+    "talk": "그 노래를 고른 이유가 뭐야?",
+    "notePlaceholder": "목록에 없는 노래를 적어도 좋아요"
   }
 ];
 
