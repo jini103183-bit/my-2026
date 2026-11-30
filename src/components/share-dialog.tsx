@@ -42,7 +42,7 @@ export function ShareDialog({ shareCode, nickname }: { shareCode: string; nickna
         onClick={openDialog}
         className="h-13 w-full rounded-lg text-base font-bold"
       >
-        함께 나누고 싶은 사람에게 보내기
+        함께 나누기
       </Button>
       <p role="status" className="min-h-4 text-center text-xs text-muted-foreground">
         {notice ?? ""}

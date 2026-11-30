@@ -7,10 +7,11 @@ test.beforeEach(async ({ page }) => {
   await startLetter(page);
 });
 
-test("한마디 칸은 선택이고, 받은 사람이 볼 수 있다고 알려 준다", async ({ page }) => {
+test("한마디 칸은 선택이고, 나를 위한 말로 적되 받은 사람도 볼 수 있다고 알려 준다", async ({ page }) => {
   const note = page.getByLabel("한마디 덧붙이기");
   await expect(note).toBeVisible();
-  await expect(note).toHaveAttribute("placeholder", "결과 링크를 받은 사람이 볼 수 있어요");
+  await expect(note).toHaveAttribute("placeholder", "나에게 남기고 싶은 한마디를 적어 보세요");
+  await expect(page.getByText("링크를 받은 사람도 볼 수 있어요")).toBeVisible();
   await expect(page.getByText("(선택)")).toBeVisible();
   await expect(page.getByText("0 / 40")).toBeVisible();
 });

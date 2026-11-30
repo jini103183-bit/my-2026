@@ -54,7 +54,7 @@ test("T-13 영수증 품목: 25개 질문의 답이 장별로 순서대로, 한�
   await expect(items.nth(13)).toContainText("나를 지키는 단어"); // CHAPTER 02
   await expect(items.nth(13)).toContainText("배려");
   await expect(items.nth(16)).toContainText("“제주 한 달 살기!”"); // CHAPTER 03 17번
-  await expect(items.last()).toContainText("2027년 새해에 듣고 싶은 노래나 말");
+  await expect(items.last()).toContainText("2027년에 듣고 싶은 노래나 말");
   await expect(items.last()).toContainText("“다 괜찮아질 거야”"); // 직접 쓰기
 });
 

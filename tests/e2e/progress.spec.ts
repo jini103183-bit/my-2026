@@ -98,10 +98,10 @@ test("15번 다음은 CHAPTER 03 내년의 약속, 25번은 직접 쓰기만 —
   await page.screenshot({ path: `${shots}/chapter3-pc.png` });
   await page.getByRole("button", { name: "펼치기" }).click();
   await expect(page.getByText("내년의 약속 · 1 / 10")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "새해를 위해 챙겨 가고 싶은 것은?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "2027년을 위해 챙겨 가고 싶은 것은?" })).toBeVisible();
   for (let i = 0; i < 9; i++) await answerAndNext(page);
   await expect(page.getByText("내년의 약속 · 10 / 10")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "2027년의 새해, 듣고 싶은 노래나 말은?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "2027년, 듣고 싶은 노래나 말은?" })).toBeVisible();
   await expect(page.getByRole("group")).toHaveCount(0); // 고르는 답 없음
   await expect(page.getByText("최대 3개")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "다음" })).toHaveCount(0);

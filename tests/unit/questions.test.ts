@@ -59,9 +59,9 @@ describe("질문 25개 콘텐츠 (질문_초안.md v7)", () => {
     expect(plain(QUESTIONS[0].title)).toBe("2026년을 한 단어로 표현한다면?");
     expect(QUESTIONS[1].title).toBe("스스로에게 가장 자주 했던 말은?");
     expect(QUESTIONS[10].title).toBe("나는 어떤 순간에 에너지를 얻을까?");
-    expect(QUESTIONS[15].title).toBe("새해를 위해 챙겨 가고 싶은 것은?");
+    expect(QUESTIONS[15].title).toBe("2027년을 위해 챙겨 가고 싶은 것은?");
     expect(QUESTIONS[19].title).toBe("덜어내고 싶은 물건은?");
-    expect(QUESTIONS[24].title).toBe("2027년의 새해, 듣고 싶은 노래나 말은?");
+    expect(QUESTIONS[24].title).toBe("2027년, 듣고 싶은 노래나 말은?");
   });
 
   test("2번 답은 중복 없이 12개, 17번 마지막은 '새로운 취미 시작하기', 22번에 '혼자만의 여행 떠나기'", () => {

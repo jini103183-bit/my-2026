@@ -6,10 +6,14 @@ import { answerAll } from "./helpers";
 const shots = "tests/e2e/__shots__/deploy";
 test.describe.configure({ mode: "serial", timeout: 180_000 });
 
+/** 화면에는 지우기 버튼이 없어서(2026-12-01), 이 폰에 기억된 비밀값으로 지우기 API(A-05)를 직접 부른다 */
 async function deleteMine(page: Page) {
-  await page.getByRole("button", { name: "내 기록 지우기" }).click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "지우기", exact: true }).click();
-  await expect(page.getByText("기록을 지웠어요")).toBeVisible();
+  const status = await page.evaluate(async () => {
+    const mine = JSON.parse(localStorage.getItem("my2026.mine")!);
+    const res = await fetch(`/api/results/${mine.shareCode}`, { method: "DELETE", headers: { "x-owner-token": mine.ownerToken } });
+    return res.status;
+  });
+  expect(status).toBe(200);
 }
 
 for (const [label, size] of [
@@ -54,7 +58,7 @@ test("핵심 흐름: 하늘 저장 → 공유 창 → 별이 답장 → 서로�
   await expect(h).toHaveURL(/\/r\/[a-z0-9]{12}$/);
   const haneulUrl = h.url();
   await expect(h.getByRole("article", { name: "하늘의 2026 기록" })).toBeVisible();
-  await h.getByRole("button", { name: "함께 나누고 싶은 사람에게 보내기" }).click();
+  await h.getByRole("button", { name: "함께 나누기" }).click();
   await expect(h.getByRole("dialog", { name: "링크 보내기" }).getByText(haneulUrl)).toBeVisible();
   await h.keyboard.press("Escape");
 

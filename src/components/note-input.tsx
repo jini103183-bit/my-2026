@@ -46,7 +46,7 @@ export function NoteInput({
         id="note"
         name="note"
         autoComplete="off"
-        placeholder="결과 링크를 받은 사람이 볼 수 있어요"
+        placeholder={writeOnly ? "듣고 싶은 노래나 말을 적어 보세요" : "나에게 남기고 싶은 한마디를 적어 보세요"}
         value={text}
         aria-invalid={tooLong || undefined}
         aria-describedby="note-hint"
@@ -70,7 +70,8 @@ export function NoteInput({
             : "flex justify-between text-xs text-muted-foreground"
         }
       >
-        <span>{tooLong ? MSG_TOO_LONG : " "}</span>
+        {/* 한마디는 링크를 받은 사람도 영수증에서 본다 (docs/권한정책.md) — 칸 문구가 '나를 위한 말'로 바뀌어도 알려 둔다 */}
+        <span>{tooLong ? MSG_TOO_LONG : "링크를 받은 사람도 볼 수 있어요"}</span>
         <span className="tabular-nums">
           {Array.from(text).length} / {NOTE_MAX}
         </span>

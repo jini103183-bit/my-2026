@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { AiPromptButton } from "@/components/ai-prompt-button";
 import { CompareBox, CompareEmpty } from "@/components/compare-box";
-import { DeleteDialog } from "@/components/delete-dialog";
 import { ShareDialog } from "@/components/share-dialog";
 import { TalkBox } from "@/components/talk-box";
 import { Button } from "@/components/ui/button";
@@ -106,7 +105,6 @@ export function ResultActions({
       )}
       {rest}
       {view === "mine" && <ShareDialog shareCode={shareCode} nickname={nickname} />}
-      {view === "mine" && <DeleteDialog />}
       {view === "other-with-mine" && myCode && (
         <Button
           type="button"

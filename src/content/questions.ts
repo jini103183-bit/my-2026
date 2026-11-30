@@ -1320,8 +1320,8 @@ export const QUESTIONS: Question[] = [
     "key": "n16_bag",
     "part": "next",
     "kind": "word",
-    "title": "새해를 위해 챙겨 가고 싶은 것은?",
-    "promptLabel": "내년을 위해 챙겨 가고 싶은 것",
+    "title": "2027년을 위해 챙겨 가고 싶은 것은?",
+    "promptLabel": "2027년을 위해 챙겨 가고 싶은 것",
     "choices": [
       {
         "key": "c01",
@@ -1963,8 +1963,8 @@ export const QUESTIONS: Question[] = [
     "key": "n25_song",
     "part": "next",
     "kind": "text",
-    "title": "2027년의 새해, 듣고 싶은 노래나 말은?",
-    "promptLabel": "2027년 새해에 듣고 싶은 노래나 말",
+    "title": "2027년, 듣고 싶은 노래나 말은?",
+    "promptLabel": "2027년에 듣고 싶은 노래나 말",
     "choices": [],
     "talk": "그 노래(말)를 고른 이유가 뭐야?"
   }
