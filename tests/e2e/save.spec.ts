@@ -107,6 +107,6 @@ test("1번은 한마디만, 15번·25번은 건너뛰어도 저장되고, 영수
   await expect(receipt.getByText("“말로 다 못 해”")).toBeVisible();
   const other = await page.context().browser()!.newPage();
   await other.goto(page.url());
-  await expect(other.getByRole("article", { name: "하늘의 2026 기록" }).getByText("PASS")).toHaveCount(1); // 핵심 답 중 25번
+  await expect(other.getByRole("article", { name: "하늘의 2026 기록" }).getByText("PASS")).toHaveCount(1); // 영수증 품목 중 15번(내게 필요한 응원)
   await other.close();
 });

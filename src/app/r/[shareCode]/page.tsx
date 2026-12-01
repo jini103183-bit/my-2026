@@ -1,11 +1,10 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { CompareBox } from "@/components/compare-box";
-import { Letter } from "@/components/letter";
+import { Receipt } from "@/components/receipt";
 import { ResultActions } from "@/components/result-actions";
 import { getDb } from "@/db/client";
 import { fakeResult } from "@/lib/fake-results";
-import { buildLetter } from "@/lib/letter";
 import { buildPrompts } from "@/lib/prompt";
 import { pickTalkQuestions } from "@/lib/talk";
 import { SHARE_CODE_RE } from "@/server/handlers/get-result";
@@ -42,10 +41,7 @@ export default async function ResultPage(props: PageProps<"/r/[shareCode]">) {
         talk={pickTalkQuestions(result)}
         prompts={buildPrompts(result)}
         compare={other ? <CompareBox a={result} b={other} /> : null}
-        letter={{
-          mine: <Letter result={result} letter={buildLetter(result)} view="mine" />,
-          other: <Letter result={result} letter={buildLetter(result)} view="other" />,
-        }}
+        receipt={<Receipt result={result} />}
         rest={
 <p className="text-center text-xs text-muted-foreground">결과는 만든 날로부터 30일 뒤 자동으로 지워져요</p>
         }

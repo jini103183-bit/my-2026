@@ -3,23 +3,32 @@ import { asOwnerOf } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
 
-test("T-13 내가 볼 때: DATE·NAME → [TO ME] 나에게 보내는 말 네 문단 → WORD OF THE YEAR, 고른 답 목록은 없음", async ({ page }) => {
+test("T-13 결과 영수증: DATE·NAME → 품목 6개 → WORD OF THE YEAR + 도장 → 1월 1일 0시의 노래, 편지는 없다", async ({ page }) => {
   await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
-  const letter = page.getByRole("article", { name: "하늘의 2026 기록" });
-  await expect(letter).toBeVisible();
-  await expect(letter.getByText("하늘에게", { exact: true })).toBeVisible();
-  await expect(letter.getByTestId("letter-paragraph")).toHaveCount(4);
-  await expect(letter.getByText("성장 + 롤러코스터")).toBeVisible();
-  await expect(letter.getByText("FROM. MY 2026")).toBeVisible();
-  await expect(letter.getByTestId("stamp")).toBeVisible();
-  await expect(letter).toContainText("올해를 성장과 롤러코스터로 기억하는 너는");
-  await expect(letter.locator("mark", { hasText: "롤러코스터" })).toBeVisible();
-  await expect(letter.getByTestId("receipt-items")).toHaveCount(0);
-  // 순서: TO ME가 WORD OF THE YEAR보다 위
-  const text = await letter.innerText();
-  expect(text.indexOf("[ TO ME ]")).toBeLessThan(text.indexOf("WORD OF THE YEAR"));
-  expect(text.indexOf("NAME")).toBeLessThan(text.indexOf("[ TO ME ]"));
+  const receipt = page.getByRole("article", { name: "하늘의 2026 기록" });
+  await expect(receipt).toBeVisible();
+  const items = receipt.getByTestId("receipt-items").getByRole("listitem");
+  await expect(items).toHaveCount(6);
+  await expect(items.nth(0)).toContainText("스스로에게 자주 한 말");
+  await expect(items.nth(0)).toContainText("일단 해보자");
+  await expect(items.nth(1)).toContainText("그래도 잘 버텼다");
+  await expect(items.nth(2)).toContainText("혼자 푹 잔다");
+  await expect(items.nth(3)).toContainText("내 이야기를 들어주기");
+  await expect(items.nth(4)).toContainText("긴 여행");
+  await expect(items.nth(5)).toContainText("죄책감 없이 쉬기");
+  await expect(receipt.getByText("WORD OF THE YEAR")).toBeVisible();
+  await expect(receipt.getByText("성장 + 롤러코스터")).toBeVisible();
+  await expect(receipt.getByTestId("stamp")).toBeVisible();
+  await expect(receipt.getByText("♪ 2027.01.01 00:00")).toBeVisible();
+  await expect(receipt.getByText("다 괜찮아질 거야")).toBeVisible(); // 하늘은 노래를 직접 적었다
+  await expect(receipt.getByText("FROM. MY 2026")).toBeVisible();
+  await expect(receipt.getByText("[ TO ME ]")).toHaveCount(0);
+  await expect(receipt.getByText("TOTAL")).toHaveCount(0); // 상업적인 말은 쓰지 않는다
+  // 영수증 바로 아래 버튼 두 개, 그다음 AI 물어보기
+  await expect(page.getByRole("button", { name: "이미지로 저장하기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "공유하기" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "✦ 내 AI에게 더 물어보기" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: `${shots}/t13-letter-pc.png`, fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -27,34 +36,25 @@ test("T-13 내가 볼 때: DATE·NAME → [TO ME] 나에게 보내는 말 네 �
   await page.screenshot({ path: `${shots}/t13-letter-390.png`, fullPage: true });
 });
 
-test("남이 볼 때: 25개 전부가 아니라 핵심 답 6개 → WORD OF THE YEAR, 나에게 보내는 말은 없음", async ({ page }) => {
+test("남이 볼 때도 같은 영수증, 저장·공유·AI 버튼 대신 [나도 해 보기]", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  const letter = page.getByRole("article", { name: "하늘의 2026 기록" });
-  const picks = letter.getByTestId("key-picks").getByRole("listitem");
-  await expect(picks).toHaveCount(6);
-  await expect(picks.first()).toContainText("올해 다시 떠오르는 장면");
-  await expect(picks.first()).toContainText("막차 창밖");
-  await expect(picks.nth(3)).toContainText("배려");
-  await expect(picks.last()).toContainText("2027년 1월 1일 0시에 듣고 싶은 노래");
-  await expect(picks.last()).toContainText("“다 괜찮아질 거야”"); // 고르지 않고 직접 적은 노래
-  await expect(letter.getByText("성장 + 롤러코스터")).toBeVisible();
-  await expect(letter.getByTestId("letter-paragraph")).toHaveCount(0);
-  await expect(letter.getByText("[ TO ME ]")).toHaveCount(0);
+  const receipt = page.getByRole("article", { name: "하늘의 2026 기록" });
+  await expect(receipt.getByTestId("receipt-items").getByRole("listitem")).toHaveCount(6);
+  await expect(page.getByRole("button", { name: "이미지로 저장하기" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "✦ 내 AI에게 더 물어보기" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "나도 해 보기" })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${shots}/t13-other-390.png`, fullPage: true });
 });
 
-test("T-05 한마디는 핵심 답 아래 메모로 붙는다", async ({ page }) => {
+test("T-05 한마디는 영수증 품목 아래 메모로 붙는다", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  await expect(page.getByTestId("photo-note").filter({ hasText: "회사 앞에서 받은 문자 한 통" })).toBeVisible();
+  await expect(page.getByTestId("photo-note").filter({ hasText: "제주 한 달 살기!" })).toBeVisible();
 });
 
-test("내 영수증은 25번 노래로 맺고, [이미지로 저장하기]로 PNG 한 장을 내려받는다", async ({ page }) => {
+test("[이미지로 저장하기]로 영수증 PNG 한 장을 내려받는다", async ({ page }) => {
   await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
-  const letter = page.getByRole("article", { name: "하늘의 2026 기록" });
-  await expect(letter).toContainText("2027년 1월 1일 0시엔 이 노래로 시작하자. ♪ 다 괜찮아질 거야");
-  await expect(page.getByRole("button", { name: "공유하기" })).toBeVisible();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "이미지로 저장하기" }).click(),
@@ -83,9 +83,8 @@ test("30일 자동 삭제 안내가 보인다", async ({ page }) => {
 });
 
 test("<별> 같은 닉네임도 글자 그대로 보인다", async ({ page }) => {
-  await asOwnerOf(page, "fake-angle");
   await page.goto("/r/fake-angle");
-  await expect(page.getByText("<별>에게", { exact: true })).toBeVisible();
+  await expect(page.getByRole("article", { name: "<별>의 2026 기록" }).getByText("<별>", { exact: true })).toBeVisible();
 });
 
 test("결과 화면을 열 때 콘솔 오류·경고가 없다", async ({ page }) => {

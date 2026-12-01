@@ -27,7 +27,7 @@ export function ResultActions({
   talk,
   prompts,
   compare,
-  letter,
+  receipt,
   rest,
 }: {
   result: ResultView;
@@ -37,8 +37,8 @@ export function ResultActions({
   prompts: Record<PromptTheme, string>;
   /** ③-가에서 보여줄 비교 상자 (없으면 빈 안내). 16단계에서 실제 비교 목록으로 바뀐다. */
   compare: ReactNode | null;
-  /** 내가 볼 때(나에게 보내는 말)와 남이 볼 때(고른 답 목록) 다르게 보이는 영수증 */
-  letter: { mine: ReactNode; other: ReactNode };
+  /** 결과 영수증 (내가 볼 때와 남이 볼 때 같다) */
+  receipt: ReactNode;
   rest: ReactNode;
 }) {
   const router = useRouter();
@@ -86,7 +86,7 @@ export function ResultActions({
 
   return (
     <>
-      {view === "mine" ? letter.mine : view ? letter.other : null}
+      {receipt}
       {view === "mine" && (
         <div className="grid grid-cols-2 gap-3">
           <SaveImageButton nickname={nickname} />
