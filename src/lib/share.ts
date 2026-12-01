@@ -9,7 +9,7 @@ export type ShareNavigator = {
 };
 
 export function shareMessage(nickname: string): string {
-  return `${nickname}의 2026 기록이 도착했어요. 나도 남겨 보고 같이 이야기해요.`;
+  return `${nickname}의 BYE 2026 영수증이 도착했어요. 나도 남겨 보고 같이 이야기해요.`;
 }
 
 function isAbort(e: unknown): boolean {

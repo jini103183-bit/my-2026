@@ -11,7 +11,8 @@ export default function StartPage() {
     <main className="flex flex-1 flex-col items-center text-center">
       <header className="flex w-full flex-col items-center gap-1.5">
         <p className="dot-print text-xs tracking-[0.3em] text-muted-foreground">2026.12</p>
-        <p className="dot-print text-xl">❄ MY 2026 ❄</p>
+        <p className="dot-print text-xl">❄ BYE 2026 ❄</p>
+        <p className="dot-print text-sm text-[var(--point)]">HI 2027</p>
         <div className="mt-3 w-full border-t-[3px] border-double border-foreground/50" />
       </header>
 

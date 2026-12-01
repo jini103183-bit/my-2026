@@ -20,8 +20,8 @@ const dot = Doto({
 });
 
 export const metadata: Metadata = {
-  title: "나의 2026",
-  description: "올해의 나를 남기고 내년을 그려 보는 연말 질문. 가까운 사람과 답을 나눠 보세요.",
+  title: "BYE 2026, HI 2027 — 나를 남기는 연말 질문",
+  description: "올해를 보내고 2027년을 맞이하는 연말 질문 25개. 고르기만 하면 영수증 한 장이 나와요.",
 };
 
 export const viewport: Viewport = {

@@ -10,7 +10,7 @@ for (const [label, size] of [
   test(`T-29 시작 화면이 ${label}에서 열린다`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.goto("/");
-    await expect(page).toHaveTitle(/나의 2026/);
+    await expect(page).toHaveTitle(/BYE 2026, HI 2027/);
     await expect(page.locator("html")).toHaveAttribute("lang", "ko");
     await expect(page.getByRole("heading", { name: "올해의 나를 남겨요" })).toBeVisible();
     await expect(page.getByLabel("부를 이름")).toBeVisible();

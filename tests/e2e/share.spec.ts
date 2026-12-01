@@ -29,7 +29,7 @@ test("T-18 [취소]를 누르면 창이 닫히고 결과 화면에 그대로", a
   const dialog = await openDialog(page);
   await dialog.getByRole("button", { name: "취소" }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByText("FROM. MY 2026")).toBeVisible();
+  await expect(page.getByText("SEE YOU, 2027")).toBeVisible();
 });
 
 test("T-18 바깥을 누르거나 Esc를 눌러도 닫힌다", async ({ page }) => {
@@ -58,7 +58,7 @@ test("폰 공유 기능이 있으면 [부치기]로 공유 문구와 주소를 �
   await expect(dialog).toHaveCount(0);
   const shared = await page.evaluate(() => (window as unknown as { __shared: Array<Record<string, string>> }).__shared);
   expect(shared).toHaveLength(1);
-  expect(shared[0].text).toBe("하늘의 2026 기록이 도착했어요. 나도 남겨 보고 같이 이야기해요.");
+  expect(shared[0].text).toBe("하늘의 BYE 2026 영수증이 도착했어요. 나도 남겨 보고 같이 이야기해요.");
   expect(shared[0].url).toMatch(/\/r\/fake-haneul$/);
 });
 

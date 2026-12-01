@@ -22,11 +22,11 @@ test("T-13 결과 영수증: DATE·NAME → 품목 6개 → WORD OF THE YEAR + �
   await expect(receipt.getByTestId("stamp")).toBeVisible();
   await expect(receipt.getByText("♪ 2027.01.01 00:00")).toBeVisible();
   await expect(receipt.getByText("다 괜찮아질 거야")).toBeVisible(); // 하늘은 노래를 직접 적었다
-  await expect(receipt.getByText("FROM. MY 2026")).toBeVisible();
+  await expect(receipt.getByText("SEE YOU, 2027")).toBeVisible();
   await expect(receipt.getByText("[ TO ME ]")).toHaveCount(0);
   await expect(receipt.getByText("TOTAL")).toHaveCount(0); // 상업적인 말은 쓰지 않는다
   // 영수증 바로 아래 버튼 두 개, 그다음 AI 물어보기
-  await expect(page.getByRole("button", { name: "이미지로 저장하기" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "이미지 저장" })).toBeVisible();
   await expect(page.getByRole("button", { name: "공유하기" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "✦ 내 AI에게 더 물어보기" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -40,7 +40,7 @@ test("남이 볼 때도 같은 영수증, 저장·공유·AI 버튼 대신 [나�
   await page.goto("/r/fake-haneul");
   const receipt = page.getByRole("article", { name: "하늘의 2026 기록" });
   await expect(receipt.getByTestId("receipt-items").getByRole("listitem")).toHaveCount(6);
-  await expect(page.getByRole("button", { name: "이미지로 저장하기" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "이미지 저장" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "✦ 내 AI에게 더 물어보기" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "나도 해 보기" })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -52,16 +52,20 @@ test("T-05 한마디는 영수증 품목 아래 메모로 붙는다", async ({ p
   await expect(page.getByTestId("photo-note").filter({ hasText: "제주 한 달 살기!" })).toBeVisible();
 });
 
-test("[이미지로 저장하기]로 영수증 PNG 한 장을 내려받는다", async ({ page }) => {
+test("[이미지 저장]: 공유가 안 되는 곳(컴퓨터·앱 안 브라우저)에선 이미지를 창에 띄우고, 영문 이름 PNG로 내려받는다", async ({ page }) => {
   await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
-  const [download] = await Promise.all([
-    page.waitForEvent("download"),
-    page.getByRole("button", { name: "이미지로 저장하기" }).click(),
-  ]);
-  expect(download.suggestedFilename()).toBe("한해한장-하늘.png");
-  await expect(page.getByText("이미지로 저장했어요")).toBeVisible();
+  await page.getByRole("button", { name: "이미지 저장" }).click();
+  const dialog = page.getByRole("dialog", { name: "이미지 저장" });
+  await expect(dialog.getByText("폰에서는 이미지를 길게 눌러 저장해 주세요.")).toBeVisible();
+  const img = dialog.getByRole("img", { name: "내 영수증 이미지" });
+  await expect(img).toBeVisible();
+  expect(await img.getAttribute("src")).toMatch(/^data:image\/png;base64,/);
+  const [download] = await Promise.all([page.waitForEvent("download"), dialog.getByRole("link", { name: "이미지 내려받기" }).click()]);
+  expect(download.suggestedFilename()).toBe("bye2026-receipt.png");
   await download.saveAs("tests/e2e/__shots__/saved-receipt.png");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: `${shots}/save-image-dialog-390.png` });
 });
 
 test("T-14 내가 볼 때는 '💬 이런 이야기를 함께 나눠 봐요' 아래 질문 3개", async ({ page }) => {
@@ -94,7 +98,7 @@ test("결과 화면을 열 때 콘솔 오류·경고가 없다", async ({ page }
   });
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
   await page.goto("/r/fake-haneul");
-  await expect(page.getByText("FROM. MY 2026")).toBeVisible();
+  await expect(page.getByText("SEE YOU, 2027")).toBeVisible();
   await page.waitForTimeout(1000);
   expect(problems).toEqual([]);
 });

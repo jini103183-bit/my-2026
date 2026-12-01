@@ -92,7 +92,8 @@ export function Receipt({ result }: { result: ResultView }) {
     <article data-receipt aria-label={`${result.nickname}의 2026 기록`} className="flex flex-col gap-5 text-left text-sm">
       <header className="flex flex-col items-center gap-1.5 text-center">
         <p className="dot-print text-xs tracking-[0.3em] text-muted-foreground">2026.12</p>
-        <p className="dot-print text-2xl">MY 2026</p>
+        <p className="dot-print text-2xl">BYE 2026</p>
+        <p className="dot-print text-sm text-[var(--point)]">HI 2027</p>
         <p className="text-xs text-muted-foreground">올해를 남긴 기록</p>
       </header>
 
@@ -142,7 +143,7 @@ export function Receipt({ result }: { result: ResultView }) {
       <footer className="flex flex-col items-center gap-2 text-center">
         <div className="barcode w-full max-w-56" aria-hidden="true" />
         <p className="text-[11px] tracking-widest">#{result.shareCode}#</p>
-        <p className="dot-print text-base">FROM. MY 2026</p>
+        <p className="dot-print text-base">SEE YOU, 2027</p>
       </footer>
     </article>
   );

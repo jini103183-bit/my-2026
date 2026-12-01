@@ -5,7 +5,7 @@ const URL_ = "https://my-2026.example/r/k3x9q7m2vt8p";
 
 describe("shareMessage (F-11 공유 문구)", () => {
   test("닉네임이 들어간 편지 말투 문구", () => {
-    expect(shareMessage("하늘")).toBe("하늘의 2026 기록이 도착했어요. 나도 남겨 보고 같이 이야기해요.");
+    expect(shareMessage("하늘")).toBe("하늘의 BYE 2026 영수증이 도착했어요. 나도 남겨 보고 같이 이야기해요.");
   });
 });
 
@@ -16,7 +16,7 @@ describe("shareResult (F-11)", () => {
     expect(await shareResult(URL_, "하늘", nav)).toBe("shared");
     expect(share).toHaveBeenCalledWith({
       title: "하늘의 2026",
-      text: "하늘의 2026 기록이 도착했어요. 나도 남겨 보고 같이 이야기해요.",
+      text: "하늘의 BYE 2026 영수증이 도착했어요. 나도 남겨 보고 같이 이야기해요.",
       url: URL_,
     });
   });

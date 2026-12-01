@@ -89,7 +89,7 @@ export function ResultActions({
       {receipt}
       {view === "mine" && (
         <div className="grid grid-cols-2 gap-3">
-          <SaveImageButton nickname={nickname} />
+          <SaveImageButton />
           <ShareDialog shareCode={shareCode} nickname={nickname} />
         </div>
       )}
