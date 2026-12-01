@@ -23,33 +23,45 @@ describe("buildLetter (F-09)", () => {
     expect(s.marks).toEqual(["성장", "롤러코스터"]);
   });
 
-  test("문단: ① 1~5번 ② 6~10번 ③ 나를 이해하는 시간 11~15번 ④ 내년의 약속 16·17·21·22·24번", () => {
+  test("한 페이지 분량: 장마다 고른 답 문장 3개 + 맺는 문장 1개", () => {
     expect(letter.paragraphs.map((p) => p.map((s) => s.questionKey))).toEqual([
-      ["y01_word", "y02_self", "y03_support", "y04_myself", "y05_scene"],
-      ["y06_tired", "y07_newme", "y08_quit", "y09_temp", "y10_sentence"],
-      ["m11_energy", "m12_charge", "m13_drain", "m14_value", "m15_cheer"],
-      ["n16_bag", "n17_try", "n21_hope", "n22_allow", "n24_moment"],
+      ["y01_word", "y03_support", "y05_scene", "closing-1"],
+      ["y06_tired", "y07_newme", "y10_sentence", "closing-2"],
+      ["m11_energy", "m13_drain", "m14_value", "closing-3"],
+      ["n17_try", "n21_hope", "n22_allow", "closing-4"],
     ]);
+    expect(letter.paragraphs[0].at(-1)!.text).toBe("그 모든 장면이 모여 지금의 네가 됐어.");
+  });
+
+  test("마지막은 25번 노래로 맺는다: 고른 노래 → 직접 적은 노래 → 기본 문장", () => {
+    const picked = withAnswer(FAKE_HANEUL, "n25_song", ["c02"]);
+    expect(buildLetter(picked).paragraphs[3].at(-1)).toEqual({
+      questionKey: "closing-4", text: "2027년 1월 1일 0시엔 이 노래로 시작하자. ♪ 백예린 - Rest", marks: ["백예린 - Rest"],
+    });
+    // 하늘은 고르지 않고 직접 적었다
+    expect(letter.paragraphs[3].at(-1)!.text).toBe("2027년 1월 1일 0시엔 이 노래로 시작하자. ♪ 다 괜찮아질 거야");
+    const skipped = withAnswer(FAKE_HANEUL, "n25_song", []);
+    expect(buildLetter(skipped).paragraphs[3].at(-1)!.text).toBe("2027년, 너의 첫 장이 따뜻하기를.");
   });
 
   test("보기 질문은 고른 보기의 코멘트, 한마디는 그 문장에 붙는다", () => {
-    const s = letter.paragraphs[3][1];
+    const s = letter.paragraphs[3][0];
     expect(s.text).toBe("내년엔 멀리 떠나 보자. 돌아올 곳이 있으니까.");
     expect(s.marks).toEqual(["긴 여행"]);
     expect(s.note).toBe("제주 한 달 살기!");
   });
 
-  test("T-82 여러 개를 고르면 처음 고른 보기의 코멘트 ('할 수 있어' → '괜찮아' 순서)", () => {
-    const r = withAnswer(FAKE_HANEUL, "y02_self", ["c07", "c01"]);
-    const s = buildLetter(r).paragraphs[0][1];
-    expect(s.text).toBe("스스로에게 건넨 그 말이 너를 여기까지 데려왔어.");
-    expect(s.marks).toEqual(["할 수 있어", "괜찮아"]);
+  test("T-82 여러 개를 고르면 처음 고른 보기의 코멘트 ('더 용감한 나' → '덜 애쓰는 나' 순서)", () => {
+    const r = withAnswer(FAKE_HANEUL, "n21_hope", ["c02", "c01"]);
+    const s = buildLetter(r).paragraphs[3][1];
+    expect(s.text).toBe("용기는 겁이 없는 게 아니라 겁나도 하는 거래.");
+    expect(s.marks).toEqual(["더 용감한 나", "덜 애쓰는 나"]);
   });
 
   test("T-83 모르는 선택지 번호만 있는 질문은 문장 없이 건너뛴다", () => {
-    const r = withAnswer(FAKE_HANEUL, "y02_self", ["c99"]);
+    const r = withAnswer(FAKE_HANEUL, "y03_support", ["c99"]);
     const keys = buildLetter(r).paragraphs[0].map((s) => s.questionKey);
-    expect(keys).toEqual(["y01_word", "y03_support", "y04_myself", "y05_scene"]);
+    expect(keys).toEqual(["y01_word", "y05_scene", "closing-1"]);
   });
 
   test("T-83 모르는 번호가 섞여 있으면 아는 것만 쓴다", () => {
@@ -63,7 +75,7 @@ describe("buildLetter (F-09)", () => {
   });
 
   test("한마디만 쓴 질문은 편지 문장 없이 건너뛴다", () => {
-    const r = { ...FAKE_HANEUL, answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y02_self" ? { ...a, choiceKeys: [], note: "말로 다 못 해" } : a)) };
-    expect(buildLetter(r).paragraphs[0].map((s) => s.questionKey)).not.toContain("y02_self");
+    const r = { ...FAKE_HANEUL, answers: FAKE_HANEUL.answers.map((a) => (a.questionKey === "y03_support" ? { ...a, choiceKeys: [], note: "말로 다 못 해" } : a)) };
+    expect(buildLetter(r).paragraphs[0].map((s) => s.questionKey)).not.toContain("y03_support");
   });
 });

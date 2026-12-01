@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { CHAPTERS, PART_ORDER, QUESTIONS, type Part } from "@/content/questions";
+import { QUESTIONS } from "@/content/questions";
 import type { Letter as LetterData } from "@/lib/letter";
 import { resolveAnswers, type ResultView } from "@/lib/result-view";
 
@@ -7,12 +7,8 @@ import { resolveAnswers, type ResultView } from "@/lib/result-view";
 // 영수증은 모양만 빌린다. 말은 상업적이지 않게 (상점·손님·TOTAL 같은 말은 쓰지 않음)
 // 머리(날짜·이름) → 품목(고른 답 25개, 한마디는 메모) → 올해의 한 단어 + 웃는 얼굴 도장 → 나에게 보내는 말(형광펜) → 바코드
 
-const PARTS: Part[] = PART_ORDER;
-const PART_EN: Record<Part, string> = {
-  year: "CHAPTER 01",
-  me: "CHAPTER 02",
-  next: "CHAPTER 03",
-};
+/** 남이 볼 때 보여 줄 핵심 답 6개: 장면 · 한 문장 · 에너지 · 지키는 단어 · 바라는 나 · 새해 첫 노래 */
+const KEY_PICKS = ["y05_scene", "y10_sentence", "m11_energy", "m14_value", "n21_hope", "n25_song"];
 
 function escapeRegExp(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -136,9 +132,9 @@ export function Letter({
   const first = answers.get(QUESTIONS[0].key);
   // 1번을 고르지 않고 한마디만 썼으면 그 말이 올해의 한 단어
   const wordOfYear = !first ? "—" : first.choices.length > 0 ? first.choices.map((c) => c.label).join(" + ") : `“${first.note}”`;
-  let no = 0;
   return (
     <article
+      data-receipt
       aria-label={`${letter.to}의 2026 기록`}
       className="flex flex-col gap-6 text-left text-sm"
     >
@@ -202,54 +198,35 @@ export function Letter({
         </>
       ) : (
         <>
-          {PARTS.map((part) => (
-            <section
-              key={part}
-              aria-label={CHAPTERS[part].title}
-              className="flex flex-col gap-3.5"
-            >
-              <h3 className="dot-print text-sm text-[var(--point)]">
-                [ {PART_EN[part]} ]
-              </h3>
-              <ol data-testid="receipt-items" className="flex flex-col gap-4">
-                {QUESTIONS.filter((q) => q.part === part).map((q) => {
-                  no++;
-                  const a = answers.get(q.key);
-                  return (
-                    <li
-                      key={q.key}
-                      className="grid grid-cols-[2.2ch_1fr] gap-x-2"
-                    >
-                      <span className="text-xs text-muted-foreground tabular-nums">
-                        {String(no).padStart(2, "0")}
+          {/* 남이 볼 때도 한 페이지 분량: 25개 전부가 아니라 핵심 답만 (2026-12-01) */}
+          <section aria-label="핵심 답" className="flex flex-col gap-3.5">
+            <h3 className="dot-print text-sm text-[var(--point)]">[ KEY PICKS ]</h3>
+            <ol data-testid="key-picks" className="flex flex-col gap-4">
+              {KEY_PICKS.map((key) => {
+                const q = QUESTIONS.find((x) => x.key === key)!;
+                const a = answers.get(key);
+                return (
+                  <li key={key} className="flex flex-col">
+                    <span className="text-xs text-muted-foreground">{q.promptLabel}</span>
+                    <span className="self-end text-right font-bold">
+                      {!a ? (
+                        <span className="dot-print text-sm text-muted-foreground">PASS</span>
+                      ) : a.choices.length > 0 ? (
+                        a.choices.map((c) => c.label).join(", ")
+                      ) : (
+                        `“${a.note}”`
+                      )}
+                    </span>
+                    {a?.note && a.choices.length > 0 && (
+                      <span data-testid="photo-note" className="self-end text-right text-xs text-[var(--point)]">
+                        ✎ “{a.note}”
                       </span>
-                      <div className="flex flex-col">
-                        <span className="text-xs text-muted-foreground">
-                          {q.promptLabel}
-                        </span>
-                        <span className="self-end text-right font-bold">
-                          {!a ? (
-                            <span className="dot-print text-sm text-muted-foreground">PASS</span> /* 건너뛴 질문 */
-                          ) : a.choices.length > 0
-                              ? a.choices.map((c) => c.label).join(", ")
-                              : `“${a.note}”` /* 고르지 않고 한마디만 쓴 답 */
-                          }
-                        </span>
-                        {a?.note && a.choices.length > 0 && (
-                          <span
-                            data-testid="photo-note"
-                            className="self-end text-right text-xs text-[var(--point)]"
-                          >
-                            ✎ “{a.note}”
-                          </span>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          ))}
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
 
           <div className="receipt-dash" />
           <div className="relative min-h-36">

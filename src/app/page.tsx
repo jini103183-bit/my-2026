@@ -1,9 +1,9 @@
 import { StartForm } from "@/components/start-form";
 
-// ① 시작 화면 (docs/디자인.md 4항, 기능명세서 F-01). 걸리는 시간: 단어 8문항(답 24개·평균 3.8자)과 보기 17문항(답 11개·평균 9.4자)을 읽고 고르는 데 약 9분 → "약 10분": 영수증 머리 + 큰 제목 + 품목처럼 적은 안내
+// ① 시작 화면 (docs/디자인.md 4항, 기능명세서 F-01). 걸리는 시간: 단어 8문항(답 24개·평균 3.8자)과 보기 17문항(답 11개·평균 9.4자)을 읽고 고르는 데 약 9분이지만, 실제로는 돌아보며 고르느라 훨씬 오래 걸린다는 피드백(2026-12-01) → "약 30분": 영수증 머리 + 큰 제목 + 품목처럼 적은 안내
 const STATS = [
   { value: "25", label: "질문" },
-  { value: "10분", label: "정도" },
+  { value: "30분", label: "정도" },
 ] as const;
 
 export default function StartPage() {
@@ -16,7 +16,7 @@ export default function StartPage() {
       </header>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-6 pt-12">
-        <p className="rounded-sm bg-[var(--point)] px-2.5 py-0.5 text-xs font-bold text-white">연말 질문 · 약 10분</p>
+        <p className="rounded-sm bg-[var(--point)] px-2.5 py-0.5 text-xs font-bold text-white">연말 질문 · 약 30분</p>
         <h1 className="flex flex-col items-center gap-3">
           <span className="dot-print text-[1.9rem] leading-[1.15] sm:text-[2.25rem]">
             LEAVE

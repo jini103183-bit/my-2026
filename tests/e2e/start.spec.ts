@@ -17,7 +17,7 @@ for (const [label, size] of [
     await expect(page.getByLabel("부를 이름")).toHaveAttribute("placeholder", "예: 김이름");
     await expect(page.getByRole("button", { name: "시작하기" })).toBeVisible();
     const stats = page.getByTestId("stats");
-    for (const [value, label] of [["25", "질문"], ["10분", "정도"]]) {
+    for (const [value, label] of [["25", "질문"], ["30분", "정도"]]) {
       await expect(stats.getByText(value, { exact: true })).toBeVisible();
       await expect(stats.getByText(label, { exact: true })).toBeVisible();
     }

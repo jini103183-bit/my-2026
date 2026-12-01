@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { AiPromptButton } from "@/components/ai-prompt-button";
 import { CompareBox, CompareEmpty } from "@/components/compare-box";
+import { SaveImageButton } from "@/components/save-image-button";
 import { ShareDialog } from "@/components/share-dialog";
 import { TalkBox } from "@/components/talk-box";
 import { Button } from "@/components/ui/button";
@@ -86,6 +87,12 @@ export function ResultActions({
   return (
     <>
       {view === "mine" ? letter.mine : view ? letter.other : null}
+      {view === "mine" && (
+        <div className="grid grid-cols-2 gap-3">
+          <SaveImageButton nickname={nickname} />
+          <ShareDialog shareCode={shareCode} nickname={nickname} />
+        </div>
+      )}
       {view === "mine" && <AiPromptButton prompts={prompts} />}
       {view && (
         <TalkBox title={view === "mine" ? "💬 이런 이야기를 함께 나눠 봐요" : `💬 ${nickname}에게 물어봐 주세요`} questions={talk} />
@@ -104,7 +111,6 @@ export function ResultActions({
         </p>
       )}
       {rest}
-      {view === "mine" && <ShareDialog shareCode={shareCode} nickname={nickname} />}
       {view === "other-with-mine" && myCode && (
         <Button
           type="button"

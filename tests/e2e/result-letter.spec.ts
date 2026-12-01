@@ -27,10 +27,16 @@ test("T-13 내가 볼 때: DATE·NAME → [TO ME] 나에게 보내는 말 네 �
   await page.screenshot({ path: `${shots}/t13-letter-390.png`, fullPage: true });
 });
 
-test("남이 볼 때: 고른 답 목록 → WORD OF THE YEAR, 나에게 보내는 말은 없음", async ({ page }) => {
+test("남이 볼 때: 25개 전부가 아니라 핵심 답 6개 → WORD OF THE YEAR, 나에게 보내는 말은 없음", async ({ page }) => {
   await page.goto("/r/fake-haneul");
   const letter = page.getByRole("article", { name: "하늘의 2026 기록" });
-  await expect(letter.getByTestId("receipt-items").first()).toBeVisible();
+  const picks = letter.getByTestId("key-picks").getByRole("listitem");
+  await expect(picks).toHaveCount(6);
+  await expect(picks.first()).toContainText("올해 다시 떠오르는 장면");
+  await expect(picks.first()).toContainText("막차 창밖");
+  await expect(picks.nth(3)).toContainText("배려");
+  await expect(picks.last()).toContainText("2027년 1월 1일 0시에 듣고 싶은 노래");
+  await expect(picks.last()).toContainText("“다 괜찮아질 거야”"); // 고르지 않고 직접 적은 노래
   await expect(letter.getByText("성장 + 롤러코스터")).toBeVisible();
   await expect(letter.getByTestId("letter-paragraph")).toHaveCount(0);
   await expect(letter.getByText("[ TO ME ]")).toHaveCount(0);
@@ -38,24 +44,24 @@ test("남이 볼 때: 고른 답 목록 → WORD OF THE YEAR, 나에게 보내�
   await page.screenshot({ path: `${shots}/t13-other-390.png`, fullPage: true });
 });
 
-test("T-05 한마디는 영수증 품목 아래 메모로 붙는다", async ({ page }) => {
+test("T-05 한마디는 핵심 답 아래 메모로 붙는다", async ({ page }) => {
   await page.goto("/r/fake-haneul");
-  await expect(page.getByTestId("photo-note").filter({ hasText: "제주 한 달 살기!" })).toBeVisible();
   await expect(page.getByTestId("photo-note").filter({ hasText: "회사 앞에서 받은 문자 한 통" })).toBeVisible();
 });
 
-test("T-13 영수증 품목: 25개 질문의 답이 장별로 순서대로, 한마디는 따옴표로", async ({ page }) => {
+test("내 영수증은 25번 노래로 맺고, [이미지로 저장하기]로 PNG 한 장을 내려받는다", async ({ page }) => {
+  await asOwnerOf(page, "fake-haneul");
   await page.goto("/r/fake-haneul");
-  const items = page.getByTestId("receipt-items").getByRole("listitem");
-  await expect(items).toHaveCount(25);
-  await expect(items.first()).toContainText("01");
-  await expect(items.first()).toContainText("2026년을 한 단어로 표현하면");
-  await expect(items.first()).toContainText("성장, 롤러코스터");
-  await expect(items.nth(13)).toContainText("나를 지키는 단어"); // CHAPTER 02
-  await expect(items.nth(13)).toContainText("배려");
-  await expect(items.nth(16)).toContainText("“제주 한 달 살기!”"); // CHAPTER 03 17번
-  await expect(items.last()).toContainText("2027년 1월 1일 0시에 듣고 싶은 노래");
-  await expect(items.last()).toContainText("“다 괜찮아질 거야”"); // 직접 쓰기
+  const letter = page.getByRole("article", { name: "하늘의 2026 기록" });
+  await expect(letter).toContainText("2027년 1월 1일 0시엔 이 노래로 시작하자. ♪ 다 괜찮아질 거야");
+  await expect(page.getByRole("button", { name: "공유하기" })).toBeVisible();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "이미지로 저장하기" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("한해한장-하늘.png");
+  await expect(page.getByText("이미지로 저장했어요")).toBeVisible();
+  await download.saveAs("tests/e2e/__shots__/saved-receipt.png");
 });
 
 test("T-14 내가 볼 때는 '💬 이런 이야기를 함께 나눠 봐요' 아래 질문 3개", async ({ page }) => {

@@ -89,7 +89,7 @@ test("T-42 브라우저 저장이 막혀도 편지는 만들어지고, 기억하
 
 // 없는 결과 주소의 안내는 result-view.spec.ts의 T-40에서 확인한다.
 
-test("1번은 한마디만, 15번·25번은 건너뛰어도 저장되고, 영수증에 그 말과 PASS가 나온다", async ({ page }) => {
+test("1번은 한마디만, 15번·25번은 건너뛰어도 저장되고, 영수증에 그 말과 PASS가 나온다 (상대 화면 핵심 답)", async ({ page }) => {
   await startLetter(page, "하늘");
   await page.getByLabel("한마디 덧붙이기").fill("말로 다 못 해");
   await page.getByRole("button", { name: "다음" }).click();
@@ -107,6 +107,6 @@ test("1번은 한마디만, 15번·25번은 건너뛰어도 저장되고, 영수
   await expect(receipt.getByText("“말로 다 못 해”")).toBeVisible();
   const other = await page.context().browser()!.newPage();
   await other.goto(page.url());
-  await expect(other.getByRole("article", { name: "하늘의 2026 기록" }).getByText("PASS")).toHaveCount(2); // 15번·25번
+  await expect(other.getByRole("article", { name: "하늘의 2026 기록" }).getByText("PASS")).toHaveCount(1); // 핵심 답 중 25번
   await other.close();
 });
