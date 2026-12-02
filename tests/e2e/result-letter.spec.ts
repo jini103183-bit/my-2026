@@ -52,21 +52,7 @@ test("T-05 한마디는 영수증 품목 아래 메모로 붙는다", async ({ p
   await expect(page.getByTestId("photo-note").filter({ hasText: "제주 한 달 살기!" })).toBeVisible();
 });
 
-test("[이미지 저장]: 공유가 안 되는 곳(컴퓨터·앱 안 브라우저)에선 이미지를 창에 띄우고, 영문 이름 PNG로 내려받는다", async ({ page }) => {
-  await asOwnerOf(page, "fake-haneul");
-  await page.goto("/r/fake-haneul");
-  await page.getByRole("button", { name: "이미지 저장" }).click();
-  const dialog = page.getByRole("dialog", { name: "이미지 저장" });
-  await expect(dialog.getByText("폰에서는 이미지를 길게 눌러 저장해 주세요.")).toBeVisible();
-  const img = dialog.getByRole("img", { name: "내 영수증 이미지" });
-  await expect(img).toBeVisible();
-  expect(await img.getAttribute("src")).toMatch(/^data:image\/png;base64,/);
-  const [download] = await Promise.all([page.waitForEvent("download"), dialog.getByRole("link", { name: "이미지 내려받기" }).click()]);
-  expect(download.suggestedFilename()).toBe("bye2026-receipt.png");
-  await download.saveAs("tests/e2e/__shots__/saved-receipt.png");
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${shots}/save-image-dialog-390.png` });
-});
+// [이미지 저장] 기기별 흐름과 저장된 PNG 검증은 save-image.spec.ts
 
 test("T-14 내가 볼 때는 '💬 이런 이야기를 함께 나눠 봐요' 아래 질문 3개", async ({ page }) => {
   await asOwnerOf(page, "fake-haneul");
