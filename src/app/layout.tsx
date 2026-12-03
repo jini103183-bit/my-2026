@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Doto, Nanum_Gothic_Coding } from "next/font/google";
-import { ReceiptPaper } from "@/components/receipt-paper";
 import "./globals.css";
 
 // 코딩용 고정폭 글꼴 (한글 포함). 영수증 프린터 글씨처럼 보이게 한다 (docs/디자인.md 2항)
@@ -32,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${coding.variable} ${dot.variable} min-h-full antialiased`}>
       <body className="min-h-full">
-        <ReceiptPaper>{children}</ReceiptPaper>
+        {children}
       </body>
     </html>
   );

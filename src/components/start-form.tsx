@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { emptyDraft } from "@/lib/draft";
 import { limitNickname, normalizeNickname } from "@/lib/nickname";
 import { getResult } from "@/lib/api-client";
+import { startBgm } from "@/lib/bgm";
 import { josa } from "@/lib/josa";
 import { clearDraft, clearInvitedBy, loadDraft, loadInvitedBy, loadMine, saveDraft } from "@/lib/storage";
 
@@ -70,6 +71,7 @@ export function StartForm() {
     if (error === "EMPTY") return;
     // 새로 시작: 장 넘김 카드 1부터. 저장소가 막혀 있어도 같은 화면 안에서는 이어진다(T-42).
     saveDraft(emptyDraft(nickname));
+    startBgm();
     router.push("/q");
   }
 
@@ -100,7 +102,14 @@ export function StartForm() {
           >
             처음부터 쓰기
           </Button>
-          <Button type="button" onClick={() => router.push("/q")} className="h-11 flex-1 rounded-lg font-bold">
+          <Button
+            type="button"
+            onClick={() => {
+              startBgm();
+              router.push("/q");
+            }}
+            className="h-11 flex-1 rounded-lg font-bold"
+          >
             이어서 쓰기
           </Button>
         </div>

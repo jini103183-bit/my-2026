@@ -3,7 +3,7 @@ import { STEPS, type Draft } from "@/lib/draft";
 
 // 이 폰(브라우저)에 기억해 두는 것 (docs/기능명세서.md F-02, F-06, F-12)
 // 모든 함수는 예외를 던지지 않는다. 브라우저 저장소가 막혀 있으면 같은 화면 안에서만 메모리로 이어 간다(T-42).
-export const KEYS = { draft: "my2026.draft", mine: "my2026.mine", invitedBy: "my2026.invitedBy" } as const;
+export const KEYS = { draft: "my2026.draft", mine: "my2026.mine", invitedBy: "my2026.invitedBy", bgm: "my2026.bgm" } as const;
 
 export type Mine = { shareCode: string; ownerToken: string };
 
@@ -140,4 +140,15 @@ export function saveInvitedBy(code: string): boolean {
 
 export function clearInvitedBy(): void {
   remove(KEYS.invitedBy);
+}
+
+// ── 배경 음악을 꺼 두었는지 ──
+
+export function loadBgmOff(): boolean {
+  return read(KEYS.bgm) === "off";
+}
+
+export function saveBgmOff(off: boolean): void {
+  if (off) write(KEYS.bgm, "off");
+  else remove(KEYS.bgm);
 }
