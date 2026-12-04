@@ -268,6 +268,9 @@
 
 /* 첫 화면 '소리를 켜 주세요' 말풍선: 꼬리는 음악 버튼을 가리키고, 위아래로 둥둥 */
 .bgm-bubble {
+  /* 코딩 글꼴은 세로로 좁아 보여서, 이 말풍선만 휴대폰 기본 고딕체 */
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  letter-spacing: 0.02em;
   animation: bgm-float 2.4s ease-in-out infinite;
 }
 .bgm-bubble::before {

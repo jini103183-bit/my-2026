@@ -35,7 +35,7 @@ export function BgmPlayer() {
           onClick={toggleBgm}
           className="bgm-bubble fixed top-15 right-2 z-[60] rounded-xl bg-[var(--point)] px-2.5 py-1.5 text-xs font-bold text-white shadow-md"
         >
-          ♪ ON!
+          ON!
         </button>
       )}
     </>
