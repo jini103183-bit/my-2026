@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "./fixtures";
 import { startLetter } from "./helpers";
 
-// 배경 음악: 시작하기를 누르면 재생, 순서대로 반복, 결과 화면에서는 결과 곡
+// 배경 음악: 저절로 켜지지 않고 음악 버튼으로 켠다. 순서대로 반복, 결과 화면에서는 결과 곡
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const Original = window.Audio;
@@ -29,10 +29,17 @@ const jumpToEnd = (page: Page) =>
     a.currentTime = a.duration - 3.5;
   });
 
-test("시작하기를 누르면 5곡이 순서대로 겹치며 나오고 처음으로 돌아간다", async ({ page }) => {
+test("시작하기를 눌러도 음악은 저절로 켜지지 않는다", async ({ page }) => {
+  await startLetter(page);
+  await expect(page.getByRole("button", { name: "음악 켜기" })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(await playing(page)).toEqual([]);
+});
+
+test("음악을 켜면 5곡이 순서대로 겹치며 나오고 처음으로 돌아간다", async ({ page }) => {
   test.setTimeout(120_000);
   await startLetter(page);
-  await expect(page.getByRole("button", { name: "음악 끄기" })).toBeVisible();
+  await page.getByRole("button", { name: "음악 켜기" }).click();
   const order = ["1-jingle-bells-calm.mp3", "2-deck-the-halls.mp3", "3-silent-night.mp3", "4-midnight-clear.mp3", "5-angels.mp3"];
   await expect.poll(() => playing(page)).toEqual([order[0]]);
   for (let i = 1; i <= order.length; i++) {
@@ -45,6 +52,7 @@ test("시작하기를 누르면 5곡이 순서대로 겹치며 나오고 처음�
 
 test("끄면 멈추고, 끈 선택을 기억한다", async ({ page }) => {
   await startLetter(page);
+  await page.getByRole("button", { name: "음악 켜기" }).click();
   await expect.poll(() => playing(page)).toHaveLength(1);
   await page.getByRole("button", { name: "음악 끄기" }).click();
   await expect.poll(() => playing(page)).toEqual([]);

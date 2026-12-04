@@ -3,12 +3,19 @@
 import { useEffect, useState } from "react";
 import { DotText } from "@/components/dot-text";
 import { InlineScript } from "@/components/inline-script";
-import { startBgm } from "@/lib/bgm";
 
-// 첫 화면에 들어올 때 한 번: 밤하늘에 BYE 2026 전광판이 켜지고, 누르면 캐롤과 함께 들어간다.
+// 첫 화면에 들어올 때 한 번: 눈 내리는 밤하늘에 BYE 2026 전광판이 켜지고, 누르면 들어간다.
+// 음악은 저절로 켜지 않는다(무음 모드면 어차피 안 들린다). 오른쪽 위 음악 버튼과 ♪ ON! 말풍선으로 직접 켜고 들어온다.
 // 같은 창(탭)에서 한 번 들어오면 다시 보이지 않는다. 새로고침 때 번쩍이지 않게 그리기 전에 표시를 붙인다.
 export const ENTERED_KEY = "my2026.entered";
 const MARK = `try{if(sessionStorage.getItem("${ENTERED_KEY}"))document.documentElement.dataset.entered="1"}catch(e){}`;
+
+const FLAKES = Array.from({ length: 14 }, (_, i) => ({
+  left: `${((i * 61.8 + 30) % 100).toFixed(1)}%`,
+  fontSize: 10 + ((i * 5) % 9),
+  animationDuration: `${6 + ((i * 3) % 6)}s`,
+  animationDelay: `${-((i * 7) % 11)}s`,
+}));
 
 // 별 자리: 줄지어 보이지 않도록 황금각으로 흩뿌린다 (서버와 브라우저가 같은 값)
 const STARS = Array.from({ length: 18 }, (_, i) => ({
@@ -30,7 +37,6 @@ export function EntranceScreen() {
   }, []);
 
   function enter() {
-    startBgm(); // 누르는 순간이라 소리를 틀 수 있다
     try {
       sessionStorage.setItem(ENTERED_KEY, "1");
     } catch {
@@ -55,6 +61,11 @@ export function EntranceScreen() {
       >
         {STARS.map((s, i) => (
           <span key={i} className="absolute size-0.5 rounded-full bg-[var(--sky)] opacity-35" style={s} />
+        ))}
+        {FLAKES.map((style, i) => (
+          <span key={`f${i}`} className="printing-flake opacity-70" style={style}>
+            {i % 3 ? "•" : "❄︎"}
+          </span>
         ))}
         <span className="absolute top-1/2 left-1/2 flex w-[min(46vw,180px)] -translate-x-1/2 -translate-y-[60%] flex-col items-center gap-3.5">
           <DotText text="BYE 2026" className="entrance-flick w-full text-[#f4f8fb]" />
