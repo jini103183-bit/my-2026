@@ -28,6 +28,8 @@ export const subscribeBgm = (fn: () => void) => {
   return () => void listeners.delete(fn);
 };
 export const isBgmOn = () => on;
+/** 첫 화면 말풍선: 꺼져 있고, 일부러 끈 적도 없을 때만 권한다 */
+export const shouldInviteBgm = () => !on && !loadBgmOff();
 
 function setOn(v: boolean) {
   on = v;

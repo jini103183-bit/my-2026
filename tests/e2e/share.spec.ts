@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { asOwnerOf } from "./helpers";
 
 const shots = "tests/e2e/__shots__";

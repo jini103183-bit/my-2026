@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ChapterCard } from "@/components/chapter-card";
 import { ChoicePicker } from "@/components/choice-picker";
 import { NoteInput } from "@/components/note-input";
+import { PRINT_MS, PrintingScreen } from "@/components/printing-screen";
 import { Button } from "@/components/ui/button";
 import { CHAPTERS, QUESTIONS, questionByKey } from "@/content/questions";
 import {
@@ -42,6 +43,8 @@ export function QuestionFlow() {
     if (!d) router.replace("/");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 브라우저 저장소는 화면이 뜬 뒤에만 읽을 수 있다
     else setDraftState(d);
+    // 결과로 넘어가도 이 화면은 숨겨진 채 남는다(cacheComponents). '저장 중'을 풀어야 다시 할 때 막히지 않는다
+    return () => setSaving(false);
   }, [router]);
 
   if (!draft) return null;
@@ -95,6 +98,7 @@ export function QuestionFlow() {
     if (saving) return;
     setSaving(true);
     setSaveError(null);
+    const startedAt = Date.now();
     const res = await createResult({
       nickname: d.nickname,
       answers: QUESTIONS.map((q) => ({
@@ -113,11 +117,16 @@ export function QuestionFlow() {
     const remembered = saveMine({ shareCode: res.data.shareCode, ownerToken: res.data.ownerToken });
     clearDraft();
     clearInvitedBy();
-    router.push(`/r/${res.data.shareCode}${remembered ? "" : "?remember=no"}`);
+    // 저장이 빨리 끝나도 영수증이 다 나올 때까지는 보여준다. 기억하기는 이미 끝나서 그사이 창을 닫아도 괜찮다
+    const url = `/r/${res.data.shareCode}${remembered ? "" : "?remember=no"}`;
+    router.prefetch(url);
+    await new Promise((r) => setTimeout(r, Math.max(0, PRINT_MS - (Date.now() - startedAt))));
+    router.push(url);
   }
 
   return (
     <main className="flex flex-1 flex-col items-center gap-6 text-center">
+      {saving && <PrintingScreen message="영수증을 뽑고 있어요…" />}
       {progress}
       <p className="text-xs font-semibold tracking-wider text-muted-foreground tabular-nums">
         {CHAPTERS[label.part].title} · {label.index} / {label.total}
