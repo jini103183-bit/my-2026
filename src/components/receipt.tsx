@@ -140,9 +140,9 @@ export function Receipt({ result }: { result: ResultView }) {
       )}
 
       <div className="receipt-dash" />
-      <footer className="flex flex-col items-center gap-2 text-center">
+      {/* 바코드는 영수증 장식. 결과 번호는 찍지 않는다(이미지를 올려도 주소가 드러나지 않게) */}
+      <footer className="flex flex-col items-center gap-3 text-center">
         <div className="barcode w-full max-w-56" aria-hidden="true" />
-        <p className="text-[11px] tracking-widest">#{result.shareCode}#</p>
         <p className="dot-print text-base">SEE YOU, 2027</p>
       </footer>
     </article>

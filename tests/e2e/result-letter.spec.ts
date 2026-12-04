@@ -23,6 +23,7 @@ test("T-13 결과 영수증: DATE·NAME → 품목 6개 → WORD OF THE YEAR + �
   await expect(receipt.getByText("♪ 2027.01.01 00:00")).toBeVisible();
   await expect(receipt.getByText("다 괜찮아질 거야")).toBeVisible(); // 하늘은 노래를 직접 적었다
   await expect(receipt.getByText("SEE YOU, 2027")).toBeVisible();
+  await expect(receipt.getByText("#fake-haneul#")).toHaveCount(0); // 바코드 밑에 결과 번호를 찍지 않는다
   await expect(receipt.getByText("[ TO ME ]")).toHaveCount(0);
   await expect(receipt.getByText("TOTAL")).toHaveCount(0); // 상업적인 말은 쓰지 않는다
   // 영수증 바로 아래 버튼 두 개, 그다음 AI 물어보기
