@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { answerAll } from "./helpers";
 
 // 실제 한도(1분 10번 저장)는 단위 테스트(tests/unit/rate-limit.test.ts)에서 확인한다.

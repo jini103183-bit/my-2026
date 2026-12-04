@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { devices, expect, test, type Page } from "@playwright/test";
+import { devices, expect, test, type Page } from "./fixtures";
 import { asOwnerOf } from "./helpers";
 
 // [이미지 저장]: 기기마다 갤러리까지 가장 짧은 길로 가는지, 그리고 실제로 저장된 PNG 파일이 영수증 전체를 담고 있는지 확인한다.

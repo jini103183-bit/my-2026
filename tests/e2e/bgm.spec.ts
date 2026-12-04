@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { startLetter } from "./helpers";
 
 // 배경 음악: 시작하기를 누르면 재생, 순서대로 반복, 결과 화면에서는 결과 곡
@@ -63,4 +63,17 @@ test("결과 화면에서는 결과 곡이 반복되고, 나가면 질문 곡으
   await expect.poll(() => playing(page)).toEqual(["6-we-wish-you.mp3"]);
   await page.getByRole("button", { name: "나도 해 보기" }).click();
   await expect.poll(() => playing(page)).toEqual(["1-jingle-bells-calm.mp3"]);
+});
+
+test("첫 화면 말풍선: 누르면 음악이 켜지고 사라지며, 일부러 끈 뒤에는 다시 권하지 않는다", async ({ page }) => {
+  await page.goto("/");
+  const bubble = page.getByRole("button", { name: "소리를 켜 주세요" });
+  await bubble.click({ force: true }); // 계속 움직여서 멈추기를 기다리지 않는다
+  await expect.poll(() => playing(page)).toEqual(["1-jingle-bells-calm.mp3"]);
+  await expect(bubble).toHaveCount(0);
+  await page.getByRole("button", { name: "음악 끄기" }).click();
+  await expect(bubble).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "음악 켜기" })).toBeVisible();
+  await expect(bubble).toHaveCount(0);
 });

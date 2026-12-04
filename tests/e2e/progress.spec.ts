@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { answerAndNext, choice, startLetter } from "./helpers";
 
 const shots = "tests/e2e/__shots__";

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { answerAll, answerAndNext, startLetter } from "./helpers";
 
 const shots = "tests/e2e/__shots__";
@@ -14,12 +14,32 @@ test("T-11·T-51 20번까지 답하고 [영수증 뽑기] → 저장 중 안내 
   await expect(done).toBeEnabled();
   await done.click();
   await expect(page.getByRole("button", { name: "영수증을 뽑고 있어요…" })).toBeDisabled();
+  // 저장하는 동안 눈 내리는 프린터 화면이 덮고, 결과가 나오면 사라진다
+  await expect(page.getByTestId("printing")).toBeVisible();
 
   await expect(page).toHaveURL(/\/r\/[a-z0-9]{12}$/);
   await expect(page.getByRole("article", { name: "하늘의 2026 기록" })).toBeVisible();
   await expect(page.getByText("SEE YOU, 2027")).toBeVisible();
+  await expect(page.getByTestId("printing")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${shots}/t11-saved-390.png` });
+});
+
+test("저장한 뒤 새로고침 없이 다시 시작해도 프린터 화면이 남아 있지 않다", async ({ page }) => {
+  test.setTimeout(60_000);
+  await answerAll(page, "하늘");
+  await page.getByRole("button", { name: "영수증 뽑기" }).click();
+  // 프린터 화면은 스크롤 위치와 상관없이 보이는 화면 전체를 덮는다
+  const box = await page.getByTestId("printing").boundingBox();
+  expect(box).toEqual({ x: 0, y: 0, ...page.viewportSize()! });
+  await expect(page.getByText("SEE YOU, 2027")).toBeVisible();
+  await page.goBack(); // 쓰던 답이 없으니 시작 화면으로 돌아간다
+  await expect(page).toHaveURL(/\/$/);
+  await page.getByLabel("부를 이름").fill("별");
+  await page.getByRole("button", { name: "시작하기" }).click();
+  await page.getByRole("button", { name: "펼치기" }).click();
+  await expect(page.getByTestId("printing")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "2026년을 한 단어로 표현한다면?" })).toBeVisible();
 });
 
 test("T-12 저장한 뒤 시작 화면에 [내 기록 보기]가 생기고, 누르면 내 편지로", async ({ page }) => {

@@ -1,8 +1,11 @@
-import { expect, type Browser, type Page } from "@playwright/test";
+import { expect, type Browser, type Page } from "./fixtures";
 
 /** 시작 화면에서 닉네임을 적고 장 넘김 카드 1을 펼쳐 1번 질문까지 간다 */
 export async function startLetter(page: Page, nickname = "별") {
   await page.goto("/");
+  // 저장소가 막힌 폰에서는 입장 화면을 건너뛸 수 없어서 직접 누른다
+  const entrance = page.getByRole("button", { name: "입장하기" });
+  if (await entrance.isVisible()) await entrance.click();
   await page.getByLabel("부를 이름").fill(nickname);
   await page.getByRole("button", { name: "시작하기" }).click();
   await expect(page.getByText("CHAPTER 01")).toBeVisible();

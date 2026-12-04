@@ -1,4 +1,4 @@
-import { expect, test, type Browser } from "@playwright/test";
+import { expect, test, type Browser } from "./fixtures";
 import { answerAll } from "./helpers";
 
 const shots = "tests/e2e/__shots__";

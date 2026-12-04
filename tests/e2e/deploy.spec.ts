@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { answerAll } from "./helpers";
 
 // 배포 주소 확인용 (PLAYWRIGHT_BASE_URL을 줄 때만 실행). 실제 DB에 편지를 쓰므로 끝에 모두 지운다.

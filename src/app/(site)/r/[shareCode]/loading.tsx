@@ -1,10 +1,6 @@
-// 결과를 불러오는 동안 보여주는 자리 (주소의 결과 번호를 읽고 결과를 가져오는 동안)
+import { PrintingScreen } from "@/components/printing-screen";
+
+// 결과를 불러오는 동안 보여주는 자리. [영수증 뽑기] 화면에서 끊김 없이 이어진다
 export default function Loading() {
-  return (
-    <main className="flex flex-1 items-center justify-center">
-      <p className="text-sm text-muted-foreground" role="status">
-        기록을 불러오고 있어요…
-      </p>
-    </main>
-  );
+  return <PrintingScreen done message="기록을 불러오고 있어요…" />;
 }

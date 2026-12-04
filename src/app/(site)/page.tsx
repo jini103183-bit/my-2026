@@ -1,3 +1,4 @@
+import { EntranceScreen } from "@/components/entrance-screen";
 import { StartForm } from "@/components/start-form";
 
 // ① 시작 화면 (docs/디자인.md 4항, 기능명세서 F-01). 걸리는 시간: 단어 8문항(답 24개·평균 3.8자)과 보기 17문항(답 11개·평균 9.4자)을 읽고 고르는 데 약 9분이지만, 실제로는 돌아보며 고르느라 훨씬 오래 걸린다는 피드백(2026-12-01) → "약 30분": 영수증 머리 + 큰 제목 + 품목처럼 적은 안내
@@ -9,6 +10,7 @@ const STATS = [
 export default function StartPage() {
   return (
     <main className="flex flex-1 flex-col items-center text-center">
+      <EntranceScreen />
       <header className="flex w-full flex-col items-center gap-1.5">
         <p className="dot-print text-xs tracking-[0.3em] text-muted-foreground">2026.12</p>
         <p className="dot-print text-xl">❄ BYE 2026 ❄</p>
