@@ -6,7 +6,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { QUESTION_TRACKS, RESULT_TRACKS } from "@/content/bgm";
 import { isBgmOn, setBgmMode, shouldInviteBgm, stopBgm, subscribeBgm, toggleBgm } from "@/lib/bgm";
 
-/** 오른쪽 위 음악 켜기/끄기 버튼. 주소를 보고 결과 화면이면 결과 곡으로 넘긴다 */
+/** 오른쪽 위 음악 켜기/끄기 버튼. 입장 화면보다 위에 있어서 켠 채로 들어올 수 있다. 주소를 보고 결과 화면이면 결과 곡으로 넘긴다 */
 export function BgmPlayer() {
   const pathname = usePathname();
   const on = useSyncExternalStore(subscribeBgm, isBgmOn, () => false);
@@ -23,17 +23,17 @@ export function BgmPlayer() {
         type="button"
         aria-label={on ? "음악 끄기" : "음악 켜기"}
         onClick={toggleBgm}
-        className="fixed top-2 right-2 z-40 flex size-10 items-center justify-center rounded-full border border-[var(--input)] bg-white/90 text-[var(--ink)] shadow-sm"
+        className="fixed top-2 right-2 z-[60] flex size-10 items-center justify-center rounded-full border border-[var(--input)] bg-white/90 text-[var(--ink)] shadow-sm"
       >
         <Icon className="size-5" aria-hidden="true" />
       </button>
-      {/* 첫 화면에서만: 버튼 아래에 둥둥 떠 있는 말풍선. 눌러도 켜진다 */}
+      {/* 입장 화면과 첫 화면에서: 버튼 아래에 둥둥 떠 있는 말풍선. 눌러도 켜진다 */}
       {pathname === "/" && invite && (
         <button
           type="button"
           aria-label="소리를 켜 주세요"
           onClick={toggleBgm}
-          className="bgm-bubble fixed top-15 right-2 z-40 rounded-xl bg-[var(--point)] px-2.5 py-1.5 text-xs font-bold text-white shadow-md"
+          className="bgm-bubble fixed top-15 right-2 z-[60] rounded-xl bg-[var(--point)] px-2.5 py-1.5 text-xs font-bold text-white shadow-md"
         >
           ♪ ON!
         </button>

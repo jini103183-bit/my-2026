@@ -1,7 +1,7 @@
 import { QUESTION_TRACKS, RESULT_TRACKS, type Track } from "@/content/bgm";
 import { loadBgmOff, saveBgmOff } from "@/lib/storage";
 
-// 배경 음악 재생기. 화면을 옮겨도 끊기지 않게 모듈에 하나만 둔다.
+// 배경 음악 재생기. 화면을 옮겨도 끊기지 않게 모듈에 하나만 둔다. 저절로 켜지 않고, 사람이 음악 버튼을 눌러야 켜진다.
 // 아이폰은 audio.volume을 바꿀 수 없어서 Web Audio(GainNode)로 소리를 줄이고 키운다.
 const VOLUME = 0.35;
 const FADE = 3; // 초. 앞 곡과 다음 곡이 겹치는 시간
@@ -142,11 +142,6 @@ function turnOn() {
     // 음악을 못 트는 브라우저여도 질문은 그대로 할 수 있어야 한다
     setOn(false);
   }
-}
-
-/** [시작하기]·[이어서 쓰기]: 전에 꺼 둔 사람에게는 틀지 않는다 */
-export function startBgm() {
-  if (!on && !loadBgmOff()) turnOn();
 }
 
 /** 음악 버튼. 끈 선택을 기억한다 */
