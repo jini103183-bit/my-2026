@@ -23,6 +23,7 @@ for (const [label, size] of [
     }
     await expect(stats.getByText("비교", { exact: true })).toHaveCount(0); // "2명 비교" 칸은 뺐다
     await expect(page.getByText("질문 25개에 고르기만 하면 돼요.")).toBeVisible();
+    await expect(page.getByText("© 2026 @jin_i")).toBeVisible(); // 저작권 표기
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: `${shots}/t29-start-${label}.png`, fullPage: true });
   });

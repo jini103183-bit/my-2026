@@ -10,7 +10,16 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <Suspense fallback={null}>
         <BgmPlayer />
       </Suspense>
-      <ReceiptPaper footer={<BgmCredits />}>{children}</ReceiptPaper>
+      <ReceiptPaper
+        footer={
+          <>
+            <BgmCredits />
+            <p className="dot-print mt-2 text-center text-[11px] tracking-wider text-muted-foreground">© 2026 @jin_i</p>
+          </>
+        }
+      >
+        {children}
+      </ReceiptPaper>
     </>
   );
 }
