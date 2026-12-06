@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Doto"; src: url("assets/fonts/Doto-Black.woff2") format("woff2"); font-weight: 900; }
+    #root { position: absolute; inset: 0; font-family: "Pretendard", sans-serif; color: #fff; }
+    #s3-stage { position: absolute; inset: 0; }
+    #s3-logo { position: absolute; left: 0; right: 0; top: 430px; text-align: center; font-family: "Doto", monospace; font-weight: 900; }
+    #s3-bye { font-size: 150px; line-height: 1.1; color: #ffffff; }
+    #s3-hi { font-size: 108px; line-height: 1.2; color: #9dd6e6; }
+    .s3-cap { position: absolute; left: 150px; width: 780px; top: 860px; text-align: center; }
+    .s3-cap .ko { font-weight: 800; font-size: 54px; line-height: 1.32; letter-spacing: -0.01em; color: #9dd6e6; }
+    .s3-cap .en { margin-top: 18px; font-weight: 600; font-size: 30px; color: rgba(255, 255, 255, 0.86); }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-stage">
+      <div id="s3-logo">
+        <p id="s3-bye">BYE 2026</p>
+        <p id="s3-hi">HI 2027</p>
+      </div>
+      <div class="s3-cap">
+        <p class="ko" id="s3-c1">25개의 질문으로,</p>
+        <p class="ko" id="s3-c2">올해의 나를 남겨 보세요.</p>
+        <p class="en" id="s3-en">25 questions to reflect on your year.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 전광판처럼 깜빡이며 켜진다 (사이트 첫 화면과 같은 느낌)
+    tl.fromTo("#s3-bye", { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.05 }, { opacity: 0.2, duration: 0.05 }, { opacity: 1, duration: 0.06 }], ease: "none" }, 0.1);
+    tl.fromTo("#s3-hi", { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.05 }, { opacity: 0.2, duration: 0.05 }, { opacity: 1, duration: 0.06 }], ease: "none" }, 0.35);
+    tl.fromTo("#s3-logo", { scale: 0.94 }, { scale: 1, duration: 2.6, ease: "power1.out" }, 0.1);
+    tl.fromTo("#s3-c1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.5);
+    tl.fromTo("#s3-c2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.65);
+    tl.fromTo("#s3-en", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.8);
+    tl.fromTo("#s3-stage", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 2.8);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

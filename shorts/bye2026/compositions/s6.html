@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); font-weight: 800; }
+    #root { position: absolute; inset: 0; font-family: "Pretendard", sans-serif; color: #fff; }
+    #s6-stage { position: absolute; inset: 0; }
+    /* 5씬 마지막 영수증과 같은 자리·크기 (5씬에서 이어받아 흐려진다) */
+    #s6-mask { position: absolute; left: 0; right: 0; top: 500px; height: 750px; overflow: hidden; }
+    #s6-paper {
+      filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.35));
+      position: absolute; left: 204px; top: 20px; width: 672px; height: 1823px; padding: 50px 36px;
+      background: transparent; transform-origin: 336px 1250px;
+    }
+    #s6-paper img { position: relative; display: block; width: 600px; height: 1723px; }
+    .s6-cap { position: absolute; left: 130px; width: 820px; top: 600px; text-align: center; }
+    .s6-cap .ko { font-weight: 800; font-size: 72px; line-height: 1.3; letter-spacing: -0.02em; color: #9dd6e6; }
+    #s6-l2 { margin-top: 36px; color: #ffffff; }
+    .s6-cap .en { margin-top: 30px; font-weight: 600; font-size: 32px; color: rgba(255, 255, 255, 0.86); }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-stage" data-layout-allow-overlap>
+      <div id="s6-mask" data-layout-ignore>
+        <div id="s6-paper"><img src="assets/screens/haneul-receipt.png" alt="" /></div>
+      </div>
+      <div class="s6-cap">
+        <p class="ko" id="s6-l1">올해도 정말<br />수고했어요.</p>
+        <p class="ko" id="s6-l2">이 시간은,<br />온전히 나에게.</p>
+        <p class="en" id="s6-en">this time is all yours.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    // 영수증 종이: 사이트(.receipt-edge)와 같은 비율의 위아래 톱니를 한 도형으로 그린다 (이음새 없음)
+    function drawPaper(el, w, h, color) {
+      const t = 17, d = 8.5;
+      let p = `M0 ${d}`;
+      for (let x = 0; x < w; x += t) p += ` L${Math.min(x + t / 2, w)} 0 L${Math.min(x + t, w)} ${d}`;
+      p += ` L${w} ${h + d}`;
+      for (let x = w; x > 0; x -= t) p += ` L${Math.max(x - t / 2, 0)} ${h + 2 * d} L${Math.max(x - t, 0)} ${h + d}`;
+      p += " Z";
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("width", w);
+      svg.setAttribute("height", h + 2 * d);
+      svg.setAttribute("viewBox", `0 0 ${w} ${h + 2 * d}`);
+      svg.style.cssText = `position:absolute;left:0;top:${-d}px;overflow:visible;`;
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", p);
+      path.setAttribute("fill", color);
+      svg.appendChild(path);
+      el.insertBefore(svg, el.firstChild);
+    }
+    drawPaper(document.querySelector("#s6-paper"), 672, 1823, "#ffffff");
+
+    const tl = gsap.timeline({ paused: true });
+    // 영수증이 천천히 흐려지며 물러나고, 글자만 남는다. 움직임을 줄여 쉬어 가는 장면.
+    tl.fromTo("#s6-paper", { y: -765, scale: 0.4, opacity: 1, filter: "drop-shadow(0 24px 40px rgba(0, 0, 0, 0.35)) blur(0px)" }, { y: -800, scale: 0.38, opacity: 0, filter: "drop-shadow(0 24px 40px rgba(0, 0, 0, 0.35)) blur(12px)", duration: 1.4, ease: "power2.inOut" }, 0);
+    tl.fromTo("#s6-l1", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power2.out" }, 0.9);
+    tl.fromTo("#s6-l2", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power2.out" }, 2.2);
+    tl.fromTo("#s6-en", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 2.7);
+    tl.fromTo(".s6-cap", { scale: 1 }, { scale: 1.03, duration: 4.0, ease: "none" }, 0.7);
+    tl.fromTo("#s6-stage", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 4.7);
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); font-weight: 800; }
+    #root { position: absolute; inset: 0; font-family: "Pretendard", sans-serif; color: #fff; }
+    #s4-stage { position: absolute; inset: 0; }
+    /* 실제 질문 화면 캡처 (예시 닉네임 "하늘", 로컬 개발 서버) 의 윗부분 */
+    #s4-card {
+      position: absolute; left: 160px; top: 300px; width: 760px; height: 684px; overflow: hidden;
+      border-radius: 28px; background: #ffffff; box-shadow: 0 34px 90px rgba(0, 0, 0, 0.45);
+    }
+    .s4-shot { position: absolute; left: 0; top: -139px; width: 760px; height: 1140px; }
+    #s4-tap {
+      position: absolute; left: 0; top: 0; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55); border: 4px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    .s4-ring { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 5px solid #9dd6e6; opacity: 0; }
+    .s4-cap { position: absolute; left: 150px; width: 780px; top: 1040px; text-align: center; }
+    .s4-cap .ko { font-weight: 800; font-size: 54px; line-height: 1.32; letter-spacing: -0.01em; color: #9dd6e6; }
+    .s4-cap .en { margin-top: 18px; font-weight: 600; font-size: 30px; color: rgba(255, 255, 255, 0.86); }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="s4-stage" data-layout-allow-overlap>
+      <div id="s4-card">
+        <img class="s4-shot" id="s4-a" src="assets/screens/q1-0.png" alt="" />
+        <img class="s4-shot" id="s4-b" src="assets/screens/q1-1.png" alt="" />
+        <img class="s4-shot" id="s4-c" src="assets/screens/q1-2.png" alt="" />
+      </div>
+      <div class="s4-ring" id="s4-r1" style="left: 323px; top: 753px" data-layout-allow-occlusion></div>
+      <div class="s4-ring" id="s4-r2" style="left: 598px; top: 753px" data-layout-allow-occlusion></div>
+      <div id="s4-tap" data-layout-allow-occlusion></div>
+      <div class="s4-cap">
+        <p class="ko" id="s4-c1">대부분은 보기에서</p>
+        <p class="ko" id="s4-c2">고르기만 하면 돼요.</p>
+        <p class="en" id="s4-en">mostly, just tap to choose.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-card", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 0.05);
+    tl.fromTo(["#s4-b", "#s4-c"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#s4-c1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.3);
+    tl.fromTo("#s4-c2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.55);
+    tl.fromTo("#s4-en", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.8);
+
+    // 손가락: 들어와서 "성장", 다음 "롤러코스터"를 누른다
+    tl.fromTo("#s4-tap", { opacity: 0, x: 700, y: 1000 }, { opacity: 1, x: 323, y: 753, duration: 0.55, ease: "power3.out" }, 0.7);
+    tl.fromTo("#s4-tap", { scale: 1 }, { scale: 0.78, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 1.3);
+    tl.fromTo("#s4-b", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, 1.36);
+    tl.fromTo("#s4-r1", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1, duration: 0.5, ease: "power2.out" , immediateRender: false }, 1.36);
+    tl.fromTo("#s4-tap", { x: 323, y: 753 }, { x: 598, y: 753, duration: 0.45, ease: "power2.inOut", immediateRender: false }, 1.65);
+    tl.fromTo("#s4-tap", { scale: 1 }, { scale: 0.78, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 2.15);
+    tl.fromTo("#s4-c", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, 2.21);
+    tl.fromTo("#s4-r2", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1, duration: 0.5, ease: "power2.out" , immediateRender: false }, 2.21);
+    tl.fromTo("#s4-tap", { opacity: 1, x: 598, y: 753 }, { opacity: 0, x: 720, y: 900, duration: 0.4, ease: "power2.in", immediateRender: false }, 2.6);
+    // 고른 칩 쪽으로 살짝 다가간다
+    tl.fromTo("#s4-card", { scale: 1 }, { scale: 1.04, duration: 1.6, ease: "power1.inOut", immediateRender: false }, 2.2);
+    tl.fromTo("#s4-stage", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.8);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

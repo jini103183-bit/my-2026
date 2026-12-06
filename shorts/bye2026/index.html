@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1f2a44;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BYE 2026, HI 2027 홍보 광고 (24.5초).
+         씬 길이를 바꾸려면 data-start / data-duration 을 고치고, 뒤 씬들의 data-start 와 root·bg·bgm 의 data-duration 도 맞춘다. -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24.5"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="bg" class="clip" data-composition-id="bg" data-composition-src="compositions/bg.html"
+        data-start="0" data-duration="24.5" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 1"></div>
+
+      <!-- 01 질문 훅 -->
+      <div id="s1" class="clip" data-composition-id="s1" data-composition-src="compositions/s1.html"
+        data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <!-- 02 질문 연타 -->
+      <div id="s2" class="clip" data-composition-id="s2" data-composition-src="compositions/s2.html"
+        data-start="3" data-duration="4.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <!-- 03 서비스 공개 -->
+      <div id="s3" class="clip" data-composition-id="s3" data-composition-src="compositions/s3.html"
+        data-start="7.5" data-duration="3" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <!-- 04 연말 영수증 (실제 결과) -->
+      <div id="s5" class="clip" data-composition-id="s5" data-composition-src="compositions/s5.html"
+        data-start="10.5" data-duration="5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <!-- 05 감성: 올해도 정말 수고했어요 -->
+      <div id="s6" class="clip" data-composition-id="s6" data-composition-src="compositions/s6.html"
+        data-start="15.5" data-duration="5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <!-- 06 CTA -->
+      <div id="s8" class="clip" data-composition-id="s8" data-composition-src="compositions/s8.html"
+        data-start="20.5" data-duration="4" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 2"></div>
+
+      <!-- 배경음악: Kevin MacLeod "Jingle Bells (Calm)" (incompetech.com), CC BY 3.0 -->
+      <audio id="bgm" class="clip" src="assets/bgm/jingle-bells-calm.mp3"
+        data-start="0" data-duration="24.5" data-track-index="3" data-volume="3.5"
+        data-fade-in="0.3" data-fade-out="1.6"></audio>
+      <!-- 효과음: 영수증 출력 (ffmpeg로 만든 소리) -->
+      <audio id="sfx-print" class="clip" src="assets/sfx/print.wav"
+        data-start="10.7" data-duration="1.5" data-track-index="4" data-volume="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

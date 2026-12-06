@@ -50,3 +50,9 @@ next-env.d.ts
 
 # 연습용 데이터베이스 (PGlite)
 /.data/
+
+# 쇼츠 영상 작업 캐시·렌더 결과 (다시 만들 수 있음)
+/shorts/*/.hyperframes/
+/shorts/*/.thumbnails/
+/shorts/*/.waveform-cache/
+/shorts/*/renders/

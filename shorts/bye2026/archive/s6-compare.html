@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); font-weight: 800; }
+    #root { position: absolute; inset: 0; font-family: "Pretendard", sans-serif; color: #fff; }
+    #s6-stage { position: absolute; inset: 0; }
+    .s6-cap { position: absolute; left: 150px; width: 780px; top: 290px; text-align: center; }
+    .s6-cap .ko { font-weight: 800; font-size: 50px; line-height: 1.3; letter-spacing: -0.01em; color: #9dd6e6; }
+    .s6-cap .en { margin-top: 14px; font-weight: 600; font-size: 30px; color: rgba(255, 255, 255, 0.86); }
+    /* 실제 결과 영수증 두 장 (예시 데이터 "하늘", "별") */
+    .s6-paper { position: absolute; top: 540px; width: 326px; padding: 18px; background: #ffffff; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4); }
+    .s6-paper img { display: block; width: 290px; height: 833px; }
+    #s6-p1 { left: 196px; }
+    #s6-p2 { left: 558px; }
+    /* 실제 비교 화면 (하늘 & 별) */
+    .s6-card { position: absolute; left: 220px; width: 640px; border-radius: 20px; overflow: hidden; box-shadow: 0 34px 90px rgba(0, 0, 0, 0.45); }
+    .s6-card img { display: block; width: 640px; }
+    #s6-top { top: 520px; height: 708px; }
+    #s6-top img { height: 708px; }
+    #s6-bot { top: 560px; height: 576px; }
+    #s6-bot img { height: 576px; }
+    .s6-hl { position: absolute; border-radius: 16px; border: 5px solid #9dd6e6; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-stage" data-layout-allow-overlap>
+      <div class="s6-cap">
+        <p class="ko" id="s6-c1">가까운 사람과 기록을 나누면,</p>
+        <p class="ko" id="s6-c2">닮은 답과 다른 답이 보여요.</p>
+        <p class="en" id="s6-en">see where your answers meet — and differ.</p>
+      </div>
+      <div class="s6-paper" id="s6-p1" data-layout-ignore><img src="assets/screens/haneul-receipt.png" alt="" /></div>
+      <div class="s6-paper" id="s6-p2" data-layout-ignore><img src="assets/screens/byeol-receipt.png" alt="" /></div>
+      <div class="s6-card" id="s6-top" data-layout-ignore><img src="assets/screens/compare-top.png" alt="" /></div>
+      <div class="s6-card" id="s6-bot" data-layout-ignore><img src="assets/screens/compare-bottom.png" alt="" /></div>
+      <div class="s6-hl" id="s6-hl1" style="left: 250px; top: 643px; width: 272px; height: 70px" data-layout-ignore></div>
+      <div class="s6-hl" id="s6-hl2" style="left: 250px; top: 570px; width: 240px; height: 68px" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-c1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.05);
+    // 두 영수증이 양쪽에서 들어와 나란히 놓인다
+    tl.fromTo("#s6-p1", { opacity: 0, x: -260, rotation: -12 }, { opacity: 1, x: 0, rotation: -4, duration: 0.6, ease: "expo.out" }, 0.15);
+    tl.fromTo("#s6-p2", { opacity: 0, x: 260, rotation: 12 }, { opacity: 1, x: 0, rotation: 4, duration: 0.6, ease: "expo.out" }, 0.35);
+    tl.fromTo(["#s6-p1", "#s6-p2"], { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in", immediateRender: false }, 1.6);
+    // 비교 화면: 둘 다 고른 것
+    tl.fromTo("#s6-top", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 1.8);
+    tl.fromTo("#s6-c2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 1.85);
+    tl.fromTo("#s6-en", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.1);
+    tl.fromTo("#s6-hl1", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.3);
+    tl.fromTo(["#s6-top", "#s6-hl1"], { opacity: 1, y: 0 }, { opacity: 0, y: -50, duration: 0.25, ease: "power2.in", immediateRender: false }, 3.55);
+    // 이어서 서로 다른 것
+    tl.fromTo("#s6-bot", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 3.75);
+    tl.fromTo("#s6-hl2", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.15);
+    tl.fromTo("#s6-stage", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 5.3);
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

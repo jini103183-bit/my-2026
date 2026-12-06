@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Doto"; src: url("assets/fonts/Doto-Black.woff2") format("woff2"); font-weight: 900; }
+    #root { position: absolute; inset: 0; font-family: "Pretendard", sans-serif; color: #fff; }
+    #s2-stage { position: absolute; inset: 0; }
+    #s2-mark { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-family: "Doto", monospace; font-weight: 900; font-size: 64px; color: #ffffff; }
+    .s2-q { position: absolute; left: 150px; width: 780px; top: 590px; text-align: center; }
+    .s2-q .ko { font-weight: 800; font-size: 70px; line-height: 1.3; letter-spacing: -0.02em; color: #9dd6e6; }
+    .s2-q .en { margin-top: 26px; font-weight: 600; font-size: 32px; color: rgba(255, 255, 255, 0.86); }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-stage" data-layout-allow-overlap>
+      <p id="s2-mark">Q.</p>
+      <div class="s2-q" id="s2-q1">
+        <p class="ko">올해, 스스로에게<br />가장 자주 했던 말은?</p>
+        <p class="en">what did i tell myself most this year?</p>
+      </div>
+      <div class="s2-q" id="s2-q2">
+        <p class="ko">힘든 날,<br />나를 지탱해 준 것은?</p>
+        <p class="en">what got me through the hard days?</p>
+      </div>
+      <div class="s2-q" id="s2-q3">
+        <p class="ko">내년의 나에게<br />허락하고 싶은 것은?</p>
+        <p class="en">what will i allow myself next year?</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-mark", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.05);
+    // 질문당 1.5초: 아래에서 선명해지며 들어오고, 위로 흐려지며 나간다
+    ["#s2-q1", "#s2-q2", "#s2-q3"].forEach((id, i) => {
+      const t = i * 1.5;
+      tl.fromTo(id, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, t + 0.05);
+      if (i < 2) {
+        tl.fromTo(id, { opacity: 1, y: 0, filter: "blur(0px)" }, { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.2, ease: "power2.in", immediateRender: false }, t + 1.3);
+      }
+      tl.fromTo("#s2-mark", { scale: 1 }, { scale: 1.12, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t + 0.05);
+    });
+    tl.fromTo("#s2-stage", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 4.3);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>
